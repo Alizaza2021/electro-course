@@ -30,7 +30,7 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 small{color:var(--mut)}
 </style></head><body><main>
-<p><a href="index.html">← До курсу</a></p><h1>Електричний конструктор</h1>
+<p><a href="index.html">← До курсу</a> · <a href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p><h1>Електричний конструктор</h1>
 <p class="sub">Тренажер для новачків. Нормативна база: Україна (кольори дротів за ДСТУ IEC 60446).</p>
 <div class="row" id="lvls"></div>
 <div class="card"><b id="ttl"></b><span id="task"></span><br><small id="hint"></small></div>
@@ -54,14 +54,14 @@ const DEF={panel:{w:300,h:270,t:[0,1,2,3,4].flatMap(k=>[['L'+k,42+50*k,22,''],['
 breaker:{w:44,h:100,t:[['in',22,0,''],['out',22,100,'']]},
 lamp:{w:72,h:100,t:[['L',22,100,'L'],['N',50,100,'N']]},
 switch:{w:70,h:70,t:[['in',20,70,'вх'],['out',50,70,'вих']]},
-socket:{w:76,h:76,t:[['L',14,0,'L'],['PE',38,0,'PE'],['N',62,0,'N']]},
+socket:{w:114,h:132,t:[['L',29,22,'L'],['PE',57,22,'PE'],['N',85,22,'N']]},
 box:{w:240,h:170,t:[]}};
 let section=1.5,sel=null,last={id:null,t:0},cnt=0,lvl=0,els=[],wires=[],powered=false,color='brown',drag=null,tmp=null,done={};
 const mk=(type,x,y,id,n)=>({id:id||type+(++cnt),type,x,y,on:false,fixed:type==='panel',n,amp:16});
 let LV=[];
 const SWT={single:DEF.switch.t,double:[['o1',15,70,'1'],['in',45,70,'вх'],['o2',75,70,'2']],pass:[['a',15,70,'1'],['c',45,70,'С'],['b',75,70,'2']],cross:[['a1',12,70,'1'],['a2',34,70,'2'],['b1',56,70,'3'],['b2',78,70,'4']]};
-function terms(e){if(e.type==='switch')return SWT[e.kind||'single'];if(e.type==='wago'){return Array.from({length:e.n},(_,i)=>[''+i,15+22*i,17,''])}return DEF[e.type]?DEF[e.type].t:[]}
-const W=e=>e.type==='wago'?22*e.n+8:e.type==='switch'&&e.kind&&e.kind!=='single'?90:DEF[e.type].w,H=e=>e.type==='wago'?34:DEF[e.type].h;
+function terms(e){if(e.type==='switch')return SWT[e.kind||'single'];if(e.type==='wago'){return Array.from({length:e.n},(_,i)=>[''+i,19+30*i,72,''])}return DEF[e.type]?DEF[e.type].t:[]}
+const W=e=>e.type==='wago'?8+30*e.n:e.type==='switch'&&e.kind&&e.kind!=='single'?90:DEF[e.type].w,H=e=>e.type==='wago'?88:DEF[e.type].h;
 const tid=(e,t)=>e.id+'.'+t[0];
 function allT(){const r=[];els.forEach(e=>terms(e).forEach(t=>r.push({id:tid(e,t),x:e.x+t[1],y:e.y+t[2],lbl:t[3],e,t})));return r}
 function wc(id){return wires.filter(w=>w.a===id||w.b===id).length}
@@ -72,14 +72,52 @@ const SW=(e,k)=>k===2?e.on2:e.on;
 function nets(sw,br=()=>true){const p={};const f=x=>p[x]===undefined||p[x]===x?(p[x]=x):(p[x]=f(p[x]));const u=(a,b)=>{p[f(a)]=f(b)};
 allT().forEach(t=>f(t.id));wires.forEach(w=>u(w.a,w.b));
 els.forEach(e=>{if(e.type==='panel')['L','N','PE'].forEach(k=>{for(let i=1;i<5;i++)u('p.'+k+i,'p.'+k+'0')});if(e.type==='breaker'&&br(e))u(e.id+'.in',e.id+'.out');if(e.type==='wago'){const ts=terms(e);ts.forEach(t=>u(tid(e,ts[0]),tid(e,t)))}if(e.type==='switch')swU(e,sw,u)});return f}
+function drawSocket(live){const pin=live?'#c8f7d8':'#0c0d0e',ring=live?'#1fbf6a':'#8d897f';
+return `<rect x="3" y="5" width="114" height="132" rx="12" fill="#000" opacity=".12"/>
+<rect width="114" height="132" rx="10" fill="#cfd3d6" stroke="#7e868c" stroke-width="1.5"/>
+<circle cx="10" cy="12" r="2.2" fill="#8b9196"/><circle cx="104" cy="12" r="2.2" fill="#8b9196"/>
+<circle cx="10" cy="120" r="2.2" fill="#8b9196"/><circle cx="104" cy="120" r="2.2" fill="#8b9196"/>
+<rect x="8" y="8" width="98" height="116" rx="6" fill="#f3f1ea" stroke="#c4bfb4"/>
+<rect x="14" y="10" width="86" height="36" rx="3" fill="#2f3336"/>
+<rect x="18" y="14" width="22" height="28" rx="2" fill="#26292c"/>
+<rect x="46" y="14" width="22" height="28" rx="2" fill="#26292c"/>
+<rect x="74" y="14" width="22" height="28" rx="2" fill="#26292c"/>
+<rect x="20" y="36" width="18" height="4" fill="#7a4a22"/>
+<rect x="48" y="36" width="18" height="4" fill="#d9c200"/><rect x="48" y="37.6" width="18" height="1.3" fill="#2e9d3f"/>
+<rect x="76" y="36" width="18" height="4" fill="#2f6fe0"/>
+<text x="29" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="#7a4a22">L</text>
+<text x="57" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="#3d4a12">PE</text>
+<text x="85" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="#2f6fe0">N</text>
+<circle cx="57" cy="90" r="26" fill="#fbfaf7" stroke="${ring}" stroke-width="${live?3:1.6}"/>
+<circle cx="57" cy="90" r="18" fill="#202326"/>
+<circle cx="48" cy="90" r="4.2" fill="${pin}" stroke="#5c6166"/>
+<circle cx="66" cy="90" r="4.2" fill="${pin}" stroke="#5c6166"/>
+<rect x="18" y="82" width="6" height="16" rx="1" fill="#c5c8cc" stroke="#6a7076"/>
+<rect x="90" y="82" width="6" height="16" rx="1" fill="#c5c8cc" stroke="#6a7076"/>
+<text x="57" y="122" font-size="8" font-weight="700" text-anchor="middle" fill="${live?'#1f7a45':'#8a867c'}">${live?'є напруга':'Schuko · земля з боків'}</text>`}
+function drawWago(e){const n=e.n,pitch=30,w=W(e);
+let s=`<rect x="1" y="3" width="${w-2}" height="82" rx="8" fill="#000" opacity=".16"/>`;
+s+=`<rect width="${w}" height="84" rx="7" fill="#d7e0e6" stroke="#6e7c86" stroke-width="1.4"/>`;
+s+=`<rect x="3" y="24" width="${w-6}" height="40" rx="4" fill="#f7fbfd" stroke="#9aadb8"/>`;
+s+=`<rect x="8" y="40" width="${w-16}" height="8" rx="1.5" fill="#b87333"/>`;
+s+=`<rect x="8" y="42" width="${w-16}" height="2" fill="#e7c08a" opacity=".85"/>`;
+for(let i=0;i<n;i++){const x=4+i*pitch;
+s+=`<rect x="${x+4}" y="3" width="22" height="20" rx="3.5" fill="#f58220" stroke="#c45e0a"/>`;
+s+=`<rect x="${x+7}" y="6" width="16" height="5" rx="1.5" fill="#ffc285"/>`;
+s+=`<path d="M${x+8} 16 h14" stroke="#9a3d00" stroke-width="1.3" stroke-linecap="round"/>`;
+s+=`<rect x="${x+8}" y="28" width="14" height="14" rx="2" fill="#e7f0f4" stroke="#b7c6ce"/>`;
+s+=`<path d="M${x+11} 31 h8 M${x+12} 34.5 h6 M${x+13} 38 h4" stroke="#7d8b94" stroke-width="1" stroke-linecap="round"/>`;
+s+=`<text x="${x+15}" y="62" font-size="8" font-weight="600" text-anchor="middle" fill="#5c6b74">${i+1}</text>`;
+s+=`<rect x="${x+7}" y="64" width="16" height="16" rx="4" fill="#2a3136"/>`}
+return s}
 function body(e){const lit=powered&&isLit(e),live=powered&&isLive(e);switch(e.type){
 case'panel':{let r=`<rect width="300" height="270" rx="8" fill="#5b636b"/><rect x="8" y="8" width="284" height="254" rx="5" fill="#8d959c"/><rect x="10" y="104" width="280" height="8" fill="#6b737a"/><rect x="14" y="12" width="272" height="20" rx="4" fill="#7a4a22"/><text x="18" y="46" font-size="9" fill="#fff">шина L (фаза)</text><rect x="14" y="195" width="272" height="20" rx="4" fill="#3b78d8"/><text x="18" y="191" font-size="9" fill="#fff">шина N (нуль)</text><rect x="14" y="238" width="272" height="20" rx="4" fill="#c9b800"/><rect x="14" y="246" width="272" height="4" fill="#2e9d3f"/><text x="18" y="234" font-size="9" fill="#fff">шина PE (земля)</text>`;return r}
 case'breaker':return`<rect width="44" height="100" rx="4" fill="#f2f2ee" stroke="#999" stroke-width="1.5"/><rect x="12" y="${e.on?12:44}" width="20" height="30" rx="3" fill="${e.tripped?'#c0261e':'#2b2f33'}"/><rect data-brk="${e.id}" x="6" y="8" width="32" height="68" fill="transparent" style="cursor:pointer"/><text x="22" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#333">C${e.amp}</text>`;
 case'lamp':return`<circle cx="36" cy="36" r="${lit?46:30}" fill="#ffd84a" opacity="${lit?.45:0}"/><circle cx="36" cy="36" r="28" fill="${lit?'#fff3a8':'#e8ecef'}" stroke="#777" stroke-width="2"/><path d="M26 36q10-16 20 0" fill="none" stroke="${lit?'#e28a00':'#999'}" stroke-width="2"/><rect x="22" y="62" width="28" height="22" rx="3" fill="#9a9fa4"/>`;
 case'switch':{const k=e.kind||'single',w=k==='single'?70:90,kw=k==='single'?36:30,key=(x,on)=>`<rect x="${x}" y="10" width="${kw}" height="34" rx="4" fill="#eceae4" stroke="#bbb"/><rect x="${x}" y="${on?10:26}" width="${kw}" height="18" rx="3" fill="${on?'#c8501e':'#cfcdc6'}"/>`;
 return`<rect width="${w}" height="70" rx="8" fill="#fafaf7" stroke="#aaa" stroke-width="2"/>`+(k==='single'?key(17,e.on):k==='double'?key(10,e.on)+key(50,e.on2):key(30,e.on))+(k==='pass'?'<text x="45" y="60" font-size="8" fill="#888" text-anchor="middle">прохідний</text>':k==='cross'?'<text x="45" y="60" font-size="8" fill="#888" text-anchor="middle">перехресний</text>':'')}
-case'socket':return`${live?'<circle cx="38" cy="42" r="46" fill="#3ddc84" opacity=".35"/>':''}<rect width="76" height="76" rx="8" fill="#fafaf7" stroke="${live?'#1fbf6a':'#aaa'}" stroke-width="${live?3:2}"/><circle cx="38" cy="42" r="22" fill="#f0eee8" stroke="#bbb"/><circle cx="30" cy="42" r="3.5" fill="${live?'#1fbf6a':'#333'}"/><circle cx="46" cy="42" r="3.5" fill="${live?'#1fbf6a':'#333'}"/><rect x="3" y="38" width="5" height="10" fill="#9aa"/><rect x="68" y="38" width="5" height="10" fill="#9aa"/>${live?'<rect x="14" y="80" width="48" height="16" rx="8" fill="#1fbf6a"/><text x="38" y="92" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">⚡ 230 В</text>':''}`;
-case'wago':{let s=`<rect width="${W(e)}" height="34" rx="5" fill="#e9eef0" stroke="#8a949a" stroke-width="1.5" opacity=".95"/>`;for(let i=0;i<e.n;i++)s+=`<rect x="${6+22*i}" y="2" width="18" height="7" rx="2" fill="#f08a1c"/><rect x="${6+22*i}" y="12" width="18" height="10" rx="2" fill="#c9d1d6"/>`;return s}
+case'socket':return drawSocket(live);
+case'wago':return drawWago(e);
 case'box':return`<rect width="240" height="170" rx="10" fill="#d9d6cd" stroke="#8a867b" stroke-width="3" stroke-dasharray="1 0"/><text x="12" y="20" font-size="11" fill="#6b675d">Розподільча коробка</text>`}}
 function wireSvg(a,b,c,w,i,sc){const d=`M${a.x},${a.y} Q${(a.x+b.x)/2},${Math.max(a.y,b.y)+45} ${b.x},${b.y}`,t=3+Math.sqrt(sc||1.5)*1.2,mx=(a.x+b.x)/2,my=.25*a.y+.25*b.y+.5*(Math.max(a.y,b.y)+45);
 let s=`<path d="${d}" fill="none" stroke="#0005" stroke-width="${t+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${COL[c][0]}" stroke-width="${t}" stroke-linecap="round"/>`;
@@ -90,8 +128,10 @@ const sorted=[...els.filter(e=>e.type==='box'),...els.filter(e=>e.type!=='box')]
 let s=sorted.map(e=>`<g data-e="${e.id}" transform="translate(${e.x},${e.y})" style="cursor:${e.type==='switch'&&powered?'pointer':'grab'}">${body(e)}${e.id===sel?`<rect x="-4" y="-4" width="${W(e)+8}" height="${H(e)+8}" rx="6" fill="none" stroke="#c8501e" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/>`:''}</g>`).join('');
 s+=wires.map((w,i)=>wireSvg(pos[w.a],pos[w.b],w.c,1,i,w.s)).join('');
 if(tmp)s+=`<path d="M${tmp.x1},${tmp.y1} L${tmp.x2},${tmp.y2}" stroke="${COL[color][0]}" stroke-width="4" stroke-dasharray="6 5" fill="none" pointer-events="none"/>`;
-s+=T.map(t=>{const used=wc(t.id)>0,side=false;
-return`<circle data-t="${t.id}" cx="${t.x}" cy="${t.y}" r="${t.e.type==='wago'?6:8}" fill="${used?'#444':'#fff'}" stroke="#333" stroke-width="2" style="cursor:crosshair"/>`+(t.lbl?`<text x="${side?t.x+13:t.x}" y="${t.e.type==='socket'?t.y-12:t.y+21}" font-size="11" font-weight="600" fill="#333" text-anchor="${side?'start':'middle'}" pointer-events="none">${t.lbl}</text>`:'')}).join('');
+s+=T.map(t=>{const used=wc(t.id)>0;
+if(t.e.type==='socket')return `<g data-t="${t.id}" style="cursor:crosshair"><circle cx="${t.x}" cy="${t.y}" r="7.2" fill="#1c1c1c"/><circle cx="${t.x}" cy="${t.y}" r="5.4" fill="${used?'#6b6254':'#e0cba4'}" stroke="#5c4d32" stroke-width=".8"/><rect x="${t.x-3.4}" y="${t.y-.7}" width="6.8" height="1.4" rx=".4" fill="#2b261e" pointer-events="none"/><circle cx="${t.x}" cy="${t.y}" r="8" fill="transparent"/></g>`;
+if(t.e.type==='wago')return `<g data-t="${t.id}" style="cursor:crosshair"><circle cx="${t.x}" cy="${t.y}" r="6.2" fill="${used?'#050607':'#101417'}" stroke="#000" stroke-width="1"/><circle cx="${t.x-1.5}" cy="${t.y-1.6}" r="1.5" fill="#fff" opacity=".35" pointer-events="none"/><circle cx="${t.x}" cy="${t.y}" r="8" fill="transparent"/></g>`;
+return`<circle data-t="${t.id}" cx="${t.x}" cy="${t.y}" r="8" fill="${used?'#444':'#fff'}" stroke="#333" stroke-width="2" style="cursor:crosshair"/>`+(t.lbl?`<text x="${t.x}" y="${t.y+21}" font-size="11" font-weight="600" fill="#333" text-anchor="middle" pointer-events="none">${t.lbl}</text>`:'')}).join('');
 svg.innerHTML=s}
 function ns(){return nets(SW,e=>e.on)}
 function isLit(l){if(l.type!=='lamp')return false;const n=ns();return n(l.id+'.L')===n('p.L0')&&n(l.id+'.N')===n('p.N0')}
