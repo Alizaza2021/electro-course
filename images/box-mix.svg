@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="820" height="560" rx="14" fill="#f7f5ef"/>
+  <text x="24" y="30" font-size="18" font-weight="700" fill="#1d2227">Одна коробка: лампа, вимикач і розетка</text>
+  <rect x="24" y="44" width="16" height="8" rx="2" fill="#7a4a22"/><text x="46" y="52" font-size="13" fill="#1d2227">коричневий — постійна фаза</text>
+  <rect x="270" y="44" width="16" height="8" rx="2" fill="#222"/><text x="292" y="52" font-size="13" fill="#1d2227">чорний — після вимикача</text>
+  <rect x="490" y="44" width="16" height="8" rx="2" fill="#2f6fe0"/><text x="512" y="52" font-size="13" fill="#1d2227">синій — нуль</text>
+  <rect x="640" y="44" width="16" height="8" rx="2" fill="#1f8a3b"/><rect x="640" y="44" width="16" height="8" fill="#e2c200"/><text x="662" y="52" font-size="13" fill="#1d2227">земля</text>
+
+  <rect x="16" y="150" width="78" height="52" rx="8" fill="#fff" stroke="#3b4a5a" stroke-width="2"/>
+  <text x="55" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2227">Щит</text>
+  <text x="55" y="190" text-anchor="middle" font-size="11" fill="#5d666e">кабель</text>
+
+  <rect x="210" y="80" width="250" height="300" rx="16" fill="#fff" stroke="#3b4a5a" stroke-width="2"/>
+  <text x="335" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2227">Розподільча коробка</text>
+
+  <g font-size="13" font-weight="700" fill="#1d2227">
+    <g transform="translate(245,118)"><rect width="170" height="36" rx="6" fill="#e6eaee" stroke="#3b4a5a"/><text x="85" y="23" text-anchor="middle">Ваго L</text></g>
+    <g transform="translate(245,176)"><rect width="170" height="36" rx="6" fill="#e6eaee" stroke="#3b4a5a"/><text x="85" y="23" text-anchor="middle">Ваго вимикача</text></g>
+    <g transform="translate(245,234)"><rect width="170" height="36" rx="6" fill="#e6eaee" stroke="#3b4a5a"/><text x="85" y="23" text-anchor="middle">Ваго N</text></g>
+    <g transform="translate(245,292)"><rect width="170" height="36" rx="6" fill="#e6eaee" stroke="#3b4a5a"/><text x="85" y="23" text-anchor="middle">Ваго PE</text></g>
+  </g>
+
+  <path d="M94 136H245" stroke="#7a4a22" stroke-width="5" fill="none"/>
+  <path d="M94 176H150V252H245" stroke="#2f6fe0" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M94 192H130V310H245" stroke="#1f8a3b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M94 192H130V310H245" stroke="#e2c200" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="8 8"/>
+
+  <path d="M245 136H150V430" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M245 194H175V430" stroke="#222" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 136H560V470" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 194H700" stroke="#222" stroke-width="5" fill="none"/>
+  <path d="M415 252H620V150" stroke="#2f6fe0" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 252H590V470" stroke="#2f6fe0" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 310H640V170" stroke="#1f8a3b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 310H640V170" stroke="#e2c200" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="8 8"/>
+  <path d="M415 310H610V470" stroke="#1f8a3b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M415 310H610V470" stroke="#e2c200" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="8 8"/>
+
+  <g transform="translate(120,430)">
+    <rect width="130" height="46" rx="8" fill="#fff" stroke="#3b4a5a" stroke-width="2"/>
+    <text x="65" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2227">Вимикач</text>
+    <text x="65" y="36" text-anchor="middle" font-size="11" fill="#5d666e">кор. зайшов, чорний вийшов</text>
+  </g>
+  <g transform="translate(700,176)">
+    <circle r="22" fill="#fff3a8" stroke="#3b4a5a" stroke-width="2"/>
+    <text y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2227">Лампа</text>
+    <text y="60" text-anchor="middle" font-size="11" fill="#5d666e">чорний, синій, земля</text>
+  </g>
+  <g transform="translate(520,470)">
+    <rect width="150" height="52" rx="8" fill="#fff" stroke="#3b4a5a" stroke-width="2"/>
+    <text x="75" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2227">Розетка</text>
+    <text x="75" y="40" text-anchor="middle" font-size="11" fill="#5d666e">коричн., синій, земля</text>
+  </g>
+  <text x="410" y="546" text-anchor="middle" font-size="13" fill="#5d666e">Розетка на постійній фазі. Лампа отримує фазу тільки після вимикача.</text>
+</svg>

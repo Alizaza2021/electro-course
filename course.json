@@ -21,17 +21,23 @@
     {
      "type": "level",
      "id": "1",
-     "title": "Лампа з вимикачем"
+     "title": "Лампа з вимикачем",
+     "lesson": "10-korobka-lampa",
+     "lessonTitle": "Коробка: лампа і вимикач"
     },
     {
      "type": "level",
      "id": "2",
-     "title": "Розетка"
+     "title": "Розетка",
+     "lesson": "11-korobka-rozetky",
+     "lessonTitle": "Коробка: кілька розеток"
     },
     {
      "type": "level",
      "id": "3",
-     "title": "Лампа, вимикач і розетка"
+     "title": "Лампа, вимикач і розетка",
+     "lesson": "12-korobka-razom",
+     "lessonTitle": "Коробка: лампа і розетка"
     }
    ]
   },
