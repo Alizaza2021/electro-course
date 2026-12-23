@@ -9,9 +9,9 @@ if(/^# /.test(l)){cl();o+=`<h1>${inl(l.slice(2))}</h1>`;document.title=l.slice(2
 else if(/^## /.test(l)){cl();o+=`<h2>${inl(l.slice(3))}</h2>`}
 else if(/^- /.test(l)){if(!ul){o+='<ul>';ul=1}o+=`<li>${inl(l.slice(2))}</li>`}
 else if(/^> /.test(l)){cl();o+=`<div class="card warn">${inl(l.slice(2))}</div>`}
-else if(/^\? /.test(l)){cl();const p=l.slice(2).split('|').map(x=>x.trim());total++;o+=`<div class="card"><b>${inl(p[0])}</b><br>${p.slice(1).map(a=>`<button class="o" data-r="${a.endsWith('*')?1:0}">${inl(a.replace(/\*$/,''))}</button>`).join('')}</div>`}
+else if(/^\? /.test(l)){cl();const p=l.slice(2).split('|').map(x=>x.trim());total++;const opts=p.slice(1);for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}o+=`<div class="card"><b>${inl(p[0])}</b><br>${opts.map(a=>`<button class="o" data-r="${a.endsWith('*')?1:0}">${inl(a.replace(/\*$/,''))}</button>`).join('')}</div>`}
 else if(l.trim()){cl();o+=`<p>${inl(l)}</p>`}else cl()});cl();return o}
 if(!/^[\w-]+$/.test(id))c.textContent='Урок не знайдено.';else fetch('lessons/'+id+'.md').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{practice=/trainer\.html/.test(t);c.innerHTML=md(t)+'<p id="r"></p>'}).catch(()=>c.textContent='Урок не знайдено.');
-c.onclick=e=>{const b=e.target.closest('button[data-r]');if(!b||b.parentElement.dataset.lock)return;b.parentElement.dataset.lock='1';if(b.dataset.r==='1'){b.className='o good';ok++;
-if(ok===total){r.textContent=practice?'Урок пройдено. Переходь до практики.':'Урок пройдено.';r.className='done';try{const d=JSON.parse(localStorage.getItem('ec_lessons')||'{}');d[id]=1;localStorage.setItem('ec_lessons',JSON.stringify(d))}catch(_){}}}else b.className='o bad'};
+c.onclick=e=>{const b=e.target.closest('button[data-r]');if(!b||b.parentElement.dataset.lock||b.classList.contains('bad'))return;if(b.dataset.r==='1'){b.parentElement.dataset.lock='1';b.className='o good';ok++;
+if(ok===total){r.textContent=practice?'Урок пройдено. Переходь до практики.':'Урок пройдено.';r.className='done';try{const d=JSON.parse(localStorage.getItem('ec_lessons')||'{}');d[id]=1;localStorage.setItem('ec_lessons',JSON.stringify(d))}catch(_){}}}else{b.className='o bad';b.title='Неправильно, спробуй іншу відповідь'}};
 </script></main></body></html>

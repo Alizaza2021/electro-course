@@ -28,16 +28,16 @@
     {
      "type": "level",
      "id": "2",
-     "title": "Розетка",
+     "title": "Дві розетки через коробку",
      "lesson": "11-korobka-rozetky",
      "lessonTitle": "Коробка: кілька розеток"
     },
     {
      "type": "level",
      "id": "3",
-     "title": "Лампа, вимикач і розетка",
+     "title": "Світло і розетки: дві групи",
      "lesson": "12-korobka-razom",
-     "lessonTitle": "Коробка: лампа і розетка"
+     "lessonTitle": "Дві групи: світло і розетки"
     }
    ]
   },
