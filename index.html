@@ -3,11 +3,12 @@
 <p class="mut">Від розетки до щита: просто, покроково й з практикою. Нормативна база: Україна. Безкоштовний пробний курс.</p>
 <div class="card warn"><b>Важливо.</b> Підключення щита до мережі й лічильника виконують лише уповноважені особи за місцевими правилами. Курс вчить розуміти й збирати схеми, а не замінює допуск і нагляд фахівця.</div>
 <p>Теми можна проходити в будь-якому порядку. Для початку рекомендуємо урок 1.</p>
+<div class="card"><b>Тренажери</b><a class="btn" href="trainer.html">Електричний конструктор</a> <a class="btn" href="panel.html">Щит-тренажер</a><br><small class="mut">Конструктор — проводка, коробки, вимикачі й розетки. Щит-тренажер — компонування і монтаж щита на DIN-рейках.</small></div>
 <div id="m"></div>
 <p><a class="btn" href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p>
 <p class="mut"><small>Прогрес зберігається в цьому браузері.</small></p>
 <script>
-const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},L=ld('ec_lessons'),T=ld('ec_levels');
-fetch('course.json').then(r=>r.json()).then(c=>{const row=(h,t,d)=>`<div class="row"><a href="${h}">${t}</a><span class="mark">${d?'✓':''}</span></div>`;m.innerHTML=c.modules.map(x=>`<h2>${x.title}</h2><div class="grid">${x.items.length?x.items.map(it=>{const u=it.type==='lesson'?'lesson.html?id='+it.id:'trainer.html#'+it.id,d=it.type==='lesson'?L[it.id]:T[it.id];const theory=it.lesson?`<div class="block"><span class="mut">Теорія</span>${row('lesson.html?id='+it.lesson,it.lessonTitle,L[it.lesson])}</div>`:'';return`<div class="card item">${theory}<div class="block"><span class="mut">${it.type==='lesson'?'Урок':'Тренажер'}</span>${row(u,it.title,d)}</div></div>`}).join(''):'<div class="card mut">Незабаром</div>'}</div>`).join('')}).catch(()=>m.textContent='Не вдалося завантажити course.json');
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},L=ld('ec_lessons'),T=ld('ec_levels'),PN=ld('ec_panel');
+fetch('course.json').then(r=>r.json()).then(c=>{const row=(h,t,d)=>`<div class="row"><a href="${h}">${t}</a><span class="mark">${d?'✓':''}</span></div>`;m.innerHTML=c.modules.map(x=>`<h2>${x.title}</h2><div class="grid">${x.items.length?x.items.map(it=>{const u=it.type==='lesson'?'lesson.html?id='+it.id:it.type==='panel'?'panel.html#'+it.id:'trainer.html#'+it.id,d=it.type==='lesson'?L[it.id]:it.type==='panel'?PN[it.id]:T[it.id];const theory=it.lesson?`<div class="block"><span class="mut">Теорія</span>${row('lesson.html?id='+it.lesson,it.lessonTitle,L[it.lesson])}</div>`:'';return`<div class="card item">${theory}<div class="block"><span class="mut">${it.type==='lesson'?'Урок':it.type==='panel'?'Щит-тренажер':'Тренажер'}</span>${row(u,it.title,d)}</div></div>`}).join(''):'<div class="card mut">Незабаром</div>'}</div>`).join('')}).catch(()=>m.textContent='Не вдалося завантажити course.json');
 </script>
 </main></body></html>

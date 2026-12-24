@@ -104,11 +104,72 @@
   },
   {
    "title": "5. Щит",
-   "items": []
+   "items": [
+    {
+     "type": "panel",
+     "id": "layout1",
+     "title": "Компонування: квартира, 1 фаза",
+     "lesson": "20-shchyt",
+     "lessonTitle": "Щит: з чого складається і як компонувати"
+    },
+    {
+     "type": "panel",
+     "id": "mount1",
+     "title": "Монтаж: квартира, 1 фаза",
+     "lesson": "21-uzo",
+     "lessonTitle": "УЗО: захист людини від ураження"
+    },
+    {
+     "type": "lesson",
+     "id": "22-dyfavtomat",
+     "title": "Урок. Дифавтомат"
+    },
+    {
+     "type": "panel",
+     "id": "relay-spd",
+     "title": "Квартира з реле напруги і ПЗІП",
+     "lesson": "23-rele-napruhy",
+     "lessonTitle": "Реле напруги"
+    },
+    {
+     "type": "lesson",
+     "id": "24-pzip",
+     "title": "Урок. ПЗІП: захист від імпульсних перенапруг"
+    },
+    {
+     "type": "panel",
+     "id": "kontaktor",
+     "title": "Бойлер через контактор",
+     "lesson": "25-kontaktor",
+     "lessonTitle": "Модульний контактор"
+    },
+    {
+     "type": "panel",
+     "id": "afdd",
+     "title": "Спальня з УЗДП",
+     "lesson": "26-uzdp",
+     "lessonTitle": "УЗДП: захист від дугового пробою"
+    },
+    {
+     "type": "panel",
+     "id": "free",
+     "title": "Вільна збірка щита",
+     "lesson": "27-shyny",
+     "lessonTitle": "Шини, крос-модулі і прохідні клеми"
+    }
+   ]
   },
   {
    "title": "6. Три фази",
-   "items": []
+   "items": [
+    {
+     "type": "panel",
+     "id": "house3",
+     "title": "Будинок, 3 фази",
+     "lesson": "28-try-fazy",
+     "lessonTitle": "Трифазний щит"
+    }
+   ]
   },
   {
    "title": "Вільна практика",
