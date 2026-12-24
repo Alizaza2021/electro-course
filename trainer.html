@@ -195,10 +195,10 @@ if(e.type==='switch'&&terms(e).some(t=>NS.some(n=>n(q(t[0]))===n(N))))E.push(`${
 if(e.type==='sensor'){if(c(q('L'))!==c(L))E.push(`${nm}: на вхід L не приходить фаза.`);if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля. Без нуля датчик не працює.`);if(NS.some(n=>n(q('out'))===n(N)))E.push(`${nm}: вихід з’єднаний з нулем.`)}
 if(e.type==='emerg'){const ph=NS.map(n=>n(q('L'))===n(L));if(!ph.some(Boolean))E.push(`${nm}: немає постійної фази L.`);else if(!ph.every(Boolean))E.push(`${nm}: постійна фаза L іде через вимикач. Її підключають напряму, без вимикача.`);
 if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля.`);if(c(q('PE'))!==c(PE))E.push(`${nm}: немає заземлення (PE).`);
-if(wc(q('Ls'))){const sl=NS.map(n=>n(q('Ls'))===n(L));if(!sl.some(Boolean))E.push(`${nm}: на клему L' не приходить фаза.`);else if(sl.every(Boolean))E.push(`${nm}: L' — керована фаза, вона має йти через вимикач.`)}}
+if(LV[lvl].emgsw&&!wc(q('Ls')))E.push(`${nm}: клема L' не підключена. Від неї світильник вмикається вимикачем.`);if(wc(q('Ls'))){const sl=NS.map(n=>n(q('Ls'))===n(L));if(!sl.some(Boolean))E.push(`${nm}: на клему L' не приходить фаза.`);else if(sl.every(Boolean))E.push(`${nm}: L' — керована фаза, вона має йти через вимикач.`)}}
 if(e.type==='socket'){const ph=NS.map(n=>n(q('L'))===n(L));if(!ph.some(Boolean))E.push(`${nm}: немає фази.`);else if(!ph.every(Boolean))E.push(`${nm}: живиться через вимикач, її треба підключати напряму.`);
 if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля.`);if(c(q('PE'))!==c(PE))E.push(`${nm}: немає заземлення (PE).`)}});
-const LO=els.filter(x=>x.type==='lamp').map(l=>NS.map(n=>n(l.id+'.L')===n(L)));
+const LO=els.filter(x=>x.type==='lamp').map(l=>NS.map(n=>n(l.id+'.L')===n(L))).concat(els.filter(x=>x.type==='emerg'&&wc(x.id+'.Ls')).map(x=>NS.map(n=>n(x.id+'.Ls')===n(L))));
 BITS.forEach((b,i)=>{if(i>=8)return;const e=b[0];if(terms(e).some(t=>!wc(tid(e,t))&&!(e.kind==='double'&&t[0][0]==='o')))return;if(b[1]===2&&!wc(e.id+'.o2'))return;if(b[1]===1&&e.kind==='double'&&!wc(e.id+'.o1'))return;
 if(!LO.some(on=>on.some((v,m)=>v!==on[m^(1<<i)])))E.push(`${lab(e)}${e.kind==='double'?` (клавіша ${b[1]})`:''}: не вмикає жодну лампу. Перевірте, куди йде його вихід.`)});
 if(!dev)E.push('Додайте на поле лампи, вимикачі чи розетки.');
@@ -256,7 +256,7 @@ const AUTH=new URLSearchParams(location.search).has('author');
 fetch('levels.json').then(r=>r.json()).then(j=>{LV=j.map(l=>({...l,n:l.id+'. '+l.n,els:()=>l.els.map(e=>{const x=mk(e.type,e.x,e.y,e.type==='panel'?'p':undefined,e.n);if(e.kind)x.kind=e.kind;if(e.amp)x.amp=e.amp;if(e.w)x.w=e.w;if(e.h)x.h=e.h;return x})}));
 let i=LV.findIndex(l=>l.id===location.hash.slice(1));load(i<0?0:i);window.addEventListener('hashchange',()=>{const k=LV.findIndex(l=>l.id===location.hash.slice(1));if(k>=0&&k!==lvl)load(k)})}).catch(()=>say('Не вдалося завантажити рівні (levels.json).'));
 if(AUTH){$('auth').hidden=false;$('anew').onclick=()=>{const n=LV.length+1;LV.push({id:String(n),n:n+'. Новий рівень',t:'',h:'',els:()=>[mk('panel',20,330,'p'),mk('breaker',40,390),mk('box',360,120)]});load(LV.length-1);authFill()};
-$('agen').onclick=()=>{const o={id:$('aid').value,n:$('an').value,t:$('at').value,h:$('ah').value};if($('asw').checked)o.sw=1;if(LV[lvl].sep)o.sep=1;if(LV[lvl].emg)o.emg=1;
+$('agen').onclick=()=>{const o={id:$('aid').value,n:$('an').value,t:$('at').value,h:$('ah').value};if($('asw').checked)o.sw=1;if(LV[lvl].sep)o.sep=1;if(LV[lvl].emg)o.emg=1;if(LV[lvl].emgsw)o.emgsw=1;
 o.els=els.map(e=>{const r={type:e.type,x:Math.round(e.x),y:Math.round(e.y)};if(e.kind&&e.kind!=='single')r.kind=e.kind;if(e.type==='breaker')r.amp=e.amp;if(e.type==='wago')r.n=e.n;if(e.type==='box'){r.w=W(e);r.h=H(e)}return r});
 const t=JSON.stringify(o,null,1);$('aout').value=t;try{navigator.clipboard.writeText(t)}catch(_){}};
 window.authFill=()=>{const l=LV[lvl];$('aid').value=l.id;$('an').value=l.n.replace(/^\d+\.\s*/,'');$('at').value=l.t;$('ah').value=l.h;$('asw').checked=!!l.sw};
