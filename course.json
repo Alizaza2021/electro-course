@@ -57,12 +57,44 @@
     {
      "type": "level",
      "id": "4",
-     "title": "Лампа з двох місць"
+     "title": "Лампа з двох місць",
+     "lesson": "13-prokhidni",
+     "lessonTitle": "Прохідні вимикачі: світло з двох місць"
     },
     {
      "type": "level",
      "id": "5",
-     "title": "Лампа з трьох місць"
+     "title": "Лампа з трьох місць",
+     "lesson": "14-perekhresnyi",
+     "lessonTitle": "Перехресний вимикач: світло з трьох місць"
+    },
+    {
+     "type": "level",
+     "id": "6",
+     "title": "Лампа з датчиком руху",
+     "lesson": "15-datchyk-rukhu",
+     "lessonTitle": "Датчик руху: як підключити"
+    },
+    {
+     "type": "level",
+     "id": "7",
+     "title": "Датчик руху і вимикач",
+     "lesson": "16-datchyk-i-vymykach",
+     "lessonTitle": "Датчик руху і вимикач разом"
+    },
+    {
+     "type": "level",
+     "id": "8",
+     "title": "Два датчики на одну лампу",
+     "lesson": "17-dva-datchyky",
+     "lessonTitle": "Два датчики руху на одну лампу"
+    },
+    {
+     "type": "level",
+     "id": "9",
+     "title": "Аварійний світильник",
+     "lesson": "18-avariinyi",
+     "lessonTitle": "Аварійний світильник з акумулятором"
     }
    ]
   },
@@ -83,7 +115,7 @@
    "items": [
     {
      "type": "level",
-     "id": "6",
+     "id": "10",
      "title": "Вільна збірка"
     }
    ]
