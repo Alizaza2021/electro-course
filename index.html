@@ -9,8 +9,8 @@
 <p><a class="btn" href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p>
 <p class="mut"><small>Прогрес зберігається в цьому браузері.</small></p>
 <script>
-const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},L=ld('ec_lessons'),T=ld('ec_levels'),PN=ld('ec_panel'),TS=ld('ec_tests');
-const dn=i=>i.type==='lesson'?L[i.id]:i.type==='panel'?PN[i.id]:T[i.id],url=i=>i.type==='lesson'?'lesson.html?id='+i.id:(i.type==='panel'?'panel.html#':'trainer.html#')+i.id;
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},L=ld('ec_lessons'),T=ld('ec_levels'),PN=ld('ec_panel'),TS=ld('ec_tests'),GR=ld('ec_groups');
+const dn=i=>i.type==='lesson'?L[i.id]:i.type==='panel'?PN[i.id]:i.type==='groups'?GR[i.id]:T[i.id],url=i=>i.type==='lesson'?'lesson.html?id='+i.id:(i.type==='panel'?'panel.html#':i.type==='groups'?'groups.html#':'trainer.html#')+i.id;
 const row=(h,t,d)=>`<div class="row"><a href="${h}">${t}</a><span class="mark">${d?'✓':''}</span></div>`;
 const card=i=>`<div class="card item">${i.lesson?`<div class="block"><span class="mut">Теорія</span>${row('lesson.html?id='+i.lesson,i.lessonTitle,L[i.lesson])}</div>`:''}<div class="block"><span class="mut">${i.type==='lesson'?'Урок':i.type==='panel'?'Щит-тренажер':'Тренажер'}</span>${row(url(i),i.title,dn(i))}</div></div>`;
 const mod=(x,h)=>`<${h}>${x.title}</${h}>`+(x.items.length?`<div class="grid">${x.items.map(card).join('')}</div>`:`<div class="card mut">Незабаром${x.soon?': '+x.soon:''}</div>`);
