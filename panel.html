@@ -274,7 +274,7 @@ lk.forEach(k=>{const p=phaseOf(n,q(k)),r=p&&pathOf('in.'+p,q(k));if(r){if(!main)
 const km=g.sw&&devs.find(d=>DEFS[d.type].kont&&nets(()=>false)(d.id+'.A1')===nets(()=>false)(q('S')));
 if(km&&main)[pathOf(q('S'),km.id+'.A1'),pathOf('in.N',km.id+'.A2')].forEach(r=>{if(r){r.W.forEach(w=>W.add(w));r.D.forEach(d=>D.add(d))}});
 if(!main){HL=null;render();say(`<b>Л${gi+1} «${esc(g.name)}»</b>Ця лінія ще не підключена до фази.`);return}
-HL={g:gi,W,D};sel=null;render();const nmL=d=>d.nm+(d.st&&d.st!==d.nm?' «'+d.st+'»':'')+(DEFS[d.type].oc||DEFS[d.type].rcd?' '+(DEFS[d.type].oc?'C':'')+d.amp+(DEFS[d.type].oc?'':' А')+(DEFS[d.type].rcd?' / '+d.ma+' мА':''):'');
+HL={g:gi,W,D};sel=null;render();if(task.demo&&!done[task.id])markDone();const nmL=d=>d.nm+(d.st&&d.st!==d.nm?' «'+d.st+'»':'')+(DEFS[d.type].oc||DEFS[d.type].rcd?' '+(DEFS[d.type].oc?'C':'')+d.amp+(DEFS[d.type].oc?'':' А')+(DEFS[d.type].rcd?' / '+d.ma+' мА':''):'');
 say(`<b>Шлях лінії Л${gi+1} «${esc(g.name)}»</b>Ввід → ${[...new Set(main)].map(d=>(DEFS[d.type].spd?'клеми ':'')+esc(nmL(d))).join(' → ')} → ${g.sw?'майстер-вимикач'+(km?' → котушка '+km.nm:''):'кабель'}. Клацніть картку ще раз або порожнє місце, щоб показати весь щит.`)}
 // ---------- прокладка дротів у коробах
 function wc(id){let n=0;for(const w of wires)if(w.a===id||w.b===id)n++;return n}
@@ -440,7 +440,7 @@ if(!gs.some((g,gi)=>phaseOf(n,'g'+gi+'.L1'))&&gs.length&&!E.length)E.push('Жо�
 A.push(...rE,...rA)}
 const ul=a=>'<ul>'+[...new Set(a)].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>',tips=A.length?'<b class="warn">Поради:</b>'+ul(A):'';
 if(E.length)say('<b class="bad">Знайдено помилки:</b>'+ul(E)+tips);
-else{if(!task.demo){done[task.id]=1;try{const d=JSON.parse(localStorage.getItem('ec_panel')||'{}');d[task.id]=1;localStorage.setItem('ec_panel',JSON.stringify(d))}catch(_){}renderTasks()}
+else{if(!task.demo)markDone()
 say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'':gs.some(g=>g.sw)?' Подайте напругу і клацніть майстер-вимикач під щитом: лінії через контактор вимкнуться, решта працюватиме.':' Подайте напругу: клацайте автомати, натисніть «T» на ПЗВ, змініть напругу на вводі.')+tips)}}
 // ---------- керування
 function say(h){$('msg').innerHTML=h}
@@ -524,7 +524,9 @@ $('size').onchange=function(){const ns=+this.value,[R,M]=SIZES[ns],on=devs.filte
 const tr=devs.filter(d=>d.r>=rows());size=ns;setGeom();layTray(tr);const h=nHoles();wires=wires.filter(w=>![w.a,w.b].some(i=>/^(N|PE)\.\d+$/.test(i)&&+i.split('.')[1]>=h));render()};
 $('net').onchange=function(){if(powered){this.value=net;return}net=+this.value;wires=wires.filter(w=>!/^in\.L[23]/.test(w.a)&&!/^in\.L[23]/.test(w.b));render()};
 function layTray(l){trayN=0;if(!l.length)return;let r=rows(),x=0;l.forEach(d=>{const w=w6(d.type);if(x+w>mpr()*6){r++;x=0}d.r=r;d.x=x;x+=w});trayN=r-rows()+1}
-function renderTasks(){$('tsel').innerHTML=TASKS.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${i+1}. ${t.title}${done[t.id]?' ✓':''}</option>`).join('');$('tprev').disabled=ti===0;$('tnext').disabled=ti===TASKS.length-1}
+const byLv=(l,f)=>{let o='',c;l.forEach((x,i)=>{const g=x.lv||0;if(g!==c){if(c!==undefined)o+='</optgroup>';o+=`<optgroup label="${g?'Рівень '+g:'Вільна практика'}">`;c=g}o+=f(x,i)});return o+'</optgroup>'};
+function markDone(){done[task.id]=1;try{const d=JSON.parse(localStorage.getItem('ec_panel')||'{}');d[task.id]=1;localStorage.setItem('ec_panel',JSON.stringify(d))}catch(_){}renderTasks()}
+function renderTasks(){$('tsel').innerHTML=byLv(TASKS,(t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${i+1}. ${t.title}${done[t.id]?' ✓':''}</option>`);$('tprev').disabled=ti===0;$('tnext').disabled=ti===TASKS.length-1}
 $('tsel').onchange=function(){loadTask(+this.value)};$('tprev').onclick=()=>{if(ti>0)loadTask(ti-1)};$('tnext').onclick=()=>{if(ti<TASKS.length-1)loadTask(ti+1)};
 function loadTask(i){ti=i;task=JSON.parse(JSON.stringify(TASKS[i]));powered=false;syncPwr();sel=null;drag=null;cnt=0;size=task.size||12;setGeom();net=task.net||1;HL=null;$('size').value=size;$('net').value=net;volt=230;$('volt').value=230;
 devs=(task.devices||[]).map(s=>{const d=mkDev(s.type,s.r===undefined?-1:s.r,Math.round((s.x||0)*6),s.props);if(s.id)d.id=s.id;if(s.tag)d.tag=s.tag;return d});bars=(task.bars||[]).map((b,k)=>({id:'bar_'+k,r:b.r,x:Math.round(b.x*6),len:b.len,ph:b.ph||1}));wires=(task.wires||[]).map(w=>({a:w[0],b:w[1],c:w[2],s:w[3]}));
@@ -532,7 +534,7 @@ layTray(devs.filter(d=>d.r<0));
 try{history.replaceState(null,'','#'+task.id)}catch(_){}
 $('ttl').textContent=task.title;$('tdesc').textContent=task.desc||'';$('thint').textContent=task.hint||'';$('arr').hidden=!!task.layout;
 $('treqs').innerHTML=(task.reqs||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-say(task.intro||(task.layout?'Перетягніть модулі з лотка на DIN-рейку в правильному порядку і натисніть «Перевірити щит».':'Зберіть щит під завдання, з’єднайте модулі дротами і натисніть «Перевірити щит».'));renderTasks();zmode=task.demo?'f':'w';closePal();if(!mqW.matches)$('tcard').open=!task.demo;$('board').scrollLeft=$('board').scrollTop=0;render()}
+say(task.intro||(task.layout?'Перетягніть модулі з лотка на DIN-рейку в правильному порядку і натисніть «Перевірити щит».':'Зберіть щит під завдання, з’єднайте модулі дротами і натисніть «Перевірити щит».'));renderTasks();zmode=task.demo||task.layout?'f':'w';closePal();if(!mqW.matches)$('tcard').open=!task.demo;$('board').scrollLeft=$('board').scrollTop=0;render()}
 addEventListener('hashchange',()=>{const k=TASKS.findIndex(t=>t.id===location.hash.slice(1));if(k>=0&&k!==ti)loadTask(k)});
 try{done=JSON.parse(localStorage.getItem('ec_panel')||'{}')}catch(_){done={}}
 setGeom();renderPal();

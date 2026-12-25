@@ -1,190 +1,112 @@
 {
- "modules": [
-  {
-   "title": "0. Основи й безпека",
-   "items": [
+  "levels": [
     {
-     "type": "lesson",
-     "id": "00-zvidky",
-     "title": "Урок 1. Звідки береться електрика"
+      "id": "1",
+      "title": "Початківець",
+      "who": "Починаю з нуля",
+      "goal": "Навчишся збирати розподільчу коробку, підключати світло й розетки, вибирати автомат і кабель.",
+      "modules": [
+        {
+          "title": "Основи й безпека",
+          "items": [
+            {"type": "lesson", "id": "00-zvidky", "title": "Звідки береться електрика"},
+            {"type": "lesson", "id": "01-osnovy", "title": "Що таке електрика простими словами"}
+          ]
+        },
+        {
+          "title": "Перше коло",
+          "items": [
+            {"type": "level", "id": "1", "title": "Лампа з вимикачем", "lesson": "10-korobka-lampa", "lessonTitle": "Коробка: лампа і вимикач"},
+            {"type": "level", "id": "2", "title": "Дві розетки через коробку", "lesson": "11-korobka-rozetky", "lessonTitle": "Коробка: кілька розеток"},
+            {"type": "level", "id": "3", "title": "Світло і розетки: дві групи", "lesson": "12-korobka-razom", "lessonTitle": "Дві групи: світло і розетки"}
+          ]
+        },
+        {
+          "title": "Автомат і кабель",
+          "items": [
+            {"type": "lesson", "id": "02-avtomat", "title": "Автомат і кабель: як вибрати"}
+          ]
+        }
+      ]
     },
     {
-     "type": "lesson",
-     "id": "01-osnovy",
-     "title": "Урок 2. Що таке електрика простими словами"
+      "id": "2",
+      "title": "Середній",
+      "who": "Умію підключити світло й розетки",
+      "goal": "Навчишся керувати світлом з кількох місць, ставити датчики і збереш щит квартири.",
+      "modules": [
+        {
+          "title": "Світло з кількох місць",
+          "items": [
+            {"type": "level", "id": "4", "title": "Лампа з двох місць", "lesson": "13-prokhidni", "lessonTitle": "Прохідні вимикачі"},
+            {"type": "level", "id": "5", "title": "Лампа з трьох місць", "lesson": "14-perekhresnyi", "lessonTitle": "Перехресний вимикач"}
+          ]
+        },
+        {
+          "title": "Датчики й аварійне світло",
+          "items": [
+            {"type": "level", "id": "6", "title": "Лампа з датчиком руху", "lesson": "15-datchyk-rukhu", "lessonTitle": "Датчик руху: як підключити"},
+            {"type": "level", "id": "7", "title": "Датчик руху і вимикач", "lesson": "16-datchyk-i-vymykach", "lessonTitle": "Датчик руху і вимикач разом"},
+            {"type": "level", "id": "8", "title": "Два датчики на одну лампу", "lesson": "17-dva-datchyky", "lessonTitle": "Два датчики руху на одну лампу"},
+            {"type": "level", "id": "9", "title": "Аварійний світильник з вимикачем", "lesson": "18-avariinyi", "lessonTitle": "Аварійний світильник"}
+          ]
+        },
+        {
+          "title": "Навантаження й групи",
+          "soon": "потужність техніки, розподіл ліній у квартирі",
+          "items": []
+        },
+        {
+          "title": "Щит квартири",
+          "items": [
+            {"type": "lesson", "id": "21-pzv", "title": "ПЗВ: захист людини від ураження"},
+            {"type": "lesson", "id": "22-dyfavtomat", "title": "Дифавтомат"},
+            {"type": "panel", "id": "layout1", "title": "Компонування: щит квартири", "lesson": "20-shchyt", "lessonTitle": "Щит квартири: з чого складається"},
+            {"type": "panel", "id": "mount1", "title": "Монтаж: щит квартири", "lesson": "27-shyny", "lessonTitle": "Шини, крос-модулі і прохідні клеми"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Профі",
+      "who": "Умію зібрати щит квартири",
+      "goal": "Додаси до щита повний захист і керування, розберешся з трьома фазами і великим щитом будинку.",
+      "modules": [
+        {
+          "title": "Повний захист щита",
+          "items": [
+            {"type": "lesson", "id": "23-rele-napruhy", "title": "Реле напруги"},
+            {"type": "panel", "id": "relay-spd", "title": "Квартира з реле напруги і ПЗІП", "lesson": "24-pzip", "lessonTitle": "ПЗІП: захист від імпульсних перенапруг"},
+            {"type": "panel", "id": "afdd", "title": "Спальня з ПЗДП", "lesson": "26-pzdp", "lessonTitle": "ПЗДП: захист від дугового пробою"}
+          ]
+        },
+        {
+          "title": "Керування",
+          "items": [
+            {"type": "panel", "id": "maister", "title": "Квартира з майстер-вимикачем", "lesson": "25-maister-vymykach", "lessonTitle": "Майстер-вимикач"}
+          ]
+        },
+        {
+          "title": "Три фази й великий щит",
+          "items": [
+            {"type": "panel", "id": "house3", "title": "Будинок, 3 фази", "lesson": "28-try-fazy", "lessonTitle": "Трифазний щит"},
+            {"type": "panel", "id": "zrazok", "title": "Зразок: щит будинку на 72 модулі", "lesson": "29-velykyi-shchyt", "lessonTitle": "Великий щит: як його розкласти і читати"}
+          ]
+        },
+        {
+          "title": "Вимірювання й несправності",
+          "soon": "вимірювання, пошук несправностей, системи заземлення, селективність",
+          "items": []
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "1. Перше коло",
-   "items": [
-    {
-     "type": "level",
-     "id": "1",
-     "title": "Лампа з вимикачем",
-     "lesson": "10-korobka-lampa",
-     "lessonTitle": "Коробка: лампа і вимикач"
-    },
-    {
-     "type": "level",
-     "id": "2",
-     "title": "Дві розетки через коробку",
-     "lesson": "11-korobka-rozetky",
-     "lessonTitle": "Коробка: кілька розеток"
-    },
-    {
-     "type": "level",
-     "id": "3",
-     "title": "Світло і розетки: дві групи",
-     "lesson": "12-korobka-razom",
-     "lessonTitle": "Дві групи: світло і розетки"
-    }
-   ]
-  },
-  {
-   "title": "2. Автомат і кабель",
-   "items": [
-    {
-     "type": "lesson",
-     "id": "02-avtomat",
-     "title": "Урок. Автомат і кабель: як вибрати"
-    }
-   ]
-  },
-  {
-   "title": "3. Керування світлом",
-   "items": [
-    {
-     "type": "level",
-     "id": "4",
-     "title": "Лампа з двох місць",
-     "lesson": "13-prokhidni",
-     "lessonTitle": "Прохідні вимикачі: світло з двох місць"
-    },
-    {
-     "type": "level",
-     "id": "5",
-     "title": "Лампа з трьох місць",
-     "lesson": "14-perekhresnyi",
-     "lessonTitle": "Перехресний вимикач: світло з трьох місць"
-    },
-    {
-     "type": "level",
-     "id": "6",
-     "title": "Лампа з датчиком руху",
-     "lesson": "15-datchyk-rukhu",
-     "lessonTitle": "Датчик руху: як підключити"
-    },
-    {
-     "type": "level",
-     "id": "7",
-     "title": "Датчик руху і вимикач",
-     "lesson": "16-datchyk-i-vymykach",
-     "lessonTitle": "Датчик руху і вимикач разом"
-    },
-    {
-     "type": "level",
-     "id": "8",
-     "title": "Два датчики на одну лампу",
-     "lesson": "17-dva-datchyky",
-     "lessonTitle": "Два датчики руху на одну лампу"
-    },
-    {
-     "type": "level",
-     "id": "9",
-     "title": "Аварійний світильник з вимикачем",
-     "lesson": "18-avariinyi",
-     "lessonTitle": "Аварійний світильник: від вимикача і від акумулятора"
-    }
-   ]
-  },
-  {
-   "title": "4. Навантаження й групи",
-   "items": []
-  },
-  {
-   "title": "5. Щит",
-   "items": [
-    {
-     "type": "panel",
-     "id": "layout1",
-     "title": "Компонування: квартира, 1 фаза",
-     "lesson": "20-shchyt",
-     "lessonTitle": "Щит: з чого складається і як компонувати"
-    },
-    {
-     "type": "panel",
-     "id": "zrazok",
-     "title": "Зразок: зібраний щит будинку, 3 фази"
-    },
-    {
-     "type": "panel",
-     "id": "mount1",
-     "title": "Монтаж: квартира, 1 фаза",
-     "lesson": "21-pzv",
-     "lessonTitle": "ПЗВ: захист людини від ураження"
-    },
-    {
-     "type": "lesson",
-     "id": "22-dyfavtomat",
-     "title": "Урок. Дифавтомат"
-    },
-    {
-     "type": "panel",
-     "id": "relay-spd",
-     "title": "Квартира з реле напруги і ПЗІП",
-     "lesson": "23-rele-napruhy",
-     "lessonTitle": "Реле напруги"
-    },
-    {
-     "type": "lesson",
-     "id": "24-pzip",
-     "title": "Урок. ПЗІП: захист від імпульсних перенапруг"
-    },
-    {
-     "type": "panel",
-     "id": "maister",
-     "title": "Квартира з майстер-вимикачем",
-     "lesson": "25-maister-vymykach",
-     "lessonTitle": "Майстер-вимикач"
-    },
-    {
-     "type": "panel",
-     "id": "afdd",
-     "title": "Спальня з ПЗДП",
-     "lesson": "26-pzdp",
-     "lessonTitle": "ПЗДП: захист від дугового пробою"
-    },
-    {
-     "type": "panel",
-     "id": "free",
-     "title": "Вільна збірка щита",
-     "lesson": "27-shyny",
-     "lessonTitle": "Шини, крос-модулі і прохідні клеми"
-    }
-   ]
-  },
-  {
-   "title": "6. Три фази",
-   "items": [
-    {
-     "type": "panel",
-     "id": "house3",
-     "title": "Будинок, 3 фази",
-     "lesson": "28-try-fazy",
-     "lessonTitle": "Трифазний щит"
-    }
-   ]
-  },
-  {
-   "title": "Вільна практика",
-   "items": [
-    {
-     "type": "level",
-     "id": "10",
-     "title": "Вільна збірка"
-    }
-   ]
+  ],
+  "extra": {
+    "title": "Вільна практика",
+    "items": [
+      {"type": "level", "id": "10", "title": "Вільна збірка проводки"},
+      {"type": "panel", "id": "free", "title": "Вільна збірка щита"}
+    ]
   }
- ]
 }
