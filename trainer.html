@@ -134,7 +134,17 @@ for(const y of [h*.3,h*.7])r+=`<circle cx="0" cy="${y}" r="8" fill="#cfccc4" str
 for(const x of [w*.3,w*.7])r+=`<circle cx="${x}" cy="0" r="8" fill="#cfccc4" stroke="#8a867b"/><circle cx="${x}" cy="${h}" r="8" fill="#cfccc4" stroke="#8a867b"/>`;
 r+=`<text x="34" y="26" font-size="11" font-weight="600" fill="#6b675d">Розподільча коробка</text>`;
 return r+`<g data-rs="${e.id}" style="cursor:nwse-resize"><rect x="${w-30}" y="${h-30}" width="30" height="30" fill="transparent"/><path d="M${w-8} ${h-22}L${w-22} ${h-8}M${w-8} ${h-15}L${w-15} ${h-8}" stroke="#6b675d" stroke-width="2" stroke-linecap="round"/></g>`}}}
-function wireSvg(a,b,c,w,i,sc){const d=`M${a.x},${a.y} Q${(a.x+b.x)/2},${Math.max(a.y,b.y)+45} ${b.x},${b.y}`,t=3+Math.sqrt(sc||1.5)*1.2,mx=(a.x+b.x)/2,my=.25*a.y+.25*b.y+.5*(Math.max(a.y,b.y)+45);
+// кожен дріт вибирає провисання, за якого не лежить уздовж іншого дроту
+const SAG=[45,15,80,-20,115,-60,150,-110];
+function sagPts(a,b,k){const o=[],cx=(a.x+b.x)/2,cy=Math.max(a.y,b.y)+k;for(let i=0;i<=22;i++){const t=i/22,u=1-t;o.push([u*u*a.x+2*u*t*cx+t*t*b.x,u*u*a.y+2*u*t*cy+t*t*b.y])}return o}
+let sagKey='';
+function sags(pos){if(drag||wires.length>60)return;const key=wires.map(w=>[w.a,w.b,pos[w.a].x,pos[w.a].y,pos[w.b].x,pos[w.b].y].join()).join('|');if(key===sagKey)return;sagKey=key;
+const near=(p,q)=>{let n=0;for(let i=1;i<p.length-1;i++){const [x,y]=p[i];for(let j=1;j<q.length;j++){const [ax,ay]=q[j-1],bx=q[j][0]-ax,by=q[j][1]-ay,l=bx*bx+by*by||1,t=Math.max(0,Math.min(1,((x-ax)*bx+(y-ay)*by)/l)),ex=ax+t*bx-x,ey=ay+t*by-y;if(ex*ex+ey*ey<100){n++;break}}}return n};
+const TT=Object.values(pos);
+const V=wires.map(w=>{const a=pos[w.a],b=pos[w.b],L=Math.hypot(a.x-b.x,a.y-b.y);return w.fixed?null:SAG.map(k=>({k,p:sagPts(a,b,k),l:L})).filter(o=>o.p.every(q=>q[1]>6&&q[1]<614)).map(o=>{o.c=Math.abs(o.k-45)/120+(o.k===45?0:.1);TT.forEach(t=>{if(t!==a&&t!==b&&o.p.some(q=>(q[0]-t.x)**2+(q[1]-t.y)**2<121))o.c+=.8});return o})}),cur=V.map(v=>v&&v[0]);
+for(let r=0;r<3;r++)V.forEach((v,i)=>{if(!v||v.length<2)return;let best=null,bc=1e9;v.forEach(o=>{let c=o.c;cur.forEach((q,j)=>{if(q&&j!==i)c+=near(o.p,q.p)*o.l/22/18+near(q.p,o.p)*q.l/22/18});if(c<bc-.01){bc=c;best=o}});cur[i]=best});
+wires.forEach((w,i)=>w.k=cur[i]?cur[i].k:45)}
+function wireSvg(a,b,c,w,i,sc,k=45){const d=`M${a.x},${a.y} Q${(a.x+b.x)/2},${Math.max(a.y,b.y)+k} ${b.x},${b.y}`,t=3+Math.sqrt(sc||1.5)*1.2,mx=(a.x+b.x)/2,my=.25*a.y+.25*b.y+.5*(Math.max(a.y,b.y)+k);
 let s=`<path d="${d}" fill="none" stroke="#0005" stroke-width="${t+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${COL[c][0]}" stroke-width="${t}" stroke-linecap="round"/>`;
 if(c==='yg')s+=`<path d="${d}" fill="none" stroke="#2e9d3f" stroke-width="${t}" stroke-dasharray="9 9"/>`;
 if(w!==undefined)s+=`<text x="${mx}" y="${my+3}" font-size="10" font-weight="600" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${sc||1.5}</text><path d="${d}" data-w="${i}" fill="none" stroke="transparent" stroke-width="16" style="cursor:pointer"/>`;return s}
@@ -142,7 +152,7 @@ const HR=matchMedia('(pointer:coarse)').matches?15:9;
 function render(){tripCheck();const T=allT(),pos={};T.forEach(t=>pos[t.id]=t);
 const sorted=[...els.filter(e=>e.type==='box'),...els.filter(e=>e.type!=='box')];
 let s=sorted.map(e=>`<g data-e="${e.id}" transform="translate(${e.x},${e.y})" style="cursor:${(e.type==='switch'||e.type==='sensor')&&powered?'pointer':'grab'}">${body(e)}${e.id===sel?`<rect x="-4" y="-4" width="${W(e)+8}" height="${H(e)+8}" rx="6" fill="none" stroke="#c8501e" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/>`:''}</g>`).join('');
-s+=wires.map((w,i)=>wireSvg(pos[w.a],pos[w.b],w.c,w.fixed?undefined:1,i,w.s)).join('');
+sags(pos);s+=wires.map((w,i)=>wireSvg(pos[w.a],pos[w.b],w.c,w.fixed?undefined:1,i,w.s,w.k)).join('');
 if(tmp)s+=`<path d="M${tmp.x1},${tmp.y1} L${tmp.x2},${tmp.y2}" stroke="${COL[color==="auto"?(drag&&drag.col)||"brown":color][0]}" stroke-width="4" stroke-dasharray="6 5" fill="none" pointer-events="none"/>`;
 s+=T.map(t=>{const used=wc(t.id)>0;
 if(t.e.type==='socket')return `<g data-t="${t.id}" style="cursor:crosshair"><circle cx="${t.x}" cy="${t.y}" r="7.2" fill="#1c1c1c"/><circle cx="${t.x}" cy="${t.y}" r="5.4" fill="${used?'#6b6254':'#e0cba4'}" stroke="#5c4d32" stroke-width=".8"/><rect x="${t.x-3.4}" y="${t.y-.7}" width="6.8" height="1.4" rx=".4" fill="#2b261e" pointer-events="none"/><circle cx="${t.x}" cy="${t.y}" r="${HR}" fill="transparent"/></g>`;
@@ -256,7 +266,7 @@ renderCols();
 const AUTH=new URLSearchParams(location.search).has('author');
 fetch('levels.json').then(r=>r.json()).then(j=>{LV=j.map(l=>({...l,n:l.id+'. '+l.n,els:()=>l.els.map(e=>{const x=mk(e.type,e.x,e.y,e.type==='panel'?'p':undefined,e.n);if(e.kind)x.kind=e.kind;if(e.amp)x.amp=e.amp;if(e.w)x.w=e.w;if(e.h)x.h=e.h;return x})}));
 let i=LV.findIndex(l=>l.id===location.hash.slice(1));load(i<0?0:i);window.addEventListener('hashchange',()=>{const k=LV.findIndex(l=>l.id===location.hash.slice(1));if(k>=0&&k!==lvl)load(k)})}).catch(()=>say('Не вдалося завантажити завдання (levels.json).'));
-if(AUTH){$('auth').hidden=false;$('anew').onclick=()=>{const n=LV.length+1;LV.push({id:String(n),n:n+'. Нове завдання',t:'',h:'',els:()=>[mk('panel',20,330,'p'),mk('breaker',40,390),mk('box',360,120)]});load(LV.length-1);authFill()};
+if(AUTH){$('auth').hidden=false;$('anew').onclick=()=>{const n=Math.max(...LV.map(l=>+l.id||0))+1;LV.push({id:String(n),n:n+'. Нове завдання',t:'',h:'',els:()=>[mk('panel',20,330,'p'),mk('breaker',40,390),mk('box',360,120)]});load(LV.length-1);authFill()};
 $('agen').onclick=()=>{const o={id:$('aid').value,n:$('an').value,t:$('at').value,h:$('ah').value};if(LV[lvl].lv)o.lv=LV[lvl].lv;if($('asw').checked)o.sw=1;if(LV[lvl].sep)o.sep=1;if(LV[lvl].emg)o.emg=1;if(LV[lvl].emgsw)o.emgsw=1;
 o.els=els.map(e=>{const r={type:e.type,x:Math.round(e.x),y:Math.round(e.y)};if(e.kind&&e.kind!=='single')r.kind=e.kind;if(e.type==='breaker')r.amp=e.amp;if(e.type==='wago')r.n=e.n;if(e.type==='box'){r.w=W(e);r.h=H(e)}return r});
 const t=JSON.stringify(o,null,1);$('aout').value=t;try{navigator.clipboard.writeText(t)}catch(_){}};
