@@ -27,9 +27,11 @@ summary{cursor:pointer;font-weight:600}
 .cats button{display:flex;flex-direction:column;align-items:center;gap:3px;border-color:transparent;background:none;font-size:13px;padding:6px 12px}
 .cats button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
 .cats button.on{background:none;color:var(--acc);border-color:var(--acc)}
-.cats input{flex:1 1 150px;min-width:130px;align-self:center}
-.items{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.items:empty{display:none}
+.cats input{flex:0 1 190px;min-width:120px;margin-left:auto;align-self:center}
+#props input:not([type]),#props input[data-p=lab]{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.top h1{margin:0}.top p{margin:0}
+#pal{position:relative;padding:6px 10px}
+.items{display:flex;flex-wrap:wrap;gap:8px;position:absolute;z-index:6;left:-1px;right:-1px;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 10px 28px #0004;max-height:60vh;overflow:auto}
 .items button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;line-height:1.25;padding:8px 10px;max-width:150px}
 .items svg{display:block;height:74px;width:auto}
 .items small{font-size:11px}
@@ -42,13 +44,11 @@ summary{cursor:pointer;font-weight:600}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 small{color:var(--mut)}
 #props{min-height:38px}
-.zoom{margin-left:auto;display:flex;gap:4px;align-items:center}
+.bwrap{position:relative}.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:2px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 4px 14px #0003}.zoom button{border-color:transparent;background:none}
 .zoom button{padding:6px 10px}.zoom span{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.zoom{margin-left:0}.cats button{padding:5px 7px;font-size:12px}}
+@media (max-width:640px){.zoom{position:static;justify-content:center;margin-top:6px;box-shadow:none;font-size:14px}.cats button{padding:5px 7px;font-size:12px}}
 </style></head><body><main>
-<p><a href="index.html">← До курсу</a> · <a href="trainer.html">Електричний конструктор</a> · <a href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p>
-<h1>Щит-тренажер</h1>
-<p class="sub">Щит у справжніх пропорціях: 1 модуль = 18 мм. Нормативна база: Україна, система TN-S (L, N і PE окремо).</p>
+<div class="top"><h1>Щит-тренажер</h1><p><a href="index.html">← До курсу</a> · <a href="trainer.html">Електричний конструктор</a> · <a href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p></div>
 <div class="row"><label>Завдання: <select id="tsel"></select></label><button id="tprev" aria-label="Попереднє завдання">←</button><button id="tnext" aria-label="Наступне завдання">→</button>
 <label>Розмір щита: <select id="size"></select></label><label>Мережа: <select id="net"><option value="1">1 фаза (L, N, PE)</option><option value="3">3 фази (L1, L2, L3, N, PE)</option></select></label></div>
 <div class="wrap"><div class="side" id="side"><details class="card" open id="tcard"><summary id="ttl"></summary><span id="tdesc"></span><ul class="reqs" id="treqs"></ul><small id="thint"></small></details>
@@ -60,17 +60,18 @@ small{color:var(--mut)}
 <li><b style="display:inline">Нижня рейка</b> — шини N кожного УЗО, прохідні клеми, розетка на DIN-рейку. Звідси виходять кабелі.</li>
 <li><b style="display:inline">Дроти</b> йдуть у коробах між рейками і збоку, а не поверх модулів. На кінцях — наконечники.</li></ul></details>
 </div><div>
-<div class="card" style="margin-top:8px"><div class="cats" id="cats"></div><div class="items" id="items"></div></div>
-<div class="row"><button id="chk">Перевірити щит</button><button id="pwr">Подати напругу</button><label>На вводі: <select id="volt"><option value="230">230 В (норма)</option><option value="270">270 В (перенапруга)</option><option value="160">160 В (просідання)</option></select></label><button id="arr">Розставити за логікою</button><button id="clr">Прибрати всі дроти</button>
-<div class="zoom"><button id="zo" aria-label="Зменшити">−</button><span id="zv"></span><button id="zi" aria-label="Збільшити">+</button><button id="zw">По ширині</button><button id="zf">Весь щит</button></div></div>
+<div class="card" id="pal" style="margin-top:8px"><div class="cats" id="cats"></div><div class="items" id="items"></div></div>
+<div class="row"><button id="chk">Перевірити щит</button><button id="pwr">Подати напругу</button><label>На вводі: <select id="volt"><option value="230">230 В (норма)</option><option value="270">270 В (перенапруга)</option><option value="160">160 В (просідання)</option></select></label><button id="arr">Розставити за логікою</button><button id="clr">Прибрати всі дроти</button></div>
 <div class="card" id="msg" aria-live="polite"></div>
 <div class="row" id="props"></div>
-<div class="board" id="board"><svg id="svg" role="img" aria-label="Робоче поле щита"><defs id="defs"></defs><g id="lay"></g><g id="ov" pointer-events="none"></g></svg></div></div></div>
-<p><small>Модуль додається кнопкою і стає туди, де йому місце за логікою щита; його можна перетягнути. Дріт тягнеться від клеми до клеми, колір і переріз підбираються самі. У гвинтову клему входить до двох дротів, в отвір шини — один. Клацніть дріт або модуль, щоб вибрати його, змінити параметри чи видалити. Під напругою клацання по модулю вмикає або вимикає його, «T» на УЗО — перевірка. Порожнє місце можна тягнути, щоб посунути щит.</small></p>
+<div class="bwrap" id="bwrap"><div class="board" id="board"><svg id="svg" role="img" aria-label="Робоче поле щита"><defs id="defs"></defs><g id="lay"></g><g id="ov" pointer-events="none"></g></svg></div><div class="zoom"><button id="zo" aria-label="Зменшити">−</button><span id="zv"></span><button id="zi" aria-label="Збільшити">+</button><button id="zw">По ширині</button><button id="zf">Весь щит</button></div></div></div></div>
+<p><small>Щит намальований у справжніх пропорціях: 1 модуль = 18 × 85 мм, рейка 35 мм. Нормативна база: Україна, система TN-S. Клацніть картку лінії під щитом, щоб побачити її шлях від вводу. Модуль додається кнопкою і стає туди, де йому місце за логікою щита; його можна перетягнути. Дріт тягнеться від клеми до клеми, колір і переріз підбираються самі. У гвинтову клему входить до двох дротів, в отвір шини — один. Клацніть дріт або модуль, щоб вибрати його, змінити параметри чи видалити. Під напругою клацання по модулю вмикає або вимикає його, «T» на УЗО — перевірка. Порожнє місце можна тягнути, щоб посунути щит.</small></p>
 <script>
 const $=id=>document.getElementById(id),svg=$('svg');
 // 1 мм = 2 px; 1 модуль = 18 мм = 36 px; висота модуля 85 мм; рейка 35 мм
-const MW=36,Q=6,DH=170,DUCT=110,GAP=20,PITCH=DH+2*GAP+DUCT,FR=22,SIDE=80,RX=FR+6+SIDE+14,D0=FR+94,INY=FR+76;
+const MW=36,Q=6,DH=170,GAP=20,FR=22,D0=FR+94,INY=FR+76;let DUCT=110,PITCH=320,SIDE=80,RX=122;
+// крок рейок: 160 мм у малому щиті, 180 мм у середньому, 200 мм у великому
+function setGeom(){[DUCT,SIDE]=size>=48?[190,112]:size>=24?[150,96]:[110,80];PITCH=DH+2*GAP+DUCT;RX=FR+6+SIDE+14;defs()}
 const SIZES={6:[1,6],12:[1,12],18:[1,18],24:[2,12],36:[3,12],48:[4,12],54:[3,18],72:[4,18]};
 const AMPS=[6,10,13,16,20,25,32,40,50,63],SECS=[1.5,2.5,4,6,10,16],SMAX={1.5:10,2.5:16,4:25,6:32,10:50,16:63},SW={1.5:5,2.5:6,4:7,6:8,10:9.5,16:11},FER={1.5:'#23272b',2.5:'#2f6fe0',4:'#8a9096',6:'#e0b400',10:'#c43a2b',16:'#2b55a8'};
 const PH3=['L1','L2','L3'],COLW={brown:'#7a4522',black:'#22262a',grey:'#8d9499',blue:'#2a5fe0',yg:'#3a9a43'},CNAME={brown:'коричневий',black:'чорний',grey:'сірий',blue:'синій',yg:'жовто-зелений'};
@@ -96,8 +97,8 @@ cross4:{w:4,name:'Крос-модуль 4×7',pre:'XD',box:[0,170],strips:[{k:'L
 clL:{w:1/3,name:'Прохідна клема L',pre:'XT',box:[29,112],pol:'L',top:[T('t','')],bot:[T('b','')],always:[['t','b']],props:{},col:'#b4bac0',one:1},
 clN:{w:1/3,name:'Прохідна клема N',pre:'XT',box:[29,112],pol:'N',top:[T('t','')],bot:[T('b','')],always:[['t','b']],props:{},col:'#4a86de',one:1},
 clPE:{w:1/3,name:'Прохідна клема PE',pre:'XT',box:[29,112],pol:'PE',top:[T('t','')],bot:[T('b','')],always:[['t','b']],props:{},col:'#d8c42a',one:1},
-nbus:{w:3,name:'Шина N на DIN',pre:'N',box:[52,66],strips:[{k:'b',p:'N',y:88,x:12,n:7,dx:14,up:0,c:'#c9a24b'}],always:[hol('b',7)],props:{},col:'#2a5fe0'},
-pebus:{w:3,name:'Шина PE на DIN',pre:'PE',box:[52,66],strips:[{k:'b',p:'PE',y:88,x:12,n:7,dx:14,up:0,c:'#c9a24b'}],always:[hol('b',7)],props:{},col:'#3a9a43'},
+nbus:{w:2.5,name:'Шина N на DIN',pre:'N',box:[52,66],strips:[{k:'b',p:'N',y:73,x:9,n:7,dx:12,up:0,flex:1,c:'#c9a24b'}],always:[hol('b',7)],props:{},col:'#2a5fe0'},
+pebus:{w:2.5,name:'Шина PE на DIN',pre:'PE',box:[52,66],strips:[{k:'b',p:'PE',y:73,x:9,n:7,dx:12,up:0,flex:1,c:'#c9a24b'}],always:[hol('b',7)],props:{},col:'#3a9a43'},
 sock:{w:2.5,name:'Розетка на DIN-рейку',pre:'XS',top:[T('L','L'),T('PE','PE'),T('N','N')],bot:[],poles:[],sock:1,props:{}}};
 const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const CATS=[['Автомати',I('<rect x="8" y="3" width="8" height="18" rx="1.5"/><path d="M12 8v6M10 14h4"/>'),['mcb1','mcb2','mcb3','mcb4']],
@@ -108,28 +109,28 @@ const CATS=[['Автомати',I('<rect x="8" y="3" width="8" height="18" rx="1
 ['Гребінки',I('<path d="M3 8h18v4H3zM6 12v5M10 12v5M14 12v5M18 12v5"/>'),['bar1','bar3']],
 ['Розподіл',I('<path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="17" cy="17" r="1.4"/>'),['cross2','cross4','nbus','pebus']],
 ['Клеми',I('<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/>'),['clL','clN','clPE','sock']]];
-let TASKS=[],ti=0,task=null,size=12,net=1,devs=[],bars=[],wires=[],cnt=0,sel=null,drag=null,powered=false,volt=230,done={},trayN=0,LK=null,TC=null,zoom=1,zmode='w',cat=0;
+let TASKS=[],ti=0,task=null,size=12,net=1,devs=[],bars=[],wires=[],cnt=0,sel=null,drag=null,powered=false,volt=230,done={},trayN=0,LK=null,TC=null,zoom=1,zmode='w',cat=-1;
 const w6=t=>Math.round(DEFS[t].w*6),pxW=t=>w6(t)*Q;
 const mkDev=(type,r,x,props)=>({id:type+'_'+(++cnt),type,r,x,on:true,trip:false,...JSON.parse(JSON.stringify(DEFS[type].props)),...(props||{})});
 const rows=()=>SIZES[size][0],mpr=()=>SIZES[size][1],span=()=>mpr()*MW,encW=()=>2*RX+span();
-const ductY=k=>D0+k*PITCH,NY=()=>ductY(rows())+DUCT+24,PY=()=>NY()+34,GY=()=>PY()+44,encH=()=>GY()+50;
+const ductY=k=>D0+k*PITCH,dh=k=>k===rows()?Math.min(DUCT,120):DUCT,NY=()=>ductY(rows())+dh(rows())+24,PY=()=>NY()+34,GY=()=>PY()+(hasLines()?92:44),encH=()=>GY()+50;
 const hasLines=()=>!!(task&&task.groups&&task.groups.length);
-const trayTop=()=>encH()+(hasLines()?160:26);
+const trayTop=()=>encH()+(hasLines()?184:26);
 const rowTop=r=>r>=rows()?trayTop()+34+(r-rows())*(DH+46):ductY(r)+DUCT+GAP;
 const devX=d=>RX+d.x*Q;
 const polOf=(D,l)=>D.pol||(l==='N'?'N':l==='PE'?'PE':/^L[123]$/.test(l)?l:'L');
 function termsOf(d){const D=DEFS[d.type],w=pxW(d.type),x0=devX(d),y0=rowTop(d.r),o=[],inn=d.r<rows();
 const b=D.box||[0,DH],cap=D.strips||D.one?1:2;
 const add=(k,l,p,x,up,hy)=>{const y=y0+(up?b[0]:b[0]+b[1]);o.push({id:d.id+'.'+k,key:k,label:l,pol:p,x,y,side:up?'top':'bot',d,cap,duct:inn?(up?d.r:d.r+1):null,cls:up?'D':'U',hy:hy===undefined?undefined:y0+hy,sy:up?y0+22:y0+DH-22,pit:up?w/D.topN:w/D.botN})};
-if(D.strips)D.strips.forEach(s=>{for(let i=0;i<s.n;i++)add(s.k+'_'+i,'',s.p,x0+s.x+i*(s.dx||18),!!s.up,s.y)});
+if(D.strips)D.strips.forEach(s=>{for(let i=0;i<s.n;i++){add(s.k+'_'+i,'',s.p,x0+s.x+i*(s.dx||18),!!s.up,s.y);if(s.flex&&inn)o[o.length-1].flex=[{duct:d.r,cls:'D',y:y0+b[0]},{duct:d.r+1,cls:'U',y:y0+b[0]+b[1]}]}});
 else{D.topN=D.top.length;D.botN=D.bot.length||1;D.top.forEach((t,i)=>t&&add(t[0],t[1],polOf(D,t[1]),x0+w*(i+.5)/D.top.length,true));D.bot.forEach((t,i)=>t&&add(t[0],t[1],polOf(D,t[1]),x0+w*(i+.5)/D.bot.length,false))}
 return o}
-function linesLay(){const gs=task&&task.groups||[];if(!gs.length)return[];const u=gs.reduce((a,g)=>a+(g.ph===3?1.45:1),0),s=Math.max(54,Math.min(92,span()/u));let x=RX;const out=gs.map(g=>{const ks=g.ph===3?['L1','L2','L3','N','PE']:['L1','N','PE'],w=s*(g.ph===3?1.45:1),c=x+w/2,k0=Math.round((c-(ks.length-1)*9-RX-12)/18);x+=w;return{g,ks,w,x0:RX+12+k0*18,c:RX+12+k0*18+(ks.length-1)*9}});out.forEach((L,i)=>{const f=o=>o?Math.abs(o.c-L.c)*L.w/(L.w+o.w):99;L.cw=2*Math.min(f(out[i-1]),f(out[i+1]),62)-4});return out}
+function linesLay(){const gs=task&&task.groups||[];if(!gs.length)return[];const u=gs.reduce((a,g)=>a+(g.ph===3?1.45:1),0),s=Math.min(92,span()/u),sp=s<58?14:18;let x=RX;const out=gs.map(g=>{const ks=g.ph===3?['L1','L2','L3','N','PE']:['L1','N','PE'],w=s*(g.ph===3?1.45:1),c=x+w/2,k0=Math.round((c-(ks.length-1)*9-RX-12)/18),x0=sp<18?Math.round(c-(ks.length-1)*sp/2):RX+12+k0*18;x+=w;return{g,ks,w,x0,sp,c:x0+(ks.length-1)*sp/2}});if(s>=74)out.forEach((L,i)=>{const f=o=>o?Math.abs(o.c-L.c)*L.w/(L.w+o.w):99;L.cw=2*Math.min(f(out[i-1]),f(out[i+1]),62)-4;L.k=L.c});else{const W=Math.min(encW()-6,u*92),s2=W/u;let q=(encW()-W)/2;out.forEach(L=>{const w=s2*(L.g.ph===3?1.45:1);L.k=q+w/2;L.cw=w-5;q+=w})}return out}
 const nHoles=()=>Math.floor((span()-20)/18);
 function fixedTerms(){const o=[],R=rows(),ins=net===3?['L1','L2','L3','N','PE']:['L1','N','PE'];
 ins.forEach((k,i)=>o.push({id:'in.'+k,key:k,label:net===1&&k==='L1'?'L':k,pol:k,x:RX+18+i*20,y:INY,side:'in',cap:1,duct:0,cls:'U',core:1}));
 for(let i=0;i<nHoles();i++){o.push({id:'N.'+i,key:'N',label:'',pol:'N',x:RX+18*(i+1),y:NY(),side:'bus',bus:'N',cap:1,duct:R,cls:'D'});o.push({id:'PE.'+i,key:'PE',label:'',pol:'PE',x:RX+6+18*(i+1),y:PY(),side:'bus',bus:'PE',cap:1,duct:R,cls:'D'})}
-linesLay().forEach((L,gi)=>L.ks.forEach((k,i)=>o.push({id:'g'+gi+'.'+k,key:k,label:L.g.ph!==3&&k==='L1'?'L':k,pol:L.g.ph!==3&&k==='L1'?'L':k,x:L.x0+i*18,y:GY(),side:'grp',cap:1,duct:R,cls:'D',core:1,g:gi})));
+linesLay().forEach((L,gi)=>L.ks.forEach((k,i)=>o.push({id:'g'+gi+'.'+k,key:k,label:L.g.ph!==3&&k==='L1'?'L':k,pol:L.g.ph!==3&&k==='L1'?'L':k,x:L.x0+i*L.sp,y:GY(),pw:L.sp,side:'grp',cap:1,duct:R,cls:'D',core:1,g:gi})));
 return o}
 function allT(){if(!TC)TC=fixedTerms().concat(devs.flatMap(termsOf));return TC}
 const dirty=()=>{LK=null;TC=null};
@@ -171,9 +172,9 @@ gs.forEach((g,gi)=>{const q=k=>'g'+gi+'.'+k,lk=g.ph===3?PH3:['L1'];g._live=lk.ev
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const tx=(x,y,t,s,w,c,a)=>`<text x="${x}" y="${y}" font-size="${s||10}" font-weight="${w||400}" fill="${c||'#333'}" text-anchor="${a||'middle'}">${esc(t)}</text>`;
 const lg=(id,st,h)=>`<linearGradient id="${id}" ${h?'x2="1" y2="0"':'x2="0" y2="1"'}>${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-$('defs').innerHTML=lg('gBody',[[0,'#fbfcfc'],[.25,'#eceff0'],[.8,'#e4e8ea'],[1,'#cfd5d8']])+lg('gNose',[[0,'#ffffff'],[.6,'#f7f8f9'],[1,'#e6eaec']])+lg('gRail',[[0,'#e9edf0'],[.08,'#aeb7bd'],[.16,'#dfe4e7'],[.3,'#c3cacf'],[.7,'#bcc4c9'],[.85,'#dde2e5'],[.93,'#a3acb2'],[1,'#ccd3d7']])+lg('gLev',[[0,'#5a6167'],[.35,'#2e3438'],[1,'#14181b']])+lg('gWin',[[0,'#c5ccd1'],[1,'#eef1f3']])+lg('gBrass',[[0,'#f0d79a'],[.5,'#c9a24b'],[1,'#94742c']])+lg('gCop',[[0,'#f3b98a'],[.5,'#c8783f'],[1,'#8f4f22']])+lg('gCase',[[0,'#ffffff'],[1,'#dfe3e5']])+lg('gPlate',[[0,'#f3f5f6'],[1,'#e3e7ea']])+lg('gSheath',[[0,'#b9bec2'],[.3,'#f2f4f5'],[.7,'#dfe3e5'],[1,'#a4abb0']],1)+
+function defs(){$('defs').innerHTML=lg('gBody',[[0,'#fbfcfc'],[.25,'#eceff0'],[.8,'#e4e8ea'],[1,'#cfd5d8']])+lg('gNose',[[0,'#ffffff'],[.6,'#f7f8f9'],[1,'#e6eaec']])+lg('gRail',[[0,'#e9edf0'],[.08,'#aeb7bd'],[.16,'#dfe4e7'],[.3,'#c3cacf'],[.7,'#bcc4c9'],[.85,'#dde2e5'],[.93,'#a3acb2'],[1,'#ccd3d7']])+lg('gLev',[[0,'#5a6167'],[.35,'#2e3438'],[1,'#14181b']])+lg('gWin',[[0,'#c5ccd1'],[1,'#eef1f3']])+lg('gBrass',[[0,'#f0d79a'],[.5,'#c9a24b'],[1,'#94742c']])+lg('gCop',[[0,'#f3b98a'],[.5,'#c8783f'],[1,'#8f4f22']])+lg('gCase',[[0,'#ffffff'],[1,'#dfe3e5']])+lg('gPlate',[[0,'#f3f5f6'],[1,'#e3e7ea']])+lg('gSheath',[[0,'#b9bec2'],[.3,'#f2f4f5'],[.7,'#dfe3e5'],[1,'#a4abb0']],1)+
 '<radialGradient id="gScr" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b8c0c5"/><stop offset="1" stop-color="#737c83"/></radialGradient><radialGradient id="gSoc" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#d7dbde"/><stop offset="1" stop-color="#f5f6f7"/></radialGradient>'+
-'<pattern id="pH" width="16" height="110" patternUnits="userSpaceOnUse"><rect width="16" height="110" fill="#dce2e7"/><rect x="0" y="0" width="10" height="15" fill="#c3ccd4"/><rect x="0" y="95" width="10" height="15" fill="#c3ccd4"/></pattern><pattern id="pV" width="80" height="16" patternUnits="userSpaceOnUse"><rect width="80" height="16" fill="#dce2e7"/><rect x="0" y="0" width="12" height="10" fill="#c3ccd4"/><rect x="68" y="0" width="12" height="10" fill="#c3ccd4"/></pattern>';
+`<pattern id="pH" width="16" height="110" patternUnits="userSpaceOnUse"><rect width="16" height="110" fill="#dce2e7"/><rect x="0" y="0" width="10" height="15" fill="#c3ccd4"/><rect x="0" y="95" width="10" height="15" fill="#c3ccd4"/></pattern><pattern id="pV" width="${SIDE}" height="16" patternUnits="userSpaceOnUse"><rect width="${SIDE}" height="16" fill="#dce2e7"/><rect x="0" y="0" width="12" height="10" fill="#c3ccd4"/><rect x="${SIDE-12}" y="0" width="12" height="10" fill="#c3ccd4"/></pattern>`}
 function screw(x,y,r,k){const a=((k||x)*37)%90;return `<circle cx="${x}" cy="${y}" r="${r+2}" fill="#6b747b"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#gScr)" stroke="#5d666c" stroke-width=".5"/><path d="M${x-r*.68} ${y}h${r*1.36}M${x} ${y-r*.68}v${r*1.36}" stroke="#2b3237" stroke-width="${Math.max(1.3,r*.26)}" transform="rotate(${a} ${x} ${y})"/>`}
 function shell(w,n){let s=`<rect x=".4" y=".6" width="${w-.8}" height="${DH-1.2}" rx="2.5" fill="url(#gBody)" stroke="#8f989e" stroke-width=".8"/>`;
 s+=`<rect x=".8" y="40" width="${w-1.6}" height="92" fill="url(#gNose)"/><path d="M.8 40H${w-.8}" stroke="#aab3b9" stroke-width="1"/><path d="M.8 41.2H${w-.8}" stroke="#fff"/><path d="M.8 132H${w-.8}" stroke="#8f999f" stroke-width="1.2"/>`;
@@ -192,35 +193,36 @@ const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7
 function seg7(t,x,y,h,c){const w=h*.55,k=h*.12;let s='';String(t).split('').forEach((ch,i)=>{const X=x+i*(w+h*.2),H=h/2,P={a:[X+k,y,w-2*k,k],g:[X+k,y+H-k/2,w-2*k,k],d:[X+k,y+h-k,w-2*k,k],f:[X,y+k,k,H-1.4*k],b:[X+w-k,y+k,k,H-1.4*k],e:[X,y+H+.4*k,k,H-1.4*k],c:[X+w-k,y+H+.4*k,k,H-1.4*k]};
 'abcdefg'.split('').forEach(z=>{const p=P[z],on=(SEG[ch]||'').includes(z);s+=`<rect x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" width="${p[2].toFixed(1)}" height="${p[3].toFixed(1)}" rx=".6" fill="${on?c:'#2a1512'}"/>`})});return s}
 const BC=new Map();
-function body(d){const key=[d.type,d.id,d.amp,d.ma,d.cls,d.on,d.trip,d.live,d.energ,d.vok,d.live||d.vok===false?volt:0,powered,d.nm,d.col].join('|');let s=BC.get(key);if(!s){s=draw(d);if(BC.size>900)BC.clear();BC.set(key,s)}return s}
+function body(d){const key=[d.type,d.id,d.amp,d.ma,d.cls,d.on,d.trip,d.live,d.energ,d.vok,d.live||d.vok===false?volt:0,powered,d.nm,d.col,d.st,d.zc,d.tag].join('|');let s=BC.get(key);if(!s){s=draw(d);if(BC.size>900)BC.clear();BC.set(key,s)}return s}
 function draw(d){const D=DEFS[d.type],w=pxW(d.type),on=d.on&&!d.trip,c=d.col||'#4a5560',nm=d.nm||'';let s='';
 if(D.strips||D.one)return drawBlock(d,D,w,nm);
 s+=shell(w,Math.round(D.w))+clamps(D,w);
-const mark=(x,l1,l2,l3)=>tx(x,l3?48.8:50,l1,l3?4.2:4.6,600,'#6c767d','start')+tx(x,l3?60:63,l2,l3?12.2:w<40?12.5:13.5,800,'#15191c','start')+(l3?tx(x,69,l3,7.5,700,'#15191c','start'):'');
+const mark=(x,l1,l2,l3)=>tx(x,l3?49:50.4,l1,l3?5:5.6,700,'#4a5560','start')+tx(x,l3?60:63,l2,l3?12.2:w<40?12.5:13.5,800,'#15191c','start')+(l3?tx(x,69,l3,7.5,700,'#15191c','start'):'');
 const acc=(x,y,l)=>`<path d="M${x} ${y}h${l}" stroke="#c8501e" stroke-width="1.6"/>`;
-if(D.oc&&!D.rcd&&!D.afdd){const n=D.poles.length;s+=mark(4,'АВ 6 кА','C'+d.amp)+acc(4,43.8,w-8)+lever(0,w,on,d.trip,n);if(n>1)s+=tx(w-5,50,'230/400 V~',4.6,600,'#6c767d','end')+`<rect x="${w-28}" y="54" width="16" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-20,59.6,'6000',5.2,700,'#333')+`<rect x="${w-11}" y="54" width="7" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-7.5,59.6,'3',5.2,700,'#333');
-s+=strip(w,d.tag==='input'&&n>1?nm+' ВВІД':nm,c)}
-else if(D.rcd){const n4=D.w>2,ln=D.oc?(n4?3:1):1,tX=n4&&!D.oc?MW*1.15:4;s+=mark(D.oc?4:n4?MW+5:MW+4,D.oc?'ДИФАВТОМАТ':'УЗО',D.oc?'C'+d.amp:d.amp+'A',d.ma+' мА')+acc(4,43.8,w-8)+typ(D.oc?w-22:n4?w-24:8,D.oc?52:50,d.cls)+lever(0,MW*ln,on,d.trip,ln)+tbtn(d,D.oc?w-28:n4?w-32:w-28,84);
+if(D.oc&&!D.rcd&&!D.afdd){const n=D.poles.length;s+=mark(4,nm||'QF','C'+d.amp)+acc(4,43.8,w-8)+lever(0,w,on,d.trip,n);if(n>1)s+=tx(w-5,50,'230/400 V~',4.6,600,'#6c767d','end')+`<rect x="${w-28}" y="54" width="16" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-20,59.6,'6000',5.2,700,'#333')+`<rect x="${w-11}" y="54" width="7" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-7.5,59.6,'3',5.2,700,'#333');
+s+=strip(w,d.st||(d.tag==='input'&&n>1?'ВВІД':nm),c)}
+else if(D.rcd){const n4=D.w>2,ln=D.oc?(n4?3:1):1,tX=n4&&!D.oc?MW*1.15:4;s+=mark(D.oc?4:n4?MW+5:MW+4,D.oc?nm+' диф':nm+' УЗО',D.oc?'C'+d.amp:d.amp+'A',d.ma+' мА')+acc(4,43.8,w-8)+typ(D.oc?w-22:n4?w-24:8,D.oc?52:50,d.cls)+lever(0,MW*ln,on,d.trip,ln)+tbtn(d,D.oc?w-28:n4?w-32:w-28,84);
 if(D.oc)s+=`<rect x="${w-26}" y="${102}" width="15" height="5" rx="1" fill="${d.trip?'#e0a200':'#dfe4e7'}" stroke="#8a949a" stroke-width=".5"/>`;
 if(n4&&!D.oc)s+=tx(MW+5,84,'IΔn '+d.ma/1000+' A',6,600,'#59636a','start')+tx(MW+5,93,'Inc 6000 A',6,600,'#59636a','start')+tx(MW+5,102,'230/400 V~',6,600,'#59636a','start');
-s+=strip(w,(!D.oc&&d.ma>=100?nm+' ПРОТИПОЖЕЖНЕ':nm).slice(0,n4?30:12),c)}
-else if(D.afdd){s+=mark(4,'УЗДП · AFDD','C'+d.amp)+acc(4,43.8,w-8)+lever(0,MW,on,d.trip,1)+tbtn(d,w-28,90)+`<circle cx="${w-18}" cy="66" r="4" fill="${powered&&on&&d.live?'#35d46a':'#8a949a'}" stroke="#59636a" stroke-width=".7"/><path d="M${w-24} 82l4 -7 1.5 4 4 -7" fill="none" stroke="#c8501e" stroke-width="1.3"/>`+strip(w,nm+' УЗДП',c)}
+if(!D.oc&&d.ma>=100)s+=n4?`<rect x="${MW+42}" y="62" width="12" height="12" rx="1.5" fill="none" stroke="#15191c" stroke-width=".9"/>`+tx(MW+48,71,'S',8.5,800,'#15191c'):'';
+s+=strip(w,(d.st||(!D.oc&&d.ma>=100?(n4?'ПРОТИПОЖЕЖНЕ УЗО':'ПОЖЕЖНЕ'):nm)).slice(0,n4?24:13),c)}
+else if(D.afdd){s+=mark(4,nm+' УЗДП','C'+d.amp)+acc(4,43.8,w-8)+lever(0,MW,on,d.trip,1)+tbtn(d,w-28,90)+`<circle cx="${w-18}" cy="66" r="4" fill="${powered&&on&&d.live?'#35d46a':'#8a949a'}" stroke="#59636a" stroke-width=".7"/><path d="M${w-24} 82l4 -7 1.5 4 4 -7" fill="none" stroke="#c8501e" stroke-width="1.3"/>`+strip(w,d.st||nm+' УЗДП',c)}
 else if(D.relay||D.relay3){const bad=d.vok===false&&d.live,lit=powered&&d.live;s+=`<rect x="6" y="46" width="${w-12}" height="${D.relay3?46:36}" rx="3" fill="#0d0f10" stroke="#5d666c"/><path d="M8 48h${w-16}" stroke="#fff" stroke-opacity=".25"/>`;
 if(D.relay)s+=seg7(lit?volt:'---',24,52,24,bad?'#ffb02e':'#ff3b2b')+tx(w-14,76,'V',8,700,'#ff6b5a');else PH3.forEach((p,i)=>{s+=seg7(lit?volt:'---',12.5+i*30,56,12,bad?'#ffb02e':'#ff3b2b')+tx(22+i*30,79,p,6.5,700,'#9aa3a9')})
 s+=`<circle cx="13" cy="${D.relay3?87:88}" r="2.2" fill="${lit&&!bad?'#35d46a':'#5b646a'}"/>`+(D.relay?tx(20,90.5,'U< 170   U> 250',5.6,600,'#59636a','start'):'');
 [0,1,2].forEach(i=>{const x=w/2-24+i*24;s+=`<circle cx="${x}" cy="105" r="7" fill="#eceff1" stroke="#8a949a"/><path d="${['M-3 0h6','M0 -3l3 5h-6z','M0 3l3 -5h-6z'][i]}" transform="translate(${x} 105)" fill="#c8501e" stroke="#c8501e"/>`});
-s+=strip(w,nm+(D.relay?' РЕЛЕ НАПРУГИ '+d.amp+'A':' РЕЛЕ НАПРУГИ 3Ф'),c)}
-else if(D.spd){D.top.forEach((t,i)=>{const x=i*MW,np=t[0]==='N';s+=`<rect x="${x+2.5}" y="42" width="${MW-5}" height="75" rx="2.5" fill="#f9fafa" stroke="#8a949a" stroke-width=".9"/><path d="M${x+7} 46h${MW-14}M${x+7} 49h${MW-14}M${x+7} 52h${MW-14}" stroke="#b1babf"/>`+tx(x+6,65,np?'N-PE':'T2',9.5,800,'#15191c','start')+tx(x+6,74,np?'Uc 255V':'Uc 275V',5,600,'#59636a','start')+tx(x+6,81,'In 20kA',5,600,'#59636a','start')+tx(x+6,88,'Up 1,3kV',5,600,'#59636a','start')+`<rect x="${x+9}" y="97" width="18" height="11" rx="1.5" fill="#2fae57" stroke="#59636a" stroke-width=".7"/><path d="M${x+11} 99.5h14" stroke="#fff" stroke-opacity=".5"/>`});s+=strip(w,nm+' ПЗІП',c)}
-else if(D.kont){s+=tx(4,50,'КОНТАКТОР',4.6,600,'#6c767d','start')+tx(4,63,d.amp+'A',13.5,800,'#15191c','start')+tx(4,72,D.w>2?'4NO · 230V~':'2NO · 230V~',6.4,700,'#333','start')+acc(4,43.8,w-8)+`<rect x="8" y="80" width="${w-16}" height="33" rx="3" fill="#dfe4e7" stroke="#a5aeb4" stroke-width=".7"/><rect x="${w/2-12}" y="${d.energ?92:85}" width="24" height="15" rx="2" fill="url(#gLev)"/>`+tx(w/2,d.energ?102.8:95.8,d.energ?'I':'O',9.5,800,d.energ?'#ff6b4a':'#dfe4e7')+`<circle cx="${w-9}" cy="58" r="3" fill="${d.energ?'#35d46a':'#8a949a'}"/>`+strip(w,nm+' КОНТАКТОР'.slice(0,w>80?10:0),c)}
+s+=strip(w,d.st||nm+(D.relay?' РЕЛЕ НАПРУГИ '+d.amp+'A':' РЕЛЕ НАПРУГИ 3Ф'),c)}
+else if(D.spd){D.top.forEach((t,i)=>{const x=i*MW,np=t[0]==='N';s+=`<rect x="${x+2.5}" y="42" width="${MW-5}" height="75" rx="2.5" fill="#f9fafa" stroke="#8a949a" stroke-width=".9"/><path d="M${x+7} 46h${MW-14}M${x+7} 49h${MW-14}M${x+7} 52h${MW-14}" stroke="#b1babf"/>`+tx(x+6,65,np?'N-PE':'T2',9.5,800,'#15191c','start')+tx(x+6,74,np?'Uc 255V':'Uc 275V',5,600,'#59636a','start')+tx(x+6,81,'In 20kA',5,600,'#59636a','start')+tx(x+6,88,'Up 1,3kV',5,600,'#59636a','start')+`<rect x="${x+9}" y="97" width="18" height="11" rx="1.5" fill="#2fae57" stroke="#59636a" stroke-width=".7"/><path d="M${x+11} 99.5h14" stroke="#fff" stroke-opacity=".5"/>`});s+=strip(w,d.st||nm+' ПЗІП',c)}
+else if(D.kont){s+=tx(4,50,'КОНТАКТОР',4.6,600,'#6c767d','start')+tx(4,63,d.amp+'A',13.5,800,'#15191c','start')+tx(4,72,D.w>2?'4NO · 230V~':'2NO · 230V~',6.4,700,'#333','start')+acc(4,43.8,w-8)+`<rect x="8" y="80" width="${w-16}" height="33" rx="3" fill="#dfe4e7" stroke="#a5aeb4" stroke-width=".7"/><rect x="${w/2-12}" y="${d.energ?92:85}" width="24" height="15" rx="2" fill="url(#gLev)"/>`+tx(w/2,d.energ?102.8:95.8,d.energ?'I':'O',9.5,800,d.energ?'#ff6b4a':'#dfe4e7')+`<circle cx="${w-9}" cy="58" r="3" fill="${d.energ?'#35d46a':'#8a949a'}"/>`+strip(w,d.st||(nm+(w>80?' КОНТАКТОР':'')),c)}
 else if(D.sock){const lit=powered&&d.live;s+=`<rect x="3" y="42" width="${w-6}" height="88" rx="4" fill="#fbfcfc" stroke="#a5aeb4"/><circle cx="${w/2}" cy="86" r="39" fill="#eef0f1" stroke="#a5aeb4"/><circle cx="${w/2}" cy="86" r="35.5" fill="url(#gSoc)" stroke="#c4cbd0"/><circle cx="${w/2-19}" cy="86" r="4.6" fill="#23282c"/><circle cx="${w/2+19}" cy="86" r="4.6" fill="#23282c"/><rect x="${w/2-4}" y="50" width="8" height="7" rx="1" fill="url(#gBrass)"/><rect x="${w/2-4}" y="115" width="8" height="7" rx="1" fill="url(#gBrass)"/>${lit?`<circle cx="${w/2}" cy="86" r="42" fill="none" stroke="#2fae57" stroke-width="3" stroke-opacity=".7"/>`:''}`+tx(w/2,146,nm+' 230 В 16 А',7.5,700,'#333')}
 return s}
 function drawBlock(d,D,w,nm){const [y,h]=D.box;let s='';
 if(D.one){s+=`<rect x=".5" y="${y}" width="${w-1}" height="${h}" rx="1.5" fill="${D.col}" stroke="#59636a" stroke-width=".8"/><path d="M2 ${y+2}v${h-4}" stroke="#fff" stroke-opacity=".55"/>`;if(d.type==='clPE')s+=`<rect x="3.5" y="${y+1}" width="5" height="${h-2}" fill="#3a9a43"/>`;
-s+=`<rect x="2" y="${y+1}" width="8" height="8" rx="1" fill="#2b3237"/><rect x="2" y="${y+h-9}" width="8" height="8" rx="1" fill="#2b3237"/>`+screw(6,y+22,3.2,d.x||1)+screw(6,y+h-22,3.2,(d.x||1)+5)+`<rect x="2" y="${y+h/2-13}" width="8" height="26" rx="1" fill="#fff" stroke="#59636a" stroke-width=".5"/><text x="0" y="0" transform="translate(8.6 ${y+h/2}) rotate(-90)" font-size="7.5" font-weight="700" fill="#15191c" text-anchor="middle">${esc(nm.replace('XT',''))}</text>`;return s}
+s+=`<rect x="2" y="${y+1}" width="8" height="8" rx="1" fill="#2b3237"/><rect x="2" y="${y+h-9}" width="8" height="8" rx="1" fill="#2b3237"/>`+screw(6,y+22,3.2,d.x||1)+screw(6,y+h-22,3.2,(d.x||1)+5)+`<rect x="2" y="${y+h/2-13}" width="8" height="26" rx="1" fill="${d.zc||'#fff'}" stroke="#59636a" stroke-width=".5"/><text x="0" y="0" transform="translate(8.6 ${y+h/2}) rotate(-90)" font-size="7.5" font-weight="700" fill="${d.zc?'#fff':'#15191c'}" text-anchor="middle">${esc(nm.replace('XT',''))}</text>`;return s}
 const bus=!d.type.startsWith('cross');
-s+=`<rect x="1" y="${y}" width="${w-2}" height="${h}" rx="4" fill="${bus?D.col:'#eef2f4'}" stroke="#7d878e"/>`;if(bus)s+=`<rect x="4" y="${y+4}" width="${w-8}" height="15" rx="2" fill="#fff" fill-opacity=".9"/>`+tx(w/2,y+15,nm+(d.type==='nbus'?' · шина N':' · шина PE'),8.5,700,d.type==='nbus'?'#1d45b0':'#1f6b2a');
+s+=`<rect x="1" y="${y}" width="${w-2}" height="${h}" rx="4" fill="${bus?D.col:'#eef2f4'}" stroke="#7d878e"/>`;if(bus)s+=`<rect x="4" y="${y+38}" width="${w-8}" height="20" rx="2" fill="${d.zc||'#fff'}"/>`+tx(w/2,y+51.5,d.st||nm,9,800,d.zc?'#fff':d.type==='nbus'?'#1d45b0':'#1f6b2a');
 D.strips.forEach(st=>{const dx=st.dx||18;if(!bus)s+=`<rect x="4" y="${st.y-13}" width="${w-8}" height="26" rx="5" fill="none" stroke="${st.c}" stroke-width="1.6"/>`+tx(st.up?(st.x<20?w-7:7):(st.x<20?w-7:7),st.y+3,'',7,800,st.c);
-s+=`<rect x="${st.x-9}" y="${st.y-8}" width="${(st.n-1)*dx+18}" height="16" rx="2" fill="url(#gBrass)" stroke="#7a5f22" stroke-width=".8"/>`;for(let i=0;i<st.n;i++)s+=screw(st.x+i*dx,st.y,i===0&&!bus?5.6:4.4,i*7+st.y)});
+s+=`<rect x="${st.x-dx/2}" y="${st.y-8}" width="${st.n*dx}" height="16" rx="2" fill="url(#gBrass)" stroke="#7a5f22" stroke-width=".8"/>`;for(let i=0;i<st.n;i++)s+=screw(st.x+i*dx,st.y,i===0&&!bus?5.6:4.4,i*7+st.y)});
 if(!bus){s+=`<rect x="1" y="${y}" width="${w-2}" height="${h}" rx="4" fill="#dff0fa" fill-opacity=".22"/><path d="M5 ${y+4}h${w-10}" stroke="#fff" stroke-width="2" stroke-opacity=".9"/>`+strBand(w,y,h,nm+(d.type==='cross2'?' · L N 125A':' · L1 L2 L3 N 125A'))}return s}
 const strBand=(w,y,h,t)=>`<rect x="${w/2-52}" y="${y+h/2-5.5}" width="104" height="11" rx="1" fill="#6d3b1f"/>`+tx(w/2,y+h/2+3,t,7.5,700,'#fff');
 function drawBar(b){const x=RX+b.x*Q,w=b.len*MW,y=rowTop(b.r)-15,pins=barPins(b);let s='';
@@ -231,12 +233,12 @@ s+=`<rect x="${x}" y="${y-1}" width="4" height="15" rx="1" fill="#4a5560"/><rect
 if(b.id===sel)s+=`<rect x="${x-3}" y="${y-4}" width="${w+6}" height="21" rx="3" fill="none" stroke="#c8501e" stroke-width="2" stroke-dasharray="5 3"/>`;
 return `<g data-bar="${b.id}" style="cursor:grab"><title>Гребінчаста шина ${b.ph===3?'3P':'1P'}</title>${s}</g><rect data-bres="${b.id}" x="${x+w-7}" y="${y-6}" width="16" height="24" fill="transparent" style="cursor:ew-resize"/>`}
 // ---------- корпус, рейки, короби
-function enclosure(){const w=encW(),h=encH(),R=rows(),x1=RX-14-SIDE,x2=RX+span()+14,yT=ductY(0),yB=ductY(R)+DUCT;let s=`<rect x="6" y="9" width="${w}" height="${h}" rx="14" fill="#000" opacity=".22"/><rect width="${w}" height="${h}" rx="13" fill="url(#gCase)" stroke="#929ba1" stroke-width="1.5"/><rect x="5" y="5" width="${w-10}" height="${h-10}" rx="10" fill="none" stroke="#fff" stroke-width="2"/><rect x="${FR-4}" y="${FR-4}" width="${w-2*FR+8}" height="${h-2*FR+8}" rx="5" fill="#aeb7bd"/><rect x="${FR}" y="${FR}" width="${w-2*FR}" height="${h-2*FR}" rx="3" fill="url(#gPlate)" stroke="#97a1a7"/>`;
+function enclosure(){const w=encW(),h=encH(),R=rows(),x1=RX-14-SIDE,x2=RX+span()+14,yT=ductY(0),yB=ductY(R)+dh(R);let s=`<rect x="6" y="9" width="${w}" height="${h}" rx="14" fill="#000" opacity=".22"/><rect width="${w}" height="${h}" rx="13" fill="url(#gCase)" stroke="#929ba1" stroke-width="1.5"/><rect x="5" y="5" width="${w-10}" height="${h-10}" rx="10" fill="none" stroke="#fff" stroke-width="2"/><rect x="${FR-4}" y="${FR-4}" width="${w-2*FR+8}" height="${h-2*FR+8}" rx="5" fill="#aeb7bd"/><rect x="${FR}" y="${FR}" width="${w-2*FR}" height="${h-2*FR}" rx="3" fill="url(#gPlate)" stroke="#97a1a7"/>`;
 [[FR+11,FR+11],[w-FR-11,FR+11],[FR+11,h-FR-11],[w-FR-11,h-FR-11]].forEach(([a,b],i)=>s+=screw(a,b,4.2,i*19));
 s+=tx(w-FR-24,FR+22,`Щит на ${size} модулів`,12,700,'#4a5560','end')+tx(w-FR-24,FR+37,`${R} × ${mpr()} · IP40 · 230/400 В`,8.5,500,'#6c767d','end');
 s+=`<g stroke="#9aa5ad" stroke-width=".8"><rect x="${x1}" y="${yT}" width="${SIDE}" height="${yB-yT}" fill="#dce2e7"/><rect x="${x2}" y="${yT}" width="${SIDE}" height="${yB-yT}" fill="#dce2e7"/></g>`;
-[[x1,yT],[x2,yT]].forEach(([x,y])=>s+=`<g transform="translate(${x} ${y})"><rect width="80" height="${yB-yT}" fill="url(#pV)"/></g>`);
-for(let k=0;k<=R;k++)s+=`<g transform="translate(${x1+SIDE} ${ductY(k)})"><rect width="${x2-x1-SIDE}" height="${DUCT}" fill="url(#pH)"/><path d="M0 0H${x2-x1-SIDE}M0 ${DUCT}H${x2-x1-SIDE}" stroke="#9aa5ad" stroke-width=".8"/></g>`;
+[[x1,yT],[x2,yT]].forEach(([x,y])=>s+=`<g transform="translate(${x} ${y})"><rect width="${SIDE}" height="${yB-yT}" fill="url(#pV)"/></g>`);
+for(let k=0;k<=R;k++)s+=`<g transform="translate(${x1+SIDE} ${ductY(k)+(dh(k)-110)/2})"><rect width="${x2-x1-SIDE}" height="110" fill="url(#pH)"/><path d="M0 0H${x2-x1-SIDE}M0 110H${x2-x1-SIDE}" stroke="#9aa5ad" stroke-width=".8"/></g>`;
 for(let r=0;r<R;r++){const y=rowTop(r)+DH/2-35,rx=RX-10,rw=span()+20;s+=`<rect x="${rx}" y="${y+2}" width="${rw}" height="70" fill="#000" opacity=".12"/><rect x="${rx}" y="${y}" width="${rw}" height="70" fill="url(#gRail)" stroke="#8a949a" stroke-width=".8"/>`;for(let x=rx+18;x<rx+rw-34;x+=50)s+=`<rect x="${x}" y="${y+29}" width="30" height="12.5" rx="6.2" fill="#eef1f3" stroke="#87929a" stroke-width=".9"/>`}
 return s}
 function busBars(){const w=(nHoles()-1)*18+22;const one=(x,y,c,l)=>`<rect x="${x-26}" y="${y-3}" width="16" height="24" rx="2" fill="${c}" stroke="#4a5560" stroke-width=".7"/><rect x="${x+w-10}" y="${y-3}" width="16" height="24" rx="2" fill="${c}" stroke="#4a5560" stroke-width=".7"/><rect x="${x-12}" y="${y}" width="${w+4}" height="18" rx="2" fill="url(#gBrass)" stroke="#7a5f22" stroke-width=".9"/>`+tx(x-18,y+12.5,l,8.5,800,'#fff');
@@ -249,26 +251,53 @@ ins.forEach((t,i)=>{s+=strand(fan(cx+(i-(n-1)/2)*9.5,FR+6,t.x,FR+30,t.y),PCOL[t.
 s+=`<rect x="${cx-sw/2}" y="-50" width="${sw}" height="${FR+60}" rx="5" fill="url(#gSheath)" stroke="#7d878e"/><rect x="${cx-sw/2-9}" y="-9" width="${sw+18}" height="13" rx="3" fill="#59636a"/><rect x="${cx-sw/2-6}" y="3" width="${sw+12}" height="11" rx="2" fill="#77828a"/>`;
 s+=tx(b+12,FR+43,'Ввід',10.5,700,'#4a5560','start');
 linesLay().forEach((L,gi)=>{const h=encH(),g=L.g,n=L.ks.length,w=n*6.5+9,x1=L.c-w/2,live=powered&&g._live;
-L.ks.forEach((k,i)=>{const x=L.x0+i*18;s+=strand(fan(L.c+(i-(n-1)/2)*6,GY()+46,x,GY()+21,GY()),PCOL[k],SW[secFor(g.amp||16)]);if(!wc('g'+gi+'.'+k))s+=`<rect x="${x-2.2}" y="${GY()-8}" width="4.4" height="9" rx="1" fill="url(#gCop)"/>`;s+=`<rect x="${x-7.5}" y="${GY()+11}" width="15" height="9.5" rx="2" fill="#fff" fill-opacity=".94" stroke="#87929a" stroke-width=".6"/>`+tx(x,GY()+18.6,g.ph!==3&&k==='L1'?'L':k,7,800,k==='N'?'#2a5fe0':k==='PE'?'#2c7a34':'#4a2a14')});
-const y=h+30,W=L.cw,c=L.c;s+=`<rect x="${x1}" y="${GY()+42}" width="${w}" height="${h-GY()-4}" rx="4" fill="url(#gSheath)" stroke="#7d878e"/><rect x="${x1-6}" y="${h-3}" width="${w+12}" height="12" rx="3" fill="#59636a"/>`;s+=`<rect x="${c-W/2}" y="${y}" width="${W}" height="88" rx="7" fill="${live?'#e6f9ea':'#fff'}" stroke="${live?'#1f9a4a':'#8a949a'}" stroke-width="${live?2.2:1}"/><rect x="${c-15}" y="${y-8}" width="30" height="16" rx="8" fill="${live?'#1f9a4a':'#4a5560'}"/>`+tx(c,y+4,'Л'+(gi+1),9.5,800,'#fff');
-const fs=W<62?8.6:W<80?9.6:10.5;let yy=y+22;wrap(g.name,Math.floor((W-6)/(fs*.56))).slice(0,3).forEach(t=>{s+=tx(c,yy,t,fs,700,'#1d2227');yy+=fs+1.6});yy+=1;
-[g.amp?'C'+g.amp:'',g.rcd?'УЗО '+g.rcd+' мА':'',g.afdd?'УЗДП':'',g.kont?'контактор':'',g.cable?g.cable:''].filter(Boolean).forEach(t=>{if(yy<y+87){s+=tx(c,yy,t,Math.min(8.4,fs),500,'#5d666e');yy+=9.6}})});
+L.ks.forEach((k,i)=>{const x=L.x0+i*L.sp;s+=strand(fan(L.c+(i-(n-1)/2)*6,GY()+46,x,GY()+21,GY()),PCOL[k],SW[secFor(g.amp||16)]);if(!wc('g'+gi+'.'+k))s+=`<rect x="${x-2.2}" y="${GY()-8}" width="4.4" height="9" rx="1" fill="url(#gCop)"/>`;s+=`<rect x="${x-L.sp*.42}" y="${GY()+11}" width="${L.sp*.84}" height="9.5" rx="2" fill="#fff" fill-opacity=".94" stroke="#87929a" stroke-width=".6"/>`+tx(x,GY()+18.6,g.ph!==3&&k==='L1'?'L':k,L.sp<18?6.2:7,800,k==='N'?'#2a5fe0':k==='PE'?'#2c7a34':'#4a2a14')});
+const y=h+56,W=L.cw,c=L.k,on=HL&&HL.g===gi,cx=L.c;s+=`<path d="M${cx} ${h+6}C${cx} ${h+34} ${c} ${h+24} ${c} ${y-4}" fill="none" stroke="#7d878e" stroke-width="${w-2}"/><path d="M${cx} ${h+6}C${cx} ${h+34} ${c} ${h+24} ${c} ${y-4}" fill="none" stroke="#e3e7ea" stroke-width="${w-4}"/><rect x="${x1}" y="${GY()+42}" width="${w}" height="${h-GY()-38}" rx="4" fill="url(#gSheath)" stroke="#7d878e"/><rect x="${x1-6}" y="${h-3}" width="${w+12}" height="12" rx="3" fill="#59636a"/>`;
+s+=`<g data-g="${gi}" style="cursor:pointer"><title>Показати шлях лінії Л${gi+1}</title><rect x="${c-W/2}" y="${y}" width="${W}" height="88" rx="7" fill="${live?'#e6f9ea':'#fff'}" stroke="${on?'#ff7a30':live?'#1f9a4a':'#8a949a'}" stroke-width="${on?3:live?2.2:1}"/><rect x="${c-15}" y="${y-8}" width="30" height="16" rx="8" fill="${on?'#d9560f':live?'#1f9a4a':'#4a5560'}"/>`+tx(c,y+4,'Л'+(gi+1),9.5,800,'#fff');
+const fs=Math.min(W<62?8.6:W<80?9.4:10.5,(W-6)/(Math.max(...g.name.split(' ').map(x=>x.length))*.6));let yy=y+22;wrap(g.name,Math.floor((W-6)/(fs*.56))).slice(0,3).forEach(t=>{s+=tx(c,yy,t,fs,700,'#1d2227');yy+=fs+1.6});yy+=1;
+[g.amp?'C'+g.amp:'',g.rcd?'УЗО '+g.rcd+' мА':'',g.afdd?'УЗДП':'',g.kont?'контактор':'',g.cable?g.cable:''].filter(Boolean).forEach(t=>{if(yy<y+87){s+=tx(c,yy,t,Math.min(8.4,fs),500,'#5d666e');yy+=9.6}});s+='</g>'});
 return s}
 function wrap(t,n){const o=[];let l='';t.split(' ').forEach(w=>{if((l+' '+w).trim().length>n&&l){o.push(l);l=w}else l=(l+' '+w).trim()});o.push(l);return o}
 const secFor=a=>a<=10?1.5:a<=16?2.5:a<=25?4:a<=32?6:a<=50?10:16;
+// ---------- підписи рейок: що на якій стоїть
+function railRole(r){const l=order().filter(d=>d.r===r),k=l.map(kindOf),has=x=>k.includes(x);if(!l.length)return'запас';if(has('input'))return rows()>1?'ввід і захист':'ввід → групи';if(has('rcd'))return'зони: УЗО + автомати';if(k.every(x=>x==='xt'))return'клеми і вихід';if(has('cross')||has('rcdm'))return'розподіл, окремі лінії';if(has('own'))return'окремі лінії';if(has('kont'))return'керування';return'автомати груп'}
+function captions(){if(rows()<2)return'';let s='';for(let r=0;r<rows();r++){const y=rowTop(r)-14,h=DH+28,t=railRole(r);s+=`<rect x="-34" y="${y}" width="24" height="${h}" rx="6" fill="${t==='запас'?'#e6eaed':'#fff'}" stroke="#8a949a"/><text transform="translate(-18.2 ${y+h/2}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700" fill="#2b3237">${r+1} · ${t}</text>`}return s}
+// ---------- шлях лінії від вводу до кабелю
+let HL=null;
+function pathOf(from,to){const G=new Map(),e=(a,b,x)=>{(G.get(a)||G.set(a,[]).get(a)).push([b,x]);(G.get(b)||G.set(b,[]).get(b)).push([a,x])};wires.forEach(w=>e(w.a,w.b,{w}));links().forEach(([a,b])=>e(a,b,{}));
+devs.forEach(d=>(DEFS[d.type].poles||[]).forEach(([p,q])=>e(d.id+'.'+p,d.id+'.'+q,{d})));const prev=new Map([[from,null]]),Qe=[from];while(Qe.length){const x=Qe.shift();if(x===to)break;for(const [y,o] of G.get(x)||[])if(!prev.has(y)){prev.set(y,[x,o]);Qe.push(y)}}
+if(!prev.has(to))return null;const W=[],D=[];for(let x=to;prev.get(x);x=prev.get(x)[0]){const o=prev.get(x)[1];if(o.w)W.push(o.w);[x,prev.get(x)[0]].forEach(i=>{const d=devs.find(d=>i.startsWith(d.id+'.'));if(d&&D[D.length-1]!==d)D.push(d)})}return{W,D:D.reverse()}}
+function showPath(gi){if(HL&&HL.g===gi){HL=null;render();return}dirty();const g=task.groups[gi],n=nets(),lk=g.ph===3?PH3:['L1'],W=new Set(),D=new Set(),q=k=>'g'+gi+'.'+k;let main=null;
+lk.forEach(k=>{const p=phaseOf(n,q(k)),r=p&&pathOf('in.'+p,q(k));if(r){if(!main)main=r.D;r.W.forEach(w=>W.add(w));r.D.forEach(d=>D.add(d))}});[['N','in.N'],['PE','in.PE']].forEach(([k,f])=>{const r=pathOf(f,q(k));if(r){r.W.forEach(w=>W.add(w));r.D.forEach(d=>D.add(d))}});
+if(!main){HL=null;render();say(`<b>Л${gi+1} «${esc(g.name)}»</b>Ця лінія ще не підключена до фази.`);return}
+HL={g:gi,W,D};sel=null;render();const nmL=d=>d.nm+(d.st&&d.st!==d.nm?' «'+d.st+'»':'')+(DEFS[d.type].oc||DEFS[d.type].rcd?' '+(DEFS[d.type].oc?'C':'')+d.amp+(DEFS[d.type].oc?'':' А')+(DEFS[d.type].rcd?' / '+d.ma+' мА':''):'');
+say(`<b>Шлях лінії Л${gi+1} «${esc(g.name)}»</b>Ввід → ${[...new Set(main)].map(d=>(DEFS[d.type].spd?'клеми ':'')+esc(nmL(d))).join(' → ')} → кабель. Клацніть картку ще раз або порожнє місце, щоб показати весь щит.`)}
 // ---------- прокладка дротів у коробах
 function wc(id){let n=0;for(const w of wires)if(w.a===id||w.b===id)n++;return n}
-function routes(){const pos=new Map(allT().map(t=>[t.id,t])),R=wires.map(w=>{const a=pos.get(w.a),b=pos.get(w.b);return a&&b&&a.duct!==null&&b.duct!==null?{w,a,b,ax:a.x,bx:b.x}:null});
+function routes(){const pos=new Map(allT().map(t=>[t.id,t]));
+// шина на DIN віддає дріт угору або вниз — туди, де ближче; нижня шина до кабелю — прямо вниз
+const fx=(t,o)=>{if(!t.flex)return t;const od=o.flex?(o.flex[0].duct+o.flex[1].duct)/2:o.duct,[u,d]=t.flex;return{...t,...(Math.abs(u.duct-od)<=Math.abs(d.duct-od)?u:d)}};
+const R=wires.map(w=>{let a=pos.get(w.a),b=pos.get(w.b);if(!a||!b||a.duct===null||b.duct===null)return null;
+if((a.side==='bus'&&b.side==='grp')||(a.side==='grp'&&b.side==='bus'))[a,b]=[a,b].map(t=>t.side==='bus'?{...t,cls:'U',y:t.y+18,duct:'x'}:{...t,duct:'x'});else[a,b]=[fx(a,b),fx(b,a)];
+return{w,a,b,ax:a.x,bx:b.x,ww:SW[w.s]||6}});
 const at={};R.forEach(r=>{if(!r)return;[['a','ax','bx'],['b','bx','ax']].forEach(([e,x,o])=>(at[r[e].id]=at[r[e].id]||[]).push([r,x,o]))});
-Object.values(at).forEach(l=>{if(l.length<2)return;l.sort((p,q)=>p[0][p[2]]-q[0][q[2]]);l.forEach(([r,x],i)=>r[x]+=(i-(l.length-1)/2)*8.5)});
+Object.values(at).forEach(l=>{if(l.length<2)return;l.sort((p,q)=>p[0][p[2]]-q[0][q[2]]);const [p,q]=l;p[0][p[1]]-=q[0].ww/2+.6;q[0][q[1]]+=p[0].ww/2+.6});
+// товстий дріт до шини PE трохи відступає в отворі від сусідньої жили кабелю
+const cores=R.filter(r=>r&&(r.a.side==='grp'||r.b.side==='grp')&&r.a.duct!=='x').map(r=>[r.a.side==='grp'?r.ax:r.bx,r.ww]);
+R.forEach(r=>{if(!r)return;[['a','ax'],['b','bx']].forEach(([e,x])=>{if(r[e].bus!=='PE'||r[e].duct==='x')return;const c=cores.slice().sort((p,q)=>Math.abs(p[0]-r[x])-Math.abs(q[0]-r[x]))[0];if(!c)return;const q=(r.ww+c[1])/2+.2-Math.abs(c[0]-r[x]);if(q>0)r[x]+=(r[x]>c[0]?1:-1)*Math.min(q,2.4)})});
 const LX=RX-14,RR=RX+span()+14,H=[],V={L:[],R:[]};
-R.filter(Boolean).sort((p,q)=>Math.abs(p.a.duct-p.b.duct)-Math.abs(q.a.duct-q.b.duct)).forEach(r=>{if(r.a.duct===r.b.duct){const c=r.a.cls===r.b.cls?r.a.cls:'M';const h={r,k:'h',duct:r.a.duct,c,x1:Math.min(r.ax,r.bx),x2:Math.max(r.ax,r.bx)};if(c==='M'){h.tx=r.a.cls==='U'?r.ax:r.bx;h.bx=r.a.cls==='U'?r.bx:r.ax}H.push(h);r.h=h;return}
-const d1=Math.min(r.a.duct,r.b.duct),d2=Math.max(r.a.duct,r.b.duct),ld=s=>V[s].filter(v=>v.d1<d2&&v.d2>d1).length*9,cl=(r.ax-LX)+(r.bx-LX)+ld('L'),cr=(RR-r.ax)+(RR-r.bx)+ld('R'),s=cl<=cr?'L':'R',e=s==='L'?LX:RR;
+R.filter(Boolean).sort((p,q)=>Math.abs(p.a.duct-p.b.duct)-Math.abs(q.a.duct-q.b.duct)).forEach(r=>{if(r.a.duct===r.b.duct){const c=r.a.cls===r.b.cls?r.a.cls:'M',h={r,duct:r.a.duct,c,x1:Math.min(r.ax,r.bx),x2:Math.max(r.ax,r.bx)};if(c==='M'){h.tx=r.a.cls==='U'?r.ax:r.bx;h.bx=r.a.cls==='U'?r.bx:r.ax}H.push(h);r.h=h;return}
+const d1=Math.min(r.a.duct,r.b.duct),d2=Math.max(r.a.duct,r.b.duct),ld=s=>V[s].filter(v=>v.d1<d2&&v.d2>d1).reduce((m,v)=>m+v.r.ww+3,0),cl=(r.ax-LX)+(r.bx-LX)+ld('L')*1.5,cr=(RR-r.ax)+(RR-r.bx)+ld('R')*1.5,s=cl<=cr?'L':'R',e=s==='L'?LX:RR;
 r.v={r,s,d1,d2};V[s].push(r.v);r.ha={r,duct:r.a.duct,c:r.a.cls,x1:Math.min(r.ax,e),x2:Math.max(r.ax,e)};r.hb={r,duct:r.b.duct,c:r.b.cls,x1:Math.min(r.bx,e),x2:Math.max(r.bx,e)};H.push(r.ha,r.hb)});
-for(let k=0;k<=rows();k++){const seg=c=>H.filter(h=>h.duct===k&&h.c===c).sort((p,q)=>(p.x2-p.x1)-(q.x2-q.x1));const fit=(L,M)=>{const lanes=[];L.forEach(h=>{let i=0;for(;;i++){if(!lanes[i]){lanes[i]=[];break}if(lanes[i].some(o=>h.x1<o.x2+9&&o.x1<h.x2+9))continue;if(M&&lanes.some((ln,j)=>ln.some(o=>(j<i&&Math.abs(h.tx-o.bx)<7)||(j>i&&Math.abs(o.tx-h.bx)<7))))continue;break}lanes[i].push(h);h.i=i});return lanes.length};
-const nU=fit(seg('U')),nM=fit(seg('M'),1),nD=fit(seg('D')),n=nU+nM+nD,t=ductY(k)+9,b=ductY(k)+DUCT-9,p=Math.min(10.5,(b-t)/Math.max(1,n-1)),ms=Math.max(t+nU*p,Math.min((t+b)/2-(nM-1)*p/2,b-(nD+nM-1)*p));
-H.filter(h=>h.duct===k).forEach(h=>h.y=h.c==='U'?t+h.i*p:h.c==='D'?b-h.i*p:ms+h.i*p)}
-['L','R'].forEach(s=>{const lanes=[];V[s].forEach(v=>{v.y1=Math.min(v.r.ha.y,v.r.hb.y);v.y2=Math.max(v.r.ha.y,v.r.hb.y)});V[s].sort((p,q)=>(p.y2-p.y1)-(q.y2-q.y1)).forEach(v=>{let i=0;while(lanes[i]&&lanes[i].some(o=>v.y1<o.y2+9&&o.y1<v.y2+9))i++;(lanes[i]=lanes[i]||[]).push(v);v.i=i});const p=Math.min(10.5,(SIDE-18)/Math.max(1,lanes.length-1));V[s].forEach(v=>v.x=s==='L'?LX-9-v.i*p:RR+9+v.i*p)});
+const hit=(ln,h)=>ln&&ln.some(o=>h.x1<o.x2+10&&o.x1<h.x2+10),into=(L,h,i)=>{while(hit(L[i],h))i++;(L[i]=L[i]||[]).push(h);h.i=i};
+const plain=l=>{const L=[];l.forEach(h=>into(L,h,0));return L};
+// дроти «зверху вниз»: якщо два стоять на одній вертикалі, верхній мусить піти вбік раніше
+const thru=l=>{const L=[],left=new Set(l),pre=new Map(l.map(h=>[h,l.filter(o=>o!==h&&Math.abs(o.tx-h.bx)<(o.r.ww+h.r.ww)/2+1.5)]));while(left.size){let b=null,bn=1e9;for(const h of left){const n=pre.get(h).filter(o=>left.has(o)).length;if(n<bn){bn=n;b=h;if(!n)break}}left.delete(b);const p=pre.get(b).filter(o=>o.i!==undefined).map(o=>o.i+1);into(L,b,p.length?Math.max(...p):0)}return L};
+[...Array(rows()+1).keys(),'x'].forEach(k=>{const seg=c=>H.filter(h=>h.duct===k&&h.c===c).sort((p,q)=>(p.x2-p.x1)-(q.x2-q.x1)),U=plain(seg('U')),M=thru(seg('M')),D=plain(seg('D'));if(!U.length&&!M.length&&!D.length)return;
+const t=k==='x'?PY()+30:ductY(k)+1,b=k==='x'?GY()-14:ductY(k)+dh(k)-1,wd=L=>L.map(ln=>Math.max(0,...(ln||[]).map(h=>h.r.ww))+2.4),wu=wd(U),wm=wd(M),wn=wd(D),sum=a=>a.reduce((x,y)=>x+y,0),tot=sum(wu)+sum(wm)+sum(wn),z=Math.min(1,(b-t)/tot),free=Math.max(0,b-t-tot);
+let y=t;U.forEach((ln,i)=>{const c=y+wu[i]*z/2;ln.forEach(h=>h.y=c);y+=wu[i]*z});y+=free/2;M.forEach((ln,i)=>{const c=y+wm[i]*z/2;(ln||[]).forEach(h=>h.y=c);y+=wm[i]*z});y=b;D.forEach((ln,i)=>{const c=y-wn[i]*z/2;ln.forEach(h=>h.y=c);y-=wn[i]*z})});
+['L','R'].forEach(s=>{const L=[];V[s].forEach(v=>{v.x1=Math.min(v.r.ha.y,v.r.hb.y);v.x2=Math.max(v.r.ha.y,v.r.hb.y)});V[s].sort((p,q)=>(p.x2-p.x1)-(q.x2-q.x1)).forEach(v=>into(L,v,0));
+const wd=L.map(ln=>Math.max(...ln.map(v=>v.r.ww))+2.4),z=Math.min(1,(SIDE-10)/wd.reduce((x,y)=>x+y,0.01));let o=5;L.forEach((ln,i)=>{const c=o+wd[i]*z/2;ln.forEach(v=>v.x=s==='L'?LX-c:RR+c);o+=wd[i]*z})});
 return R.map(r=>{if(!r)return null;const p=r.h?[[r.ax,r.a.y],[r.ax,r.h.y],[r.bx,r.h.y],[r.bx,r.b.y]]:[[r.ax,r.a.y],[r.ax,r.ha.y],[r.v.x,r.ha.y],[r.v.x,r.hb.y],[r.bx,r.hb.y],[r.bx,r.b.y]];return{...r,pts:p}})}
 function smooth(p){const q=p.filter((v,i)=>!i||Math.abs(v[0]-p[i-1][0])+Math.abs(v[1]-p[i-1][1])>.5);let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;for(let i=1;i<q.length-1;i++){const [a,b,c]=[q[i-1],q[i],q[i+1]],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(8,l1/2,l2/2);d+=` L${(b[0]-(b[0]-a[0])/l1*r).toFixed(1)} ${(b[1]-(b[1]-a[1])/l1*r).toFixed(1)} Q${b[0].toFixed(1)} ${b[1].toFixed(1)} ${(b[0]+(c[0]-b[0])/l2*r).toFixed(1)} ${(b[1]+(c[1]-b[1])/l2*r).toFixed(1)}`}const e=q[q.length-1];return d+` L${e[0].toFixed(1)} ${e[1].toFixed(1)}`}
 function ferrule(x,t,s,barred){if(t.core)return'';const up=t.cls==='D',w=SW[s]*.55+3.2;if(barred)return'';const y=t.y;return up?`<rect x="${x-w/2}" y="${y-15}" width="${w}" height="11" rx="1.4" fill="${FER[s]}" stroke="#15191c" stroke-opacity=".5" stroke-width=".6"/><rect x="${x-w*.27}" y="${y-4}" width="${w*.54}" height="6" fill="#d5dade" stroke="#6b747b" stroke-width=".5"/>`:`<rect x="${x-w/2}" y="${y+4}" width="${w}" height="11" rx="1.4" fill="${FER[s]}" stroke="#15191c" stroke-opacity=".5" stroke-width=".6"/><rect x="${x-w*.27}" y="${y-2}" width="${w*.54}" height="6" fill="#d5dade" stroke="#6b747b" stroke-width=".5"/>`}
@@ -279,28 +308,34 @@ const isInput=d=>DEFS[d.type].oc&&(d.tag==='input'||wires.some(w=>(/^in\.L/.test
 let TAGS=[];
 function decorate(){const c={},n=nets(()=>false),z=[];TAGS=[];order().concat(devs.filter(d=>d.r>=rows())).forEach(d=>{const D=DEFS[d.type];c[D.pre]=(c[D.pre]||0)+1;d.nm=D.pre+c[D.pre];if(D.rcd&&!D.oc&&d.ma<100){d.col=ZC[z.length%ZC.length];z.push(d)}else d.col=D.rcd&&D.oc?'#5b3fa0':D.rcd?'#a3263a':D.afdd?'#8a4a10':D.relay||D.relay3?'#1f7d78':D.spd?'#2f8a4d':D.kont?'#2b3f8f':d.tag==='input'?'#1c2a66':'#4a5560'});
 devs.forEach(d=>{const D=DEFS[d.type];if((D.oc&&!D.rcd)||D.kont){const p=D.poles[0][0],r=z.find(r=>DEFS[r.type].poles.some(q=>q[1]!=='oN'&&n(r.id+'.'+q[1])===n(d.id+'.'+(D.kont?'i1':p))));if(r)d.col=r.col}});
-(task&&task.groups||[]).forEach((g,gi)=>{const d=devs.find(d=>d.r<rows()&&(DEFS[d.type].poles||[]).some(p=>n(d.id+'.'+p[1])===n('g'+gi+'.L1')));if(d)TAGS.push([d,'Л'+(gi+1)])})}
+devs.forEach(d=>{d.st=(d.lab||'').toUpperCase();d.zc=''});
+(task&&task.groups||[]).forEach((g,gi)=>{const d=devs.find(d=>d.r<rows()&&(DEFS[d.type].poles||[]).some(p=>n(d.id+'.'+p[1])===n('g'+gi+'.L1')));if(d){TAGS.push([d,'Л'+(gi+1)]);if(!d.st&&g.tag)d.st=g.tag}});
+const src=devs.filter(d=>d.r<rows()&&(DEFS[d.type].oc||DEFS[d.type].rcd)&&!isInput(d)&&!(d.ma>=100));
+devs.forEach(d=>{const D=DEFS[d.type];if(!D.one&&d.type!=='nbus')return;const k=n(d.id+(D.one?'.t':'.b_0'));if(k===n('N.0')||k===n('PE.0'))return;
+const o=src.find(x=>DEFS[x.type].poles.some(p=>n(x.id+'.'+p[1])===k));if(o){d.zc=o.col;if(d.type==='nbus'&&!d.st)d.st='N '+(o.st||o.nm)}})}
 // ---------- малюємо все
 function render(){dirty();WO=null;simulate();decorate();const T=allT(),R=rows(),rt=routes();
-const Wd=encW()+16,H=trayN?rowTop(R+trayN-1)+DH+30:encH()+(hasLines()?146:24);
-svg._vb=[-8,-52,Wd,H+52];svg.setAttribute('viewBox',svg._vb.join(' '));
-let s=enclosure();
+const Wd=encW()+16,H=trayN?rowTop(R+trayN-1)+DH+30:encH()+(hasLines()?152:24);
+const L0=R>1?40:8;svg._vb=[-L0,-52,Wd+L0-8,H+52];svg.setAttribute('viewBox',svg._vb.join(' '));
+let s=enclosure()+captions();
 const ps=rt.map((r,i)=>r?[smooth(r.pts),r,i]:null).filter(Boolean),barred=new Set(bars.flatMap(b=>barPins(b).filter(p=>p.t).map(p=>p.t.id)));
-s+=cables();ps.forEach(([d,r,i])=>{const w=SW[r.w.s]||6;if(sel===r.w)s+=`<path d="${d}" fill="none" stroke="#ff7a30" stroke-width="${w+8}" stroke-opacity=".75" stroke-linejoin="round"/>`;s+=strand(d,r.w.c,w)+`<path d="${d}" data-w="${i}" fill="none" stroke="transparent" stroke-width="${w+7}" style="cursor:pointer"/>`});
+const dim=w=>HL&&!HL.W.has(w);if(HL)ps.sort((a,b)=>HL.W.has(a[1].w)-HL.W.has(b[1].w));
+s+=cables();ps.forEach(([d,r,i])=>{const w=SW[r.w.s]||6;if(dim(r.w))s+='<g opacity=".13">';if(sel===r.w)s+=`<path d="${d}" fill="none" stroke="#ff7a30" stroke-width="${w+8}" stroke-opacity=".75" stroke-linejoin="round"/>`;s+=strand(d,r.w.c,w)+`<path d="${d}" data-w="${i}" fill="none" stroke="transparent" stroke-width="${w+7}" style="cursor:pointer"/>`;if(dim(r.w))s+='</g>'});
 s+=busBars();
 if(trayN){s+=tx(RX,trayTop()+14,'Лоток з модулями — перетягніть їх на DIN-рейки щита',13,700,'#3d464d','start');for(let i=0;i<trayN;i++)s+=`<rect x="${RX-14}" y="${rowTop(R+i)-10}" width="${span()+28}" height="${DH+20}" rx="8" fill="#b98f5a" fill-opacity=".28" stroke="#8f6c3c" stroke-dasharray="7 5"/>`}
-s+=devs.map(d=>`<g data-d="${d.id}" transform="translate(${devX(d)} ${rowTop(d.r)})" style="cursor:${powered?'pointer':'grab'}"><title>${esc(d.nm+' — '+DEFS[d.type].name)}</title><rect x="2" y="4" width="${pxW(d.type)}" height="${(DEFS[d.type].box||[0,DH])[1]}" transform="translate(0 ${(DEFS[d.type].box||[0,DH])[0]})" rx="3" fill="#000" opacity=".18"/>${body(d)}${d.id===sel?`<rect x="-3" y="-4" width="${pxW(d.type)+6}" height="${DH+8}" rx="5" fill="none" stroke="#ff7a30" stroke-width="2.6" stroke-dasharray="7 4" pointer-events="none"/>`:''}</g>`).join('');
+s+=devs.map(d=>`<g data-d="${d.id}" ${HL&&!HL.D.has(d)?'opacity=".3"':''} transform="translate(${devX(d)} ${rowTop(d.r)})" style="cursor:${powered?'pointer':'grab'}"><title>${esc(d.nm+' — '+DEFS[d.type].name)}</title><rect x="2" y="4" width="${pxW(d.type)}" height="${(DEFS[d.type].box||[0,DH])[1]}" transform="translate(0 ${(DEFS[d.type].box||[0,DH])[0]})" rx="3" fill="#000" opacity=".18"/>${body(d)}${d.id===sel?`<rect x="-3" y="-4" width="${pxW(d.type)+6}" height="${DH+8}" rx="5" fill="none" stroke="#ff7a30" stroke-width="2.6" stroke-dasharray="7 4" pointer-events="none"/>`:''}</g>`).join('');
 s+=bars.map(drawBar).join('');
-ps.forEach(([,r])=>[[r.a,r.ax],[r.b,r.bx]].forEach(([t,x])=>{if(t.hy!==undefined){const y2=t.hy;s+=strand(`M${x} ${t.y}V${y2+(t.cls==='D'?-14:14)}`,r.w.c,SW[r.w.s])+ferrule(x,{...t,y:y2+(t.cls==='D'?-2:2)},r.w.s)}else s+=ferrule(x,t,r.w.s,barred.has(t.id))}));
+ps.filter(([,r])=>!dim(r.w)).forEach(([,r])=>[[r.a,r.ax],[r.b,r.bx]].forEach(([t,x])=>{if(t.hy!==undefined){const y2=t.hy;s+=strand(`M${x} ${t.y}V${y2+(t.cls==='D'?-14:14)}`,r.w.c,SW[r.w.s])+ferrule(x,{...t,y:y2+(t.cls==='D'?-2:2)},r.w.s)}else s+=ferrule(x,t,r.w.s,barred.has(t.id))}));
+devs.forEach(d=>{if(!/^(n|pe)bus$/.test(d.type)||(HL&&!HL.D.has(d)))return;const x=devX(d),y=rowTop(d.r)+DEFS[d.type].box[0]+38,w=pxW(d.type);s+=`<g pointer-events="none"><rect x="${x+4}" y="${y}" width="${w-8}" height="20" rx="2" fill="${d.zc||'#fff'}"/>`+tx(x+w/2,y+13.5,d.st||d.nm,9,800,d.zc?'#fff':d.type==='nbus'?'#1d45b0':'#1f6b2a')+'</g>'});
 TAGS.forEach(([d,t],k)=>{const o=termsOf(d).find(t=>t.id===d.id+'.'+DEFS[d.type].poles[0][1]),x=o.x,y=rowTop(d.r)+DH+23;s+=`<rect x="${x-10}" y="${y-6.5}" width="20" height="12" rx="6" fill="#fff" stroke="#4a5560" stroke-width=".9" pointer-events="none"/>`+tx(x,y+2.8,t,8,800,'#1d2227')});
-if(!powered)s+=T.filter(t=>t.duct!==null).map(t=>{const p=t.side==='bus'||t.core?17:t.hy!==undefined?(DEFS[t.d.type].strips[0].dx||18)*.62+4:t.pit,w=Math.min(p,34);let y,h;if(t.core){y=t.side==='in'?t.y-34:t.y-12;h=t.side==='in'?48:38}else if(t.side==='bus'){y=t.y-8;h=28}else if(t.hy!==undefined){y=t.hy-10;h=20}else if(DEFS[t.d.type].one){y=t.cls==='D'?t.y-14:t.y-26;h=40}else{y=t.cls==='D'?t.y-14:t.y-38;h=52}return`<rect data-t="${t.id}" x="${t.x-w/2}" y="${y}" width="${w}" height="${h}" fill="transparent" style="cursor:crosshair"/>`}).join('');
+if(!powered)s+=T.filter(t=>t.duct!==null).map(t=>{const p=t.pw||(t.side==='bus'||t.core)?(t.pw||18)-1:t.hy!==undefined?(DEFS[t.d.type].strips[0].dx||18)*.62+4:t.pit,w=Math.min(p,34);let y,h;if(t.core){y=t.side==='in'?t.y-34:t.y-12;h=t.side==='in'?48:38}else if(t.side==='bus'){y=t.y-8;h=28}else if(t.hy!==undefined){y=t.hy-10;h=20}else if(DEFS[t.d.type].one){y=t.cls==='D'?t.y-14:t.y-26;h=40}else{y=t.cls==='D'?t.y-14:t.y-38;h=52}return`<rect data-t="${t.id}" x="${t.x-w/2}" y="${y}" width="${w}" height="${h}" fill="transparent" style="cursor:crosshair"/>`}).join('');
 $('lay').innerHTML=s;$('ov').innerHTML='';applyZoom();renderProps()}
 // ---------- масштаб
-function applyZoom(){const b=$('board'),[,,w,h]=svg._vb,bw=b.clientWidth||900,mh=Math.max(320,innerHeight*.84);if(zmode==='w')zoom=Math.max(.55,Math.min(1.3,(bw-2)/w));else if(zmode==='f')zoom=Math.min((bw-2)/w,(mh-4)/h);svg.setAttribute('width',Math.round(w*zoom));svg.setAttribute('height',Math.round(h*zoom));$('zv').textContent=Math.round(zoom*100)+'%'}
+function applyZoom(){const b=$('board'),[,,w,h]=svg._vb,bw=b.clientWidth||900,mh=Math.max(320,innerHeight*.84);if(zmode==='w')zoom=Math.max(.55,Math.min(1.1,(bw-2)/w));else if(zmode==='f')zoom=Math.min((bw-2)/w,(mh-4)/h);svg.setAttribute('width',Math.round(w*zoom));svg.setAttribute('height',Math.round(h*zoom));$('zv').textContent=Math.round(zoom*100)+'%'}
 function setZoom(z,cx,cy){const b=$('board'),o=zoom,r=b.getBoundingClientRect();cx=cx===undefined?b.clientWidth/2:cx-r.left;cy=cy===undefined?b.clientHeight/2:cy-r.top;zmode='m';zoom=Math.max(.2,Math.min(3,z));const sx=(b.scrollLeft+cx)/o,sy=(b.scrollTop+cy)/o;applyZoom();b.scrollLeft=sx*zoom-cx;b.scrollTop=sy*zoom-cy}
 $('zi').onclick=()=>setZoom(zoom*1.25);$('zo').onclick=()=>setZoom(zoom/1.25);$('zw').onclick=()=>{zmode='w';applyZoom()};$('zf').onclick=()=>{zmode='f';applyZoom()};
 $('board').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.004),e.clientX,e.clientY)}},{passive:false});
-const mqW=matchMedia('(min-width:1000px)');function layoutUI(){if(mqW.matches){$('tcard').after($('msg'),$('props'))}else{$('board').before($('msg'),$('props'))}}layoutUI();mqW.addEventListener('change',layoutUI);
+const mqW=matchMedia('(min-width:1000px)');function layoutUI(){if(mqW.matches){$('tcard').after($('msg'),$('props'))}else{$('bwrap').before($('msg'),$('props'))}}layoutUI();mqW.addEventListener('change',layoutUI);
 addEventListener('resize',()=>svg._vb&&applyZoom());
 // ---------- логіка розміщення
 function kindOf(d){const D=DEFS[d.type];if(isInput(d))return'input';if(D.relay||D.relay3)return'relay';if(D.spd)return'spd';if(D.rcd&&!D.oc)return d.ma>=100?'rcdm':'rcd';if(D.rcd||D.afdd)return'own';if(D.oc)return'mcb';if(D.kont)return'kont';if(d.type.startsWith('cross'))return'cross';return'xt'}
@@ -332,6 +367,7 @@ const mainK=K('kont').filter(k=>DEFS[k.type].w>2&&K('relay').some(r=>DEFS[r.type
 const head=take([...K('input'),...K('relay'),...mainK,...K('spd'),...K('rcdm'),...K('cross')]);
 const zones=K('rcd').map(r=>{const ou=outs(r),linked=o.filter(d=>d!==r&&grpMem(d)&&ins(d).some(x=>ou.includes(x)));return[r,linked]});
 if(!zones.some(z=>z[1].length))zones.forEach(z=>{const i=o.indexOf(z[0]);for(let j=i+1;j<o.length&&grpMem(o[j]);j++)z[1].push(o[j])});
+if(zones.length&&!zones.some(z=>z[1].length))zones[0][1].push(...o.filter(d=>kindOf(d)==='mcb'&&d.amp>10));
 const zb=zones.map(([r,l])=>take([r,...l])),ks=K('kont').filter(d=>!used.has(d)).map(k=>{const co=K('mcb').filter(m=>!used.has(m)&&outs(m).includes(n(k.id+'.A1'))),fd=o.filter(m=>!used.has(m)&&DEFS[m.type].oc&&outs(m).includes(n(k.id+'.i1')));return take([...fd,...co,k])});
 const free=take(K('mcb')),own=take(K('own')),xt=take(o.filter(d=>!used.has(d)));
 const pos=new Map(),end=Array(R).fill(0),W=l=>l.reduce((s,d)=>s+w6(d.type),0);
@@ -398,16 +434,18 @@ function say(h){$('msg').innerHTML=h}
 function thumb(t){if(t==='bar1'||t==='bar3'){let s='';for(let i=0;i<4;i++)s+=`<rect x="${15+i*36}" y="42" width="6" height="22" fill="url(#gCop)"/>`+tx(18+i*36,33,t==='bar3'?PH3[i%3]:'L',10,800,'#7a4522');return[`<rect x="0" y="20" width="144" height="22" rx="3" fill="#f2f4f5" stroke="#59636a"/>`+s,144,84,'']}
 const d={id:'_',x:1,...DEFS[t].props,type:t,on:true,nm:DEFS[t].pre+(DEFS[t].one?'1':''),col:'#4a5560'};return[draw(d),pxW(t),DH,DEFS[t].one?'6 мм':String(DEFS[t].w).replace('.',',')+' мод.']}
 const nameOf=t=>t==='bar1'?'Гребінчаста шина 1P':t==='bar3'?'Гребінчаста шина 3P':DEFS[t].name;
+function closePal(){cat=-1;$('find').value='';renderPal()}
 function renderPal(q){const list=q?CATS.flatMap(c=>c[2]).filter(t=>(nameOf(t)+' '+(CATS.find(c=>c[2].includes(t))||[''])[0]).toLowerCase().includes(q)):cat<0?[]:CATS[cat][2];
 $('items').innerHTML=list.map(t=>{const[s,w,h,sz]=thumb(t);return`<button data-add="${t}" title="Додати: ${nameOf(t)}"><svg viewBox="-2 -2 ${w+4} ${h+4}" ${t.startsWith('bar')?'style="height:42px"':''} aria-hidden="true">${s}</svg>${nameOf(t)}<small>${sz}</small></button>`}).join('')||(q?'<small>Нічого не знайдено.</small>':'');
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',!q&&+b.dataset.cat===cat))}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));$('items').hidden=!q&&cat<0;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',!q&&+b.dataset.cat===cat))}
+document.addEventListener('pointerdown',e=>{if((cat>=0||$('find').value)&&!e.target.closest('#pal'))closePal()});
 $('cats').innerHTML=CATS.map((c,i)=>`<button data-cat="${i}">${c[1]}${c[0]}</button>`).join('')+'<input type="search" id="find" placeholder="Знайти модуль" aria-label="Знайти модуль">';
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=cat===+b.dataset.cat?-1:+b.dataset.cat;$('find').value='';renderPal()});$('find').oninput=function(){renderPal(this.value.trim().toLowerCase())};
-function add(t){if(powered){say('Зніміть напругу, щоб змінювати щит.');return}if(t==='bar1'||t==='bar3')return addBar(t==='bar3'?3:1);const d=place(t);if(!d){say(`<span class="bad">Немає вільного місця для «${DEFS[t].name}». Збільште щит.</span>`);return}sel=d.id;render();
+function add(t){if(powered){say('Зніміть напругу, щоб змінювати щит.');return}if(t==='bar1'||t==='bar3')return addBar(t==='bar3'?3:1);const d=place(t);if(!d){say(`<span class="bad">Немає вільного місця для «${DEFS[t].name}». Збільште щит.</span>`);return}sel=d.id;closePal();render();
 say(`<b>${d.nm} — ${DEFS[t].name}</b>Поставлено на рейку ${d.r+1}. ${whyHere(d)}`)}
 function whyHere(d){const k=kindOf(d);return({input:'Ввідний автомат — перший зліва на верхній рейці.',relay:'Реле напруги ставлять одразу після вводу.',spd:'ПЗІП стоїть біля вводу, до УЗО груп.',rcdm:'Протипожежне УЗО стоїть на вводі, після ввідного автомата.',cross:'Крос-модуль ставлять після вводу: з нього фаза і нуль розходяться по щиту.',rcd:'Праворуч від УЗО поставте автомати його групи.',mcb:'Автомат групи стоїть праворуч від свого УЗО.',own:'Лінія з власним захистом — окремо від зон УЗО.',kont:'Контактор стоїть поруч з автоматом своєї котушки.',xt:'Шини, клеми й розетка — на нижній рейці, ближче до кабелів.'})[k]}
 function addBar(ph){let best=null;for(let r=0;r<rows();r++){let run=[];const flush=()=>{if(run.length>1&&(!best||run.length>best.length))best=run;run=[]};order().filter(d=>d.r===r).forEach(d=>{const ok=(d.type==='mcb1'||(ph===3&&d.type==='mcb3'))&&!isInput(d)&&!bars.some(b=>barPins(b).some(p=>p.t&&p.t.d===d));if(ok&&run.length&&run[run.length-1].x+w6(run[run.length-1].type)===d.x)run.push(d);else{flush();if(ok)run=[d]}});flush()}
-const b=best?{r:best[0].r,x:best[0].x,len:best.reduce((s,d)=>s+DEFS[d.type].w,0)}:{r:0,x:0,len:ph===3?6:4};b.id='bar'+(++cnt);b.ph=ph;bars.push(b);sel=b.id;render();
+const b=best?{r:best[0].r,x:best[0].x,len:best.reduce((s,d)=>s+DEFS[d.type].w,0)}:{r:0,x:0,len:ph===3?6:4};b.id='bar'+(++cnt);b.ph=ph;bars.push(b);sel=b.id;closePal();render();
 say(best?'Шина лягла на верхні клеми автоматів. Живлення заведіть дротом у верхню клему будь-якого автомата під нею.':'Поруч немає двох автоматів без шини. Поставте автомати поряд і перетягніть шину на їхні верхні клеми.')}
 const opt=(l,v,f)=>l.map(x=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${f?f(x):x}</option>`).join('');
 function renderProps(){const p=$('props'),d=devs.find(x=>x.id===sel),b=bars.find(x=>x.id===sel),w=wires.includes(sel)?sel:null;let h='';
@@ -416,9 +454,10 @@ else if(b)h=`<b>Гребінчаста шина ${b.ph===3?'3P':'1P'}</b><small>
 else if(d){const D=DEFS[d.type];h=`<b>${d.nm} · ${D.name}</b>`;
 if(D.oc||D.relay||D.kont||D.rcd)h+=`<label>Номінал: <select data-p="amp">${opt(D.rcd&&!D.oc?[25,40,63,80]:D.relay?[40,50,63]:D.kont?[40,63]:D.afdd?[10,13,16,20,25]:D.rcd?[6,10,13,16,20,25,32,40]:AMPS,d.amp,x=>(D.oc?'C':'')+x+' А')}</select></label>`;
 if(D.rcd)h+=`<label>Струм витоку: <select data-p="ma">${opt([10,30,100,300],d.ma,x=>x+' мА')}</select></label><label>Тип: <select data-p="cls">${opt(['AC','A'],d.cls)}</select></label>`;
+if(!D.one)h+=`<label>Підпис: <input data-p="lab" maxlength="14" size="9" value="${esc(d.lab||'').replace(/"/g,'&quot;')}" placeholder="${esc(d.st||d.nm)}"></label>`;
 if(D.oc&&!D.rcd&&!D.afdd)h+=`<label><input type="checkbox" data-p="tag" ${d.tag==='input'?'checked':''}> ввідний</label>`}
 p.innerHTML=h?h+'<button id="del">Видалити</button>':'<small>Клацніть модуль або дріт, щоб змінити параметри чи видалити.</small>';if(h)$('del').onclick=delSel;
-p.querySelectorAll('[data-p]').forEach(el=>el.onchange=()=>{if(powered){say('Зніміть напругу, щоб змінювати параметри.');renderProps();return}const k=el.dataset.p,o=w||d;if(k==='tag'){devs.forEach(x=>{if(x.tag==='input')x.tag=''});d.tag=el.checked?'input':''}else o[k]=k==='cls'||k==='c'?el.value:+el.value;if(k==='c')w.m=1;render()})}
+p.querySelectorAll('[data-p]').forEach(el=>el.onchange=()=>{if(powered){say('Зніміть напругу, щоб змінювати параметри.');renderProps();return}const k=el.dataset.p,o=w||d;if(k==='tag'){devs.forEach(x=>{if(x.tag==='input')x.tag=''});d.tag=el.checked?'input':''}else o[k]=k==='cls'||k==='c'||k==='lab'?el.value.trim():+el.value;if(k==='c')w.m=1;render()})}
 const P=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 function rowAt(y){let best=0,bd=1e9;for(let r=0;r<rows()+trayN;r++){const dd=Math.abs(rowTop(r)+DH/2-y);if(dd<bd){bd=dd;best=r}}return best}
 function autoCol(a,b){dirty();const n=nets(),pc=net===3?{L1:'brown',L2:'black',L3:'grey'}:{L1:'brown'},one=t=>{if(!t)return null;if(n(t.id)===n('in.N'))return'blue';if(n(t.id)===n('in.PE'))return'yg';const p=phaseOf(n,t.id);return p?pc[p]:null},kc=t=>!t?null:t.pol==='N'?'blue':t.pol==='PE'?'yg':net===3&&t.pol==='L2'?'black':net===3&&t.pol==='L3'?'grey':null;
@@ -429,7 +468,8 @@ if(l.length)return secFor(Math.min(...l));const i=devs.find(d=>d.tag==='input'),
 const cap=t=>t.cap||1,usable=t=>t.duct!==null;
 function nearT(p,ex){let best=null,bd=26;allT().forEach(t=>{if(!usable(t)||t===ex)return;const y=t.hy!==undefined?t.hy:t.side==='bus'?t.y+9:t.core?t.y+6:t.sy,dy=t.hy===undefined&&!t.core&&t.side!=='bus'?Math.max(0,Math.abs(p.y-(t.y+y)/2)-16):Math.abs(p.y-y),dd=Math.hypot(p.x-t.x,dy);if(dd<bd){bd=dd;best=t}});return best}
 const ty=t=>t.hy!==undefined?t.hy:t.y;
-svg.addEventListener('pointerdown',e=>{if(e.button>0)return;const p=P(e),c=q=>e.target.closest(q),t=c('[data-t]'),w=c('[data-w]'),g=c('[data-d]'),tb=c('[data-test]'),br=c('[data-bres]'),bg=c('[data-bar]');
+svg.addEventListener('pointerdown',e=>{if(e.button>0)return;const p=P(e),c=q=>e.target.closest(q),t=c('[data-t]'),w=c('[data-w]'),g=c('[data-d]'),tb=c('[data-test]'),br=c('[data-bres]'),bg=c('[data-bar]'),gc=c('[data-g]');
+if(gc){showPath(+gc.dataset.g);return}if(HL){HL=null;render();if(!powered&&!t)return}
 if(powered&&(tb||g)){if(tb){const d=devs.find(x=>x.id===tb.dataset.test);if(d.on&&!d.trip){if(d.live||order().length){d.trip=true;say(`Натиснуто «T»: ${d.nm} спрацювало — так і має бути. Увімкніть його знову клацанням.`)}}render();return}
 const d=devs.find(x=>x.id===g.dataset.d);if((DEFS[d.type].poles||[]).length&&!DEFS[d.type].kont){if(d.trip){d.trip=false;d.on=true}else d.on=!d.on;render()}return}
 if(!powered){
@@ -464,20 +504,20 @@ $('pwr').onclick=()=>{powered=!powered;sel=null;devs.forEach(d=>{d.trip=false;d.
 $('volt').onchange=function(){volt=+this.value;devs.forEach(d=>d.vok=undefined);if(powered)say(volt===230?'Напруга в нормі.':`Напруга на вводі ${volt} В. Подивіться на реле напруги: воно має відключити щит.`);render()};
 $('size').innerHTML=Object.keys(SIZES).map(k=>`<option value="${k}">${k} модулів (${SIZES[k][0]}×${SIZES[k][1]})</option>`).join('');
 $('size').onchange=function(){const ns=+this.value,[R,M]=SIZES[ns],on=devs.filter(d=>d.r<rows());if(powered||!on.every(d=>d.r<R&&d.x+w6(d.type)<=M*6)||!bars.every(b=>b.r<R&&b.x+b.len*6<=M*6)){this.value=size;say(powered?'Зніміть напругу, щоб змінювати щит.':'<span class="bad">Модулі не вмістяться в такий щит. Спочатку приберіть або пересуньте зайві.</span>');return}
-const tr=devs.filter(d=>d.r>=rows());size=ns;layTray(tr);const h=nHoles();wires=wires.filter(w=>![w.a,w.b].some(i=>/^(N|PE)\.\d+$/.test(i)&&+i.split('.')[1]>=h));render()};
+const tr=devs.filter(d=>d.r>=rows());size=ns;setGeom();layTray(tr);const h=nHoles();wires=wires.filter(w=>![w.a,w.b].some(i=>/^(N|PE)\.\d+$/.test(i)&&+i.split('.')[1]>=h));render()};
 $('net').onchange=function(){if(powered){this.value=net;return}net=+this.value;wires=wires.filter(w=>!/^in\.L[23]/.test(w.a)&&!/^in\.L[23]/.test(w.b));render()};
 function layTray(l){trayN=0;if(!l.length)return;let r=rows(),x=0;l.forEach(d=>{const w=w6(d.type);if(x+w>mpr()*6){r++;x=0}d.r=r;d.x=x;x+=w});trayN=r-rows()+1}
 function renderTasks(){$('tsel').innerHTML=TASKS.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${i+1}. ${t.title}${done[t.id]?' ✓':''}</option>`).join('');$('tprev').disabled=ti===0;$('tnext').disabled=ti===TASKS.length-1}
 $('tsel').onchange=function(){loadTask(+this.value)};$('tprev').onclick=()=>{if(ti>0)loadTask(ti-1)};$('tnext').onclick=()=>{if(ti<TASKS.length-1)loadTask(ti+1)};
-function loadTask(i){ti=i;task=JSON.parse(JSON.stringify(TASKS[i]));powered=false;syncPwr();sel=null;drag=null;cnt=0;size=task.size||12;net=task.net||1;$('size').value=size;$('net').value=net;volt=230;$('volt').value=230;
+function loadTask(i){ti=i;task=JSON.parse(JSON.stringify(TASKS[i]));powered=false;syncPwr();sel=null;drag=null;cnt=0;size=task.size||12;setGeom();net=task.net||1;HL=null;$('size').value=size;$('net').value=net;volt=230;$('volt').value=230;
 devs=(task.devices||[]).map(s=>{const d=mkDev(s.type,s.r===undefined?-1:s.r,Math.round((s.x||0)*6),s.props);if(s.id)d.id=s.id;if(s.tag)d.tag=s.tag;return d});bars=(task.bars||[]).map((b,k)=>({id:'bar_'+k,r:b.r,x:Math.round(b.x*6),len:b.len,ph:b.ph||1}));wires=(task.wires||[]).map(w=>({a:w[0],b:w[1],c:w[2],s:w[3]}));
 layTray(devs.filter(d=>d.r<0));
 try{history.replaceState(null,'','#'+task.id)}catch(_){}
 $('ttl').textContent=task.title;$('tdesc').textContent=task.desc||'';$('thint').textContent=task.hint||'';$('arr').hidden=!!task.layout;
 $('treqs').innerHTML=(task.reqs||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-say(task.intro||(task.layout?'Перетягніть модулі з лотка на DIN-рейку в правильному порядку і натисніть «Перевірити щит».':'Зберіть щит під завдання, з’єднайте модулі дротами і натисніть «Перевірити щит».'));renderTasks();$('board').scrollLeft=$('board').scrollTop=0;render()}
+say(task.intro||(task.layout?'Перетягніть модулі з лотка на DIN-рейку в правильному порядку і натисніть «Перевірити щит».':'Зберіть щит під завдання, з’єднайте модулі дротами і натисніть «Перевірити щит».'));renderTasks();zmode=task.demo?'f':'w';closePal();if(!mqW.matches)$('tcard').open=!task.demo;$('board').scrollLeft=$('board').scrollTop=0;render()}
 addEventListener('hashchange',()=>{const k=TASKS.findIndex(t=>t.id===location.hash.slice(1));if(k>=0&&k!==ti)loadTask(k)});
 try{done=JSON.parse(localStorage.getItem('ec_panel')||'{}')}catch(_){done={}}
-renderPal();
+setGeom();renderPal();
 fetch('panel-tasks.json').then(r=>r.json()).then(j=>{TASKS=j;const k=TASKS.findIndex(t=>t.id===location.hash.slice(1));loadTask(k<0?0:k)}).catch(()=>say('Не вдалося завантажити завдання (panel-tasks.json).'));
 </script></main></body></html>
