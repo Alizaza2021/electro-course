@@ -53,11 +53,11 @@ small{color:var(--mut)}
 <label>Розмір щита: <select id="size"></select></label><label>Мережа: <select id="net"><option value="1">1 фаза (L, N, PE)</option><option value="3">3 фази (L1, L2, L3, N, PE)</option></select></label></div>
 <div class="wrap"><div class="side" id="side"><details class="card" open id="tcard"><summary id="ttl"></summary><span id="tdesc"></span><ul class="reqs" id="treqs"></ul><small id="thint"></small></details>
 <details class="card"><summary>Логіка розміщення: що де стоїть у щиті</summary><ul class="reqs">
-<li><b style="display:inline">Верхня рейка зліва — ввід.</b> Ввідний автомат, далі реле напруги, ПЗІП і протипожежне УЗО (100–300 мА). Після них — крос-модуль, який роздає фази і нуль.</li>
-<li><b style="display:inline">Середні рейки — зони.</b> УЗО 30 мА, праворуч від нього автомати його групи під однією гребінчастою шиною. Наступна зона — наступне УЗО.</li>
+<li><b style="display:inline">Верхня рейка зліва — ввід.</b> Ввідний автомат, далі реле напруги, ПЗІП і протипожежний ПЗВ (100–300 мА). Після них — крос-модуль, який роздає фази і нуль.</li>
+<li><b style="display:inline">Середні рейки — зони.</b> ПЗВ 30 мА, праворуч від нього автомати його групи під однією гребінчастою шиною. Наступна зона — наступний ПЗВ.</li>
 <li><b style="display:inline">Дифавтомати й ПЗДП</b> — окремим блоком: пральна, бойлер, варильна поверхня.</li>
 <li><b style="display:inline">Контактор</b> стоїть поруч з автоматом своєї котушки і автоматами ліній, які він вимикає.</li>
-<li><b style="display:inline">Нижня рейка</b> — шини N кожного УЗО, прохідні клеми, розетка на DIN-рейку. Звідси виходять кабелі.</li>
+<li><b style="display:inline">Нижня рейка</b> — шини N кожного ПЗВ, прохідні клеми, розетка на DIN-рейку. Звідси виходять кабелі.</li>
 <li><b style="display:inline">Дроти</b> йдуть у коробах між рейками і збоку, а не поверх модулів. На кінцях — наконечники.</li></ul></details>
 </div><div>
 <div class="card" id="pal" style="margin-top:8px"><div class="cats" id="cats"></div><div class="items" id="items"></div></div>
@@ -65,7 +65,7 @@ small{color:var(--mut)}
 <div class="card" id="msg" aria-live="polite"></div>
 <div class="row" id="props"></div>
 <div class="bwrap" id="bwrap"><div class="board" id="board"><svg id="svg" role="img" aria-label="Робоче поле щита"><defs id="defs"></defs><g id="lay"></g><g id="ov" pointer-events="none"></g></svg></div><div class="zoom"><button id="zo" aria-label="Зменшити">−</button><span id="zv"></span><button id="zi" aria-label="Збільшити">+</button><button id="zw">По ширині</button><button id="zf">Весь щит</button></div></div></div></div>
-<p><small>Щит намальований у справжніх пропорціях: 1 модуль = 18 × 85 мм, рейка 35 мм. Нормативна база: Україна, система TN-S. Клацніть картку лінії під щитом, щоб побачити її шлях від вводу. Модуль додається кнопкою і стає туди, де йому місце за логікою щита; його можна перетягнути. Дріт тягнеться від клеми до клеми, колір і переріз підбираються самі. У гвинтову клему входить до двох дротів, в отвір шини — один. Клацніть дріт або модуль, щоб вибрати його, змінити параметри чи видалити. Під напругою клацання по модулю вмикає або вимикає його, «T» на УЗО — перевірка. Порожнє місце можна тягнути, щоб посунути щит.</small></p>
+<p><small>Щит намальований у справжніх пропорціях: 1 модуль = 18 × 85 мм, рейка 35 мм. Нормативна база: Україна, система TN-S. Клацніть картку лінії під щитом, щоб побачити її шлях від вводу. Модуль додається кнопкою і стає туди, де йому місце за логікою щита; його можна перетягнути. Дріт тягнеться від клеми до клеми, колір і переріз підбираються самі. У гвинтову клему входить до двох дротів, в отвір шини — один. Клацніть дріт або модуль, щоб вибрати його, змінити параметри чи видалити. Під напругою клацання по модулю вмикає або вимикає його, «T» на ПЗВ — перевірка. Порожнє місце можна тягнути, щоб посунути щит.</small></p>
 <script>
 const $=id=>document.getElementById(id),svg=$('svg');
 // 1 мм = 2 px; 1 модуль = 18 мм = 36 px; висота модуля 85 мм; рейка 35 мм
@@ -81,8 +81,8 @@ mcb1:{w:1,name:'Автомат 1P',pre:'QF',top:[T('i0','1')],bot:[T('o0','2')],
 mcb2:{w:2,name:'Автомат 2P',pre:'QF',top:[T('i0','1'),T('i1','N')],bot:[T('o0','2'),T('o1','N')],poles:[['i0','o0'],['i1','o1']],oc:1,props:{amp:40}},
 mcb3:{w:3,name:'Автомат 3P',pre:'QF',top:[T('i0','1'),T('i1','3'),T('i2','5')],bot:[T('o0','2'),T('o1','4'),T('o2','6')],poles:[['i0','o0'],['i1','o1'],['i2','o2']],oc:1,props:{amp:32}},
 mcb4:{w:4,name:'Автомат 4P',pre:'QF',top:[T('i0','1'),T('i1','3'),T('i2','5'),T('i3','N')],bot:[T('o0','2'),T('o1','4'),T('o2','6'),T('o3','N')],poles:[['i0','o0'],['i1','o1'],['i2','o2'],['i3','o3']],oc:1,props:{amp:50}},
-rcd2:{w:2,name:'УЗО 2P',pre:'QD',top:[T('iL','L'),T('iN','N')],bot:[T('oL','L'),T('oN','N')],poles:[['iL','oL'],['iN','oN']],rcd:1,props:{amp:40,ma:30,cls:'A'}},
-rcd4:{w:4,name:'УЗО 4P',pre:'QD',top:[T('iL1','L1'),T('iL2','L2'),T('iL3','L3'),T('iN','N')],bot:[T('oL1','L1'),T('oL2','L2'),T('oL3','L3'),T('oN','N')],poles:[['iL1','oL1'],['iL2','oL2'],['iL3','oL3'],['iN','oN']],rcd:1,props:{amp:40,ma:100,cls:'A'}},
+rcd2:{w:2,name:'ПЗВ 2P',pre:'QD',top:[T('iL','L'),T('iN','N')],bot:[T('oL','L'),T('oN','N')],poles:[['iL','oL'],['iN','oN']],rcd:1,props:{amp:40,ma:30,cls:'A'}},
+rcd4:{w:4,name:'ПЗВ 4P',pre:'QD',top:[T('iL1','L1'),T('iL2','L2'),T('iL3','L3'),T('iN','N')],bot:[T('oL1','L1'),T('oL2','L2'),T('oL3','L3'),T('oN','N')],poles:[['iL1','oL1'],['iL2','oL2'],['iL3','oL3'],['iN','oN']],rcd:1,props:{amp:40,ma:100,cls:'A'}},
 diff2:{w:2,name:'Дифавтомат 1P+N',pre:'QFD',top:[T('iL','L'),T('iN','N')],bot:[T('oL','L'),T('oN','N')],poles:[['iL','oL'],['iN','oN']],rcd:1,oc:1,props:{amp:16,ma:30,cls:'A'}},
 diff4:{w:4,name:'Дифавтомат 3P+N',pre:'QFD',top:[T('iL1','L1'),T('iL2','L2'),T('iL3','L3'),T('iN','N')],bot:[T('oL1','L1'),T('oL2','L2'),T('oL3','L3'),T('oN','N')],poles:[['iL1','oL1'],['iL2','oL2'],['iL3','oL3'],['iN','oN']],rcd:1,oc:1,props:{amp:16,ma:30,cls:'A'}},
 afdd:{w:2,name:'ПЗДП з автоматом',pre:'AFD',top:[T('iL','L'),T('iN','N')],bot:[T('oL','L'),T('oN','N')],poles:[['iL','oL'],['iN','oN']],oc:1,afdd:1,props:{amp:16}},
@@ -102,7 +102,7 @@ pebus:{w:2.5,name:'Шина PE на DIN',pre:'PE',box:[52,66],strips:[{k:'b',p:'
 sock:{w:2.5,name:'Розетка на DIN-рейку',pre:'XS',top:[T('L','L'),T('PE','PE'),T('N','N')],bot:[],poles:[],sock:1,props:{}}};
 const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const CATS=[['Автомати',I('<rect x="8" y="3" width="8" height="18" rx="1.5"/><path d="M12 8v6M10 14h4"/>'),['mcb1','mcb2','mcb3','mcb4']],
-['УЗО',I('<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7v5M15 8h.01M8 17h8"/><circle cx="15" cy="9.5" r="1.6"/>'),['rcd2','rcd4']],
+['ПЗВ',I('<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7v5M15 8h.01M8 17h8"/><circle cx="15" cy="9.5" r="1.6"/>'),['rcd2','rcd4']],
 ['Дифи',I('<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7v6M7 13h4M8 17h8"/><circle cx="15.5" cy="9.5" r="1.6"/>'),['diff2','diff4']],
 ['Захист',I('<path d="M13 2 5 13h6l-1 9 8-12h-6z"/>'),['relay1','relay3','spd2','spd4','afdd']],
 ['Контактори',I('<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M12 7v3M9 14l5-3M12 14v4"/>'),['k2','k4']],
@@ -167,7 +167,7 @@ const gs=task&&task.groups||[];
 for(const r of devs.filter(d=>DEFS[d.type].rcd&&closedNow(d))){const m=nets(x=>x!==r&&closedNow(x));
 for(let gi=0;gi<gs.length;gi++){const q=k=>'g'+gi+'.'+k,lk=gs[gi].ph===3?PH3:['L1'];const live=lk.some(k=>srcPh().some(s=>n(q(k))===n('in.'+s)))&&n(q('N'))===n('in.N');if(!live)continue;
 const lT=lk.some(k=>srcPh().some(s=>n(q(k))===n('in.'+s))&&!srcPh().some(s=>m(q(k))===m('in.'+s))),nT=m(q('N'))!==m('in.N');
-if(lT!==nT){r.trip=true;say(`<b class="bad">Спрацювало ${DEFS[r.type].name}.</b> У лінії «${esc(gs[gi].name)}» ${lT?'фаза йде через УЗО, а нуль — повз нього':'нуль іде через УЗО, а фаза — повз нього'}. Струми не зрівноважені.`);return simulate()}}}
+if(lT!==nT){r.trip=true;say(`<b class="bad">Спрацював ${DEFS[r.type].name}.</b> У лінії «${esc(gs[gi].name)}» ${lT?'фаза йде через ПЗВ, а нуль — повз нього':'нуль іде через ПЗВ, а фаза — повз нього'}. Струми не зрівноважені.`);return simulate()}}}
 gs.forEach((g,gi)=>{const q=k=>'g'+gi+'.'+k,lk=g.ph===3?PH3:['L1'];if(g.sw){g._live=g._on!==false&&!!phaseOf(n,q('L1'));return}g._live=lk.every(k=>srcPh().some(s=>n(q(k))===n('in.'+s)))&&n(q('N'))===n('in.N')})}
 // ---------- малювання: деталі модулів
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -202,11 +202,11 @@ const mark=(x,l1,l2,l3)=>tx(x,l3?49:50.4,l1,l3?5:5.6,700,'#4a5560','start')+tx(x
 const acc=(x,y,l)=>`<path d="M${x} ${y}h${l}" stroke="#c8501e" stroke-width="1.6"/>`;
 if(D.oc&&!D.rcd&&!D.afdd){const n=D.poles.length;s+=mark(4,nm||'QF','C'+d.amp)+acc(4,43.8,w-8)+lever(0,w,on,d.trip,n);if(n>1)s+=tx(w-5,50,'230/400 V~',4.6,600,'#6c767d','end')+`<rect x="${w-28}" y="54" width="16" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-20,59.6,'6000',5.2,700,'#333')+`<rect x="${w-11}" y="54" width="7" height="7" fill="none" stroke="#59636a" stroke-width=".7"/>`+tx(w-7.5,59.6,'3',5.2,700,'#333');
 s+=strip(w,d.st||(d.tag==='input'&&n>1?'ВВІД':nm),c)}
-else if(D.rcd){const n4=D.w>2,ln=D.oc?(n4?3:1):1,tX=n4&&!D.oc?MW*1.15:4;s+=mark(D.oc?4:n4?MW+5:MW+4,D.oc?nm+' диф':nm+' УЗО',D.oc?'C'+d.amp:d.amp+'A',d.ma+' мА')+acc(4,43.8,w-8)+typ(D.oc?w-22:n4?w-24:8,D.oc?52:50,d.cls)+lever(0,MW*ln,on,d.trip,ln)+tbtn(d,D.oc?w-28:n4?w-32:w-28,84);
+else if(D.rcd){const n4=D.w>2,ln=D.oc?(n4?3:1):1,tX=n4&&!D.oc?MW*1.15:4;s+=mark(D.oc?4:n4?MW+5:MW+4,D.oc?nm+' диф':nm+' ПЗВ',D.oc?'C'+d.amp:d.amp+'A',d.ma+' мА')+acc(4,43.8,w-8)+typ(D.oc?w-22:n4?w-24:8,D.oc?52:50,d.cls)+lever(0,MW*ln,on,d.trip,ln)+tbtn(d,D.oc?w-28:n4?w-32:w-28,84);
 if(D.oc)s+=`<rect x="${w-26}" y="${102}" width="15" height="5" rx="1" fill="${d.trip?'#e0a200':'#dfe4e7'}" stroke="#8a949a" stroke-width=".5"/>`;
 if(n4&&!D.oc)s+=tx(MW+5,84,'IΔn '+d.ma/1000+' A',6,600,'#59636a','start')+tx(MW+5,93,'Inc 6000 A',6,600,'#59636a','start')+tx(MW+5,102,'230/400 V~',6,600,'#59636a','start');
 if(!D.oc&&d.ma>=100)s+=n4?`<rect x="${MW+42}" y="62" width="12" height="12" rx="1.5" fill="none" stroke="#15191c" stroke-width=".9"/>`+tx(MW+48,71,'S',8.5,800,'#15191c'):'';
-s+=strip(w,(d.st||(!D.oc&&d.ma>=100?(n4?'ПРОТИПОЖЕЖНЕ УЗО':'ПОЖЕЖНЕ'):nm)).slice(0,n4?24:13),c)}
+s+=strip(w,(d.st||(!D.oc&&d.ma>=100?(n4?'ПРОТИПОЖЕЖНИЙ ПЗВ':'ПОЖЕЖНИЙ'):nm)).slice(0,n4?24:13),c)}
 else if(D.afdd){s+=mark(4,nm+' ПЗДП','C'+d.amp)+acc(4,43.8,w-8)+lever(0,MW,on,d.trip,1)+tbtn(d,w-28,90)+`<circle cx="${w-18}" cy="66" r="4" fill="${powered&&on&&d.live?'#35d46a':'#8a949a'}" stroke="#59636a" stroke-width=".7"/><path d="M${w-24} 82l4 -7 1.5 4 4 -7" fill="none" stroke="#c8501e" stroke-width="1.3"/>`+strip(w,d.st||nm+' ПЗДП',c)}
 else if(D.relay||D.relay3){const bad=d.vok===false&&d.live,lit=powered&&d.live;s+=`<rect x="6" y="46" width="${w-12}" height="${D.relay3?46:36}" rx="3" fill="#0d0f10" stroke="#5d666c"/><path d="M8 48h${w-16}" stroke="#fff" stroke-opacity=".25"/>`;
 if(D.relay)s+=seg7(lit?volt:'---',24,52,24,bad?'#ffb02e':'#ff3b2b')+tx(w-14,76,'V',8,700,'#ff6b5a');else PH3.forEach((p,i)=>{s+=seg7(lit?volt:'---',12.5+i*30,56,12,bad?'#ffb02e':'#ff3b2b')+tx(22+i*30,79,p,6.5,700,'#9aa3a9')})
@@ -257,12 +257,12 @@ const y=h+56,W=L.cw,c=L.k,on=HL&&HL.g===gi,cx=L.c;s+=`<path d="M${cx} ${h+6}C${c
 s+=`<g data-g="${gi}" style="cursor:pointer"><title>Показати шлях лінії Л${gi+1}</title><rect x="${c-W/2}" y="${y}" width="${W}" height="88" rx="7" fill="${live?'#e6f9ea':'#fff'}" stroke="${on?'#ff7a30':live?'#1f9a4a':'#8a949a'}" stroke-width="${on?3:live?2.2:1}"/><rect x="${c-15}" y="${y-8}" width="30" height="16" rx="8" fill="${on?'#d9560f':live?'#1f9a4a':'#4a5560'}"/>`+tx(c,y+4,'Л'+(gi+1),9.5,800,'#fff');
 if(g.sw){const on=g._on!==false,fs=Math.min(10,(W-10)/(g.name.length*.62)),Y=y+27;s+=tx(c,y+21,g.name,fs,700,'#1d2227')+'</g>'+`<g data-sw="${gi}" style="cursor:pointer"><title>Натиснути ${esc(g.name)}</title><rect x="${c-22}" y="${Y+1.5}" width="44" height="44" rx="5" fill="#000" opacity=".2"/><rect x="${c-22}" y="${Y}" width="44" height="44" rx="5" fill="#f8f7f2" stroke="#a9a69c"/><rect x="${c-16}" y="${Y+6}" width="32" height="32" rx="2.5" fill="#fdfcf8" stroke="#c6c2b7"/><rect x="${c-15.4}" y="${Y+(on?6.6:22)}" width="30.8" height="15.4" rx="2" fill="#dedbd1"/><path d="M${c-15} ${Y+22}h30" stroke="#bdb9ad"/><path d="M${c-14} ${Y+(on?37:7.4)}h28" stroke="#fff" stroke-width="1.6"/><circle cx="${c}" cy="${Y+(on?31:13)}" r="1.9" fill="${live?'#35d46a':'#8a949a'}"/></g>`+tx(c,y+82,on?'увімкнено':'вимкнено',8.4,700,on?'#1f7a45':'#a3301f');return}
 const fs=Math.min(W<62?8.6:W<80?9.4:10.5,(W-6)/(Math.max(...g.name.split(' ').map(x=>x.length))*.6));let yy=y+22;wrap(g.name,Math.floor((W-6)/(fs*.56))).slice(0,3).forEach(t=>{s+=tx(c,yy,t,fs,700,'#1d2227');yy+=fs+1.6});yy+=1;
-[g.amp?'C'+g.amp:'',g.rcd?'УЗО '+g.rcd+' мА':'',g.afdd?'ПЗДП':'',g.kont?'контактор':'',g.always?'завжди':'',g.cable?g.cable:''].filter(Boolean).forEach(t=>{if(yy<y+87){s+=tx(c,yy,t,Math.min(8.4,fs),500,'#5d666e');yy+=9.6}});s+='</g>'});
+[g.amp?'C'+g.amp:'',g.rcd?'ПЗВ '+g.rcd+' мА':'',g.afdd?'ПЗДП':'',g.kont?'контактор':'',g.always?'завжди':'',g.cable?g.cable:''].filter(Boolean).forEach(t=>{if(yy<y+87){s+=tx(c,yy,t,Math.min(8.4,fs),500,'#5d666e');yy+=9.6}});s+='</g>'});
 return s}
 function wrap(t,n){const o=[];let l='';t.split(' ').forEach(w=>{if((l+' '+w).trim().length>n&&l){o.push(l);l=w}else l=(l+' '+w).trim()});o.push(l);return o}
 const secFor=a=>a<=10?1.5:a<=16?2.5:a<=25?4:a<=32?6:a<=50?10:16;
 // ---------- підписи рейок: що на якій стоїть
-function railRole(r){const l=order().filter(d=>d.r===r),k=l.map(kindOf),has=x=>k.includes(x);if(!l.length)return'запас';if(has('input'))return rows()>1?'ввід і захист':'ввід → групи';if(has('rcd'))return'зони: УЗО + автомати';if(k.every(x=>x==='xt'))return'клеми і вихід';if(has('cross')||has('rcdm'))return'розподіл, окремі лінії';if(has('own'))return'окремі лінії';if(has('kont'))return'керування';return'автомати груп'}
+function railRole(r){const l=order().filter(d=>d.r===r),k=l.map(kindOf),has=x=>k.includes(x);if(!l.length)return'запас';if(has('input'))return rows()>1?'ввід і захист':'ввід → групи';if(has('rcd'))return'зони: ПЗВ + автомати';if(k.every(x=>x==='xt'))return'клеми і вихід';if(has('cross')||has('rcdm'))return'розподіл, окремі лінії';if(has('own'))return'окремі лінії';if(has('kont'))return'керування';return'автомати груп'}
 function captions(){if(rows()<2)return'';let s='';for(let r=0;r<rows();r++){const y=rowTop(r)-14,h=DH+28,t=railRole(r);s+=`<rect x="-34" y="${y}" width="24" height="${h}" rx="6" fill="${t==='запас'?'#e6eaed':'#fff'}" stroke="#8a949a"/><text transform="translate(-18.2 ${y+h/2}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700" fill="#2b3237">${r+1} · ${t}</text>`}return s}
 // ---------- шлях лінії від вводу до кабелю
 let HL=null;
@@ -347,10 +347,10 @@ function kindOf(d){const D=DEFS[d.type];if(isInput(d))return'input';if(D.relay||
 const grpMem=d=>kindOf(d)==='mcb'||!!DEFS[d.type].afdd;
 function placeRules(){const E=[],A=[],o=order(),ks=o.map(kindOf);if(!o.length)return[E,A];
 const ii=ks.indexOf('input');if(ii>0)E.push('Першим, зліва на верхній рейці, ставлять ввідний автомат.');else if(ii<0)A.push('Не видно ввідного автомата: він має стояти першим зліва на верхній рейці.');
-const ri=ks.indexOf('relay'),before=ri>0?ks.slice(0,ri).filter((k,i)=>!(k==='mcb'&&o[i].amp<=6)):[];if(ri>=0&&before.some(k=>['rcd','mcb','own','cross','xt'].includes(k)))E.push('Реле напруги ставлять одразу після ввідного автомата, до УЗО і автоматів груп.');
-const si=ks.indexOf('spd'),fr=ks.indexOf('rcd');if(si>=0&&fr>=0&&si>fr)E.push('ПЗІП ставлять ближче до вводу, до УЗО груп.');
-o.forEach((d,i)=>{if(ks[i]!=='rcd')return;let j=i+1;while(ks[j]==='xt'&&o[j].r===d.r)j++;if(!o[j]||!grpMem(o[j])||o[j].r!==d.r)E.push(`${d.nm}: праворуч від УЗО, на тій самій рейці, мають стояти автомати його групи.`)});
-if(fr>=0&&!o.slice(fr).some(grpMem))E.push('Автомати груп з УЗО ставлять праворуч від УЗО.');
+const ri=ks.indexOf('relay'),before=ri>0?ks.slice(0,ri).filter((k,i)=>!(k==='mcb'&&o[i].amp<=6)):[];if(ri>=0&&before.some(k=>['rcd','mcb','own','cross','xt'].includes(k)))E.push('Реле напруги ставлять одразу після ввідного автомата, до ПЗВ і автоматів груп.');
+const si=ks.indexOf('spd'),fr=ks.indexOf('rcd');if(si>=0&&fr>=0&&si>fr)E.push('ПЗІП ставлять ближче до вводу, до ПЗВ груп.');
+o.forEach((d,i)=>{if(ks[i]!=='rcd')return;let j=i+1;while(ks[j]==='xt'&&o[j].r===d.r)j++;if(!o[j]||!grpMem(o[j])||o[j].r!==d.r)E.push(`${d.nm}: праворуч від ПЗВ, на тій самій рейці, мають стояти автомати його групи.`)});
+if(fr>=0&&!o.slice(fr).some(grpMem))E.push('Автомати груп з ПЗВ ставлять праворуч від ПЗВ.');
 if(rows()>2&&o.some(d=>DEFS[d.type].one&&d.r<rows()-1))A.push('Прохідні клеми зручно ставити на нижній рейці: звідти виходять кабелі.');
 const used=o.reduce((s,d)=>s+DEFS[d.type].w,0);if(o.length>3&&used>size*.85&&size<72)A.push(`Зайнято ${Math.round(used)} з ${size} модулів. Залишайте 20–30% запасу — візьміть щит на розмір більший.`);
 return[E,A]}
@@ -382,7 +382,7 @@ const fine=put(head,all)&&put(free,all)&&[...zb,...ks].every(b=>put(b,mid))&&own
 if(!fine){say('<span class="bad">Модулі не вміщаються по зонах. Візьміть більший щит.</span>');return}
 const cov=bars.map(b=>[b,barPins(b).filter(p=>p.t).map(p=>p.t.d)]);pos.forEach(([r,x],d)=>{d.r=r;d.x=x});trayN=0;
 bars=cov.filter(([b,l])=>{if(!l.length)return false;const r=l[0].r;if(l.some(d=>d.r!==r))return false;const a=Math.min(...l.map(d=>d.x)),z=Math.max(...l.map(d=>d.x+w6(d.type)));b.r=r;b.x=a;b.len=Math.round((z-a)/6);return true}).map(x=>x[0]);
-render();say('<b>Модулі розставлено за логікою щита:</b> ввід і захист зверху зліва, далі зони «УЗО + його автомати», окремі дифавтомати й контактори, а шини N, клеми й розетка — на нижній рейці.')}
+render();say('<b>Модулі розставлено за логікою щита:</b> ввід і захист зверху зліва, далі зони «ПЗВ + його автомати», окремі дифавтомати й контактори, а шини N, клеми й розетка — на нижній рейці.')}
 // ---------- перевірка
 function check(){dirty();WO=null;decorate();const E=[],A=[],gs=task.groups||[],n=nets(),nm=d=>`${d.nm} (${DEFS[d.type].name}${DEFS[d.type].oc&&d.amp?' C'+d.amp:DEFS[d.type].rcd&&d.amp?' '+d.amp+' А':''})`;const [rE,rA]=placeRules();
 if(devs.some(d=>d.r>=rows()))E.push('Не всі модулі з лотка стоять на рейках щита.');
@@ -399,10 +399,10 @@ if(!ts.some(t=>wc(t.id)||barred(t))&&!D.always)A.push(`${nm(d)} ні до чог
 if(D.relay&&wc(q('iL'))&&n(q('iN'))!==n('in.N'))E.push(`${nm(d)}: немає нуля на клемі N — без нього реле не працює.`);
 if(D.relay3&&wc(q('iL1'))&&n(q('iN'))!==n('in.N'))E.push(`${nm(d)}: немає нуля на клемі N.`);
 if(D.spd){const ls=D.top.filter(t=>t[0]!=='N').map(t=>q(t[0]));if(ls.some(t=>wc(t))){if(ls.some(t=>!phaseOf(n,t)))E.push(`${nm(d)}: не на всі клеми L приходить фаза.`);if(n(q('N'))!==n('in.N'))E.push(`${nm(d)}: клема N не підключена до нуля.`);if(n(q('PE'))!==n('in.PE'))E.push(`${nm(d)}: нижня клема має йти на шину PE.`);
-const sr=seriesOf(ls[0],'in.'+(phaseOf(n,ls[0])||'L1'));if(sr.some(x=>DEFS[x.type].rcd))E.push(`${nm(d)} стоїть після УЗО. Його ставлять до УЗО, одразу після ввідного автомата.`);if(!sr.some(x=>DEFS[x.type].oc))E.push(`${nm(d)}: перед ним немає автомата. ПЗІП підключають після ввідного автомата.`)}}
+const sr=seriesOf(ls[0],'in.'+(phaseOf(n,ls[0])||'L1'));if(sr.some(x=>DEFS[x.type].rcd))E.push(`${nm(d)} стоїть після ПЗВ. Його ставлять до ПЗВ, одразу після ввідного автомата.`);if(!sr.some(x=>DEFS[x.type].oc))E.push(`${nm(d)}: перед ним немає автомата. ПЗІП підключають після ввідного автомата.`)}}
 if(D.kont&&(wc(q('i1'))||wc(q('A1')))){if(!phaseOf(n,q('A1')))E.push(`${nm(d)}: на котушку A1 не приходить фаза.`);if(n(q('A2'))!==n('in.N'))E.push(`${nm(d)}: котушка A2 має йти на нуль.`);else{const sr=seriesOf(q('A1'),'in.'+(phaseOf(n,q('A1'))||'L1')),up=seriesOf(q('i1'),'in.'+(phaseOf(n,q('i1'))||'L1'));if(!sr.some(x=>DEFS[x.type].oc&&!up.includes(x)))E.push(`${nm(d)}: котушку живлять через окремий автомат (наприклад C6).`)}
 const up=seriesOf(q('i1'),'in.'+(phaseOf(n,q('i1'))||'L1')).filter(x=>DEFS[x.type].oc);if(wc(q('i1'))&&up.length&&d.amp<Math.min(...up.map(x=>x.amp)))E.push(`${nm(d)} на ${d.amp} А слабший за автомат перед ним.`)}
-if(D.rcd&&!D.oc){const ph=D.poles[0][0];if(wc(q(ph))){const sr=seriesOf(q(ph),'in.'+(phaseOf(n,q(ph))||'L1')).filter(x=>DEFS[x.type].oc);if(!sr.length)A.push(`${nm(d)}: перед ним немає автомата. УЗО не захищає від перевантаження, тому перед ним ставлять автомат.`);else{const up=Math.min(...sr.map(x=>x.amp));if(d.amp<up)E.push(`${nm(d)} стоїть після автомата C${up}. Номінал УЗО має бути не меншим за номінал автомата перед ним.`)}}}
+if(D.rcd&&!D.oc){const ph=D.poles[0][0];if(wc(q(ph))){const sr=seriesOf(q(ph),'in.'+(phaseOf(n,q(ph))||'L1')).filter(x=>DEFS[x.type].oc);if(!sr.length)A.push(`${nm(d)}: перед ним немає автомата. ПЗВ не захищає від перевантаження, тому перед ним ставлять автомат.`);else{const up=Math.min(...sr.map(x=>x.amp));if(d.amp<up)E.push(`${nm(d)} стоїть після автомата C${up}. Номінал ПЗВ має бути не меншим за номінал автомата перед ним.`)}}}
 if(D.relay){const sr=seriesOf(q('iL'),'in.'+(phaseOf(n,q('iL'))||'L1')).filter(x=>DEFS[x.type].oc);if(sr.length&&d.amp<Math.min(...sr.map(x=>x.amp)))E.push(`${nm(d)}: його номінал менший за ввідний автомат C${Math.min(...sr.map(x=>x.amp))}.`)}
 if(D.sock&&wc(q('L'))){if(!seriesOf(q('L'),'in.'+(phaseOf(n,q('L'))||'L1')).some(x=>DEFS[x.type].oc&&x.amp<=16))E.push(`${nm(d)}: розетку підключають через автомат не більше C16.`);if(n(q('PE'))!==n('in.PE'))E.push(`${nm(d)}: немає заземлення PE.`)}});
 bars.forEach(b=>{const p=barPins(b).filter(p=>p.t);if(p.length<2){A.push(`Гребінчаста шина на рейці ${b.r+1} нічого не з’єднує: покладіть її на верхні клеми автоматів.`);return}if(!phaseOf(n,p[0].t.id))E.push(`Гребінчаста шина ${b.ph===3?'3P':'1P'} на рейці ${b.r+1} нічим не живиться: заведіть фазу у верхню клему будь-якого автомата під нею.`)});
@@ -423,12 +423,12 @@ const ocs=ser.filter(d=>DEFS[d.type].oc);if(!ocs.length){E.push(`${G}: нема�
 const mine=ocs.sort((a,b)=>a.amp-b.amp)[0];own.push([gi,mine]);
 if(g.amp&&mine.amp!==g.amp)E.push(`${G}: потрібен автомат на ${g.amp} А, а стоїть ${nm(mine)}.`);
 if(g.ph===3&&DEFS[mine.type].poles.filter(p=>!/N/.test(p[0])).length<3)E.push(`${G}: для трифазної лінії потрібен трифазний автомат (3P).`);
-if(g.rcd&&!ser.some(d=>DEFS[d.type].rcd&&d.ma<=g.rcd))E.push(`${G}: потрібен захист УЗО або дифавтоматом ${g.rcd} мА.`);
+if(g.rcd&&!ser.some(d=>DEFS[d.type].rcd&&d.ma<=g.rcd))E.push(`${G}: потрібен захист ПЗВ або дифавтоматом ${g.rcd} мА.`);
 if(g.afdd&&!ser.some(d=>DEFS[d.type].afdd))E.push(`${G}: потрібен ПЗДП (захист від дугового пробою).`);
 if(g.kont&&!ser.some(d=>DEFS[d.type].kont))E.push(`${G}: має живитися через контактор.`);
 if(g.always&&ser.some(d=>DEFS[d.type].kont))E.push(`${G}: має працювати завжди, тому її не ведуть через контактор.`);
-if(serN){ser.filter(d=>DEFS[d.type].rcd).forEach(r=>{if(!serN.includes(r))E.push(`${G}: фаза йде через ${nm(r)}, а нуль — ні. Нуль цієї лінії треба брати з виходу N цього УЗО (через окрему шину N).`)});
-serN.filter(d=>DEFS[d.type].rcd).forEach(r=>{if(!ser.includes(r))E.push(`${G}: нуль узятий після ${nm(r)}, а фаза йде повз нього. УЗО спрацює.`)})}
+if(serN){ser.filter(d=>DEFS[d.type].rcd).forEach(r=>{if(!serN.includes(r))E.push(`${G}: фаза йде через ${nm(r)}, а нуль — ні. Нуль цієї лінії треба брати з виходу N цього ПЗВ (через окрему шину N).`)});
+serN.filter(d=>DEFS[d.type].rcd).forEach(r=>{if(!ser.includes(r))E.push(`${G}: нуль узятий після ${nm(r)}, а фаза йде повз нього. ПЗВ спрацює.`)})}
 if(task.input&&!ser.some(d=>DEFS[d.type].oc&&d.amp===task.input))E.push(`${G}: має живитися через ввідний автомат C${task.input}.`);
 if(task.relay&&!ser.some(d=>DEFS[d.type].relay)&&!ser.some(d=>DEFS[d.type].kont&&seriesOf(d.id+'.A1','in.'+(phaseOf(n,d.id+'.A1')||'L1')).some(x=>DEFS[x.type].relay3)))E.push(`${G}: має йти через реле напруги.`)});
 const by={};own.forEach(([gi,m])=>{(by[m.id]=by[m.id]||[]).push('Л'+(gi+1))});Object.values(by).forEach(v=>{if(v.length>1)E.push(`Лінії ${v.join(' і ')} сидять на одному автоматі. Кожній лінії — свій автомат.`)});
@@ -441,7 +441,7 @@ A.push(...rE,...rA)}
 const ul=a=>'<ul>'+[...new Set(a)].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>',tips=A.length?'<b class="warn">Поради:</b>'+ul(A):'';
 if(E.length)say('<b class="bad">Знайдено помилки:</b>'+ul(E)+tips);
 else{if(!task.demo){done[task.id]=1;try{const d=JSON.parse(localStorage.getItem('ec_panel')||'{}');d[task.id]=1;localStorage.setItem('ec_panel',JSON.stringify(d))}catch(_){}renderTasks()}
-say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'':gs.some(g=>g.sw)?' Подайте напругу і клацніть майстер-вимикач під щитом: лінії через контактор вимкнуться, решта працюватиме.':' Подайте напругу: клацайте автомати, натисніть «T» на УЗО, змініть напругу на вводі.')+tips)}}
+say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'':gs.some(g=>g.sw)?' Подайте напругу і клацніть майстер-вимикач під щитом: лінії через контактор вимкнуться, решта працюватиме.':' Подайте напругу: клацайте автомати, натисніть «T» на ПЗВ, змініть напругу на вводі.')+tips)}}
 // ---------- керування
 function say(h){$('msg').innerHTML=h}
 function thumb(t){if(t==='bar1'||t==='bar3'){let s='';for(let i=0;i<4;i++)s+=`<rect x="${15+i*36}" y="42" width="6" height="22" fill="url(#gCop)"/>`+tx(18+i*36,33,t==='bar3'?PH3[i%3]:'L',10,800,'#7a4522');return[`<rect x="0" y="20" width="144" height="22" rx="3" fill="#f2f4f5" stroke="#59636a"/>`+s,144,84,'']}
@@ -453,10 +453,10 @@ $('items').innerHTML=list.map(t=>{const[s,w,h,sz]=thumb(t);return`<button data-a
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));$('items').hidden=!q&&cat<0;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',!q&&+b.dataset.cat===cat))}
 document.addEventListener('pointerdown',e=>{if((cat>=0||$('find').value)&&!e.target.closest('#pal'))closePal()});
 $('cats').innerHTML=CATS.map((c,i)=>`<button data-cat="${i}">${c[1]}${c[0]}</button>`).join('')+'<input type="search" id="find" placeholder="Знайти модуль" aria-label="Знайти модуль">';
-document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=cat===+b.dataset.cat?-1:+b.dataset.cat;$('find').value='';renderPal()});$('find').oninput=function(){renderPal(this.value.trim().toLowerCase())};
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=cat===+b.dataset.cat?-1:+b.dataset.cat;$('find').value='';renderPal()});$('find').oninput=function(){renderPal(this.value.trim().toLowerCase().replace('узо','пзв').replace('уздп','пздп'))};
 function add(t){if(powered){say('Зніміть напругу, щоб змінювати щит.');return}if(t==='bar1'||t==='bar3')return addBar(t==='bar3'?3:1);const d=place(t);if(!d){say(`<span class="bad">Немає вільного місця для «${DEFS[t].name}». Збільште щит.</span>`);return}sel=d.id;closePal();render();
 say(`<b>${d.nm} — ${DEFS[t].name}</b>Поставлено на рейку ${d.r+1}. ${whyHere(d)}`)}
-function whyHere(d){const k=kindOf(d);return({input:'Ввідний автомат — перший зліва на верхній рейці.',relay:'Реле напруги ставлять одразу після вводу.',spd:'ПЗІП стоїть біля вводу, до УЗО груп.',rcdm:'Протипожежне УЗО стоїть на вводі, після ввідного автомата.',cross:'Крос-модуль ставлять після вводу: з нього фаза і нуль розходяться по щиту.',rcd:'Праворуч від УЗО поставте автомати його групи.',mcb:'Автомат групи стоїть праворуч від свого УЗО.',own:'Лінія з власним захистом — окремо від зон УЗО.',kont:'Контактор стоїть поруч з автоматом своєї котушки.',xt:'Шини, клеми й розетка — на нижній рейці, ближче до кабелів.'})[k]}
+function whyHere(d){const k=kindOf(d);return({input:'Ввідний автомат — перший зліва на верхній рейці.',relay:'Реле напруги ставлять одразу після вводу.',spd:'ПЗІП стоїть біля вводу, до ПЗВ груп.',rcdm:'Протипожежний ПЗВ стоїть на вводі, після ввідного автомата.',cross:'Крос-модуль ставлять після вводу: з нього фаза і нуль розходяться по щиту.',rcd:'Праворуч від ПЗВ поставте автомати його групи.',mcb:'Автомат групи стоїть праворуч від свого ПЗВ.',own:'Лінія з власним захистом — окремо від зон ПЗВ.',kont:'Контактор стоїть поруч з автоматом своєї котушки.',xt:'Шини, клеми й розетка — на нижній рейці, ближче до кабелів.'})[k]}
 function addBar(ph){let best=null;for(let r=0;r<rows();r++){let run=[];const flush=()=>{if(run.length>1&&(!best||run.length>best.length))best=run;run=[]};order().filter(d=>d.r===r).forEach(d=>{const ok=(d.type==='mcb1'||(ph===3&&d.type==='mcb3'))&&!isInput(d)&&!bars.some(b=>barPins(b).some(p=>p.t&&p.t.d===d));if(ok&&run.length&&run[run.length-1].x+w6(run[run.length-1].type)===d.x)run.push(d);else{flush();if(ok)run=[d]}});flush()}
 const b=best?{r:best[0].r,x:best[0].x,len:best.reduce((s,d)=>s+DEFS[d.type].w,0)}:{r:0,x:0,len:ph===3?6:4};b.id='bar'+(++cnt);b.ph=ph;bars.push(b);sel=b.id;closePal();render();
 say(best?'Шина лягла на верхні клеми автоматів. Живлення заведіть дротом у верхню клему будь-якого автомата під нею.':'Поруч немає двох автоматів без шини. Поставте автомати поряд і перетягніть шину на їхні верхні клеми.')}
@@ -484,7 +484,7 @@ function nearT(p,ex){let best=null,bd=26;allT().forEach(t=>{if(!usable(t)||t===e
 const ty=t=>t.hy!==undefined?t.hy:t.y;
 svg.addEventListener('pointerdown',e=>{if(e.button>0)return;const p=P(e),c=q=>e.target.closest(q),t=c('[data-t]'),w=c('[data-w]'),g=c('[data-d]'),tb=c('[data-test]'),br=c('[data-bres]'),bg=c('[data-bar]'),gc=c('[data-g]');
 const sw=c('[data-sw]');if(sw){flip(+sw.dataset.sw);return}if(gc){showPath(+gc.dataset.g);return}if(HL){HL=null;render();if(!powered&&!t)return}
-if(powered&&(tb||g)){if(tb){const d=devs.find(x=>x.id===tb.dataset.test);if(d.on&&!d.trip){if(d.live||order().length){d.trip=true;say(`Натиснуто «T»: ${d.nm} спрацювало — так і має бути. Увімкніть його знову клацанням.`)}}render();return}
+if(powered&&(tb||g)){if(tb){const d=devs.find(x=>x.id===tb.dataset.test);if(d.on&&!d.trip){if(d.live||order().length){d.trip=true;say(`Натиснуто «T»: ${d.nm} спрацював — так і має бути. Увімкніть його знову клацанням.`)}}render();return}
 const d=devs.find(x=>x.id===g.dataset.d);if((DEFS[d.type].poles||[]).length&&!DEFS[d.type].kont){if(d.trip){d.trip=false;d.on=true}else d.on=!d.on;render()}return}
 if(!powered){
 if(br){const b=bars.find(x=>x.id===br.dataset.bres);sel=b.id;render();drag={k:'bres',b};e.preventDefault();return}
@@ -517,7 +517,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace
 function delSel(){if(powered){say('Зніміть напругу, щоб змінювати щит.');return}if(wires.includes(sel))wires=wires.filter(w=>w!==sel);const cut=id=>wires=wires.filter(w=>!w.a.startsWith(id+'.')&&!w.b.startsWith(id+'.'));const d=devs.find(x=>x.id===sel);if(d){devs=devs.filter(x=>x!==d);cut(d.id)}bars=bars.filter(b=>b.id!==sel);sel=null;render()}
 $('clr').onclick=()=>{if(powered){say('Зніміть напругу, щоб змінювати щит.');return}wires=[];sel=null;render()};$('chk').onclick=check;$('arr').onclick=arrange;
 function syncPwr(){$('pwr').textContent=powered?'Зняти напругу':'Подати напругу';$('pwr').classList.toggle('on',powered)}
-$('pwr').onclick=()=>{powered=!powered;sel=null;devs.forEach(d=>{d.trip=false;d.vok=undefined});syncPwr();say(powered?'Напругу подано. Клацання по модулю вмикає або вимикає його, «T» на УЗО — перевірка. Лінії під напругою стають зеленими.':'Напругу знято, можна змінювати щит.');render()};
+$('pwr').onclick=()=>{powered=!powered;sel=null;devs.forEach(d=>{d.trip=false;d.vok=undefined});syncPwr();say(powered?'Напругу подано. Клацання по модулю вмикає або вимикає його, «T» на ПЗВ — перевірка. Лінії під напругою стають зеленими.':'Напругу знято, можна змінювати щит.');render()};
 $('volt').onchange=function(){volt=+this.value;devs.forEach(d=>d.vok=undefined);if(powered)say(volt===230?'Напруга в нормі.':`Напруга на вводі ${volt} В. Подивіться на реле напруги: воно має відключити щит.`);render()};
 $('size').innerHTML=Object.keys(SIZES).map(k=>`<option value="${k}">${k} модулів (${SIZES[k][0]}×${SIZES[k][1]})</option>`).join('');
 $('size').onchange=function(){const ns=+this.value,[R,M]=SIZES[ns],on=devs.filter(d=>d.r<rows());if(powered||!on.every(d=>d.r<R&&d.x+w6(d.type)<=M*6)||!bars.every(b=>b.r<R&&b.x+b.len*6<=M*6)){this.value=size;say(powered?'Зніміть напругу, щоб змінювати щит.':'<span class="bad">Модулі не вмістяться в такий щит. Спочатку приберіть або пересуньте зайві.</span>');return}
