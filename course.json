@@ -143,17 +143,17 @@
     },
     {
      "type": "panel",
-     "id": "kontaktor",
-     "title": "Бойлер через контактор",
-     "lesson": "25-kontaktor",
-     "lessonTitle": "Модульний контактор"
+     "id": "maister",
+     "title": "Квартира з майстер-вимикачем",
+     "lesson": "25-maister-vymykach",
+     "lessonTitle": "Майстер-вимикач"
     },
     {
      "type": "panel",
      "id": "afdd",
-     "title": "Спальня з УЗДП",
-     "lesson": "26-uzdp",
-     "lessonTitle": "УЗДП: захист від дугового пробою"
+     "title": "Спальня з ПЗДП",
+     "lesson": "26-pzdp",
+     "lessonTitle": "ПЗДП: захист від дугового пробою"
     },
     {
      "type": "panel",
