@@ -33,7 +33,7 @@ button.done::after{content:" ✓";color:var(--ok)}
 .board{border:1px solid var(--line);border-radius:10px;overflow:auto;background:#cfd5d9;-webkit-overflow-scrolling:touch}
 .bwrap{position:relative}.tapz{display:none}.mob{display:none}
 #svg{touch-action:none}
-@media (max-width:760px){main{padding:10px 12px}h1{font-size:19px}.top p{font-size:14px}.row{margin:6px 0}#ttl{display:none}#tcard{padding:8px 12px;margin:6px 0}
+@media (max-width:760px){main{padding:10px 12px}h1{font-size:19px}.top p{font-size:14px}.row{margin:6px 0}.free #ttl{display:none}#tcard{padding:8px 12px;margin:6px 0}
 #lvls{flex-wrap:nowrap}#lvls label{flex:1;min-width:0;font-size:0}#lvls select{font-size:15px;width:100%}
 #pal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0;padding:3px 4px}#pal>*{flex:none}#pal svg{height:32px}#pal svg.wg{height:21px;margin-bottom:4px}#pal button{padding:3px 8px;font-size:12px}#cname{display:none}.mob{display:inline-block}
 .tapz.on{display:block;position:absolute;left:8px;top:8px;max-width:112px;text-align:center;line-height:1.25;background:#1d2227d0;color:#fff;border-radius:12px;padding:3px 10px;font-size:12.5px;pointer-events:none}}
@@ -44,7 +44,7 @@ button.done::after{content:" ✓";color:var(--ok)}
 small{color:var(--mut)}
 </style></head><body><main>
 <div class="top"><h1>Електричний конструктор</h1><p><a href="index.html">← До курсу</a> · <a href="https://t.me/AleksElektroMaysternya" target="_blank" rel="noopener noreferrer">Підтримка в Telegram</a></p></div>
-<div class="row" id="lvls"></div>
+<div class="row pick" id="lvls"></div>
 <div class="wrap"><div class="side" id="side">
 <div class="card" id="tcard"><b id="ttl"></b><span id="task"></span><details id="hd"><summary>Підказка</summary><span id="hint"></span></details></div>
 <div class="card" id="msg" aria-live="polite">Протягни дріт від клеми до клеми або торкнись двох клем по черзі.</div>
@@ -286,7 +286,7 @@ const byLv=(l,f)=>{let o='',c;l.forEach((x,i)=>{const g=x.lv||0;if(g!==c){if(c!=
 function renderLvls(){$('lvls').innerHTML=`<label>Завдання: <select id="lvsel">${byLv(LV,(l,i)=>`<option value="${i}" ${i===lvl?'selected':''}>${l.n}${done[i]?' ✓':''}</option>`)}</select></label><button id="lvprev" aria-label="Попереднє завдання" ${lvl===0?'disabled':''}>←</button><button id="lvnext" aria-label="Наступне завдання" ${lvl===LV.length-1?'disabled':''}>→</button>`;
 $('lvsel').onchange=function(){load(+this.value)};$('lvprev').onclick=()=>{if(lvl>0)load(lvl-1)};$('lvnext').onclick=()=>{if(lvl<LV.length-1)load(lvl+1)}}
 function load(i){lvl=i;NEXT.set('level',LV[i].id,LV.map(l=>l.id),done[i]||past[LV[i].id]);try{history.replaceState(null,'','#'+LV[i].id)}catch(_){};powered=false;sel=null;syncBtn();els=LV[i].els();els.forEach(e=>{const b=e.type==='wago'&&boxAt(e);if(b)e.box=b.id});wires=[];els.filter(e=>e.type==='breaker').forEach(b=>{slot(b,b.x);wires.push({a:'p.L'+b.sl,b:b.id+'.in',c:'brown',s:10,fixed:true})});
-$('ttl').textContent=LV[i].n;$('task').textContent=LV[i].t;$('hint').textContent=(LV[i].h||'').replace(/^Підказка:\s*/,'');$('hd').open=false;$('hd').hidden=!LV[i].h;pick=null;
+$('ttl').textContent=LV[i].n.replace(/^\d+\.\s*/,'');$('task').textContent=LV[i].t;$('hint').textContent=(LV[i].h||'').replace(/^Підказка:\s*/,'');$('hd').open=false;$('hd').hidden=!LV[i].h;pick=null;
 say('Протягни дріт від клеми до клеми або торкнись двох клем по черзі.');renderLvls();render();setZ(0)}
 renderCols();layoutUI();
 let past={};try{past=JSON.parse(localStorage.getItem('ec_levels')||'{}')}catch(_){}
