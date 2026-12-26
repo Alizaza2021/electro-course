@@ -51,12 +51,13 @@
           ]
         },
         {
-          "title": "Датчики й аварійне світло",
+          "title": "Датчики, аварійне світло і стрічка",
           "items": [
             {"type": "level", "id": "6", "title": "Лампа з датчиком руху", "lesson": "15-datchyk-rukhu", "lessonTitle": "Датчик руху: як підключити"},
             {"type": "level", "id": "7", "title": "Датчик руху і вимикач", "lesson": "16-datchyk-i-vymykach", "lessonTitle": "Датчик руху: з вимикачем або з другим датчиком"},
             {"type": "level", "id": "8", "title": "Два датчики на одну лампу"},
-            {"type": "level", "id": "9", "title": "Аварійний світильник з вимикачем", "lesson": "18-avariinyi", "lessonTitle": "Аварійний світильник"}
+            {"type": "level", "id": "9", "title": "Аварійний світильник з вимикачем", "lesson": "18-avariinyi", "lessonTitle": "Аварійний світильник"},
+            {"type": "lesson", "id": "19-led-strichka", "title": "Світлодіодна стрічка і блок живлення"}
           ]
         },
         {
