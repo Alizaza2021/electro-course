@@ -28,15 +28,15 @@ button.done::after{content:" ✓";color:var(--ok)}
 #lvsel{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}
 .wrap{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1000px){.wrap{grid-template-columns:300px minmax(0,1fr);align-items:start}.side{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}}
-#pal{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px}#pal button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;border-color:transparent;background:none;font-size:12.5px;line-height:1.2;padding:5px 9px}#pal button:hover{border-color:var(--acc)}#pal svg{height:40px;width:auto;display:block}
+#pal{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px}#pal button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;border-color:transparent;background:none;font-size:12.5px;line-height:1.2;padding:5px 9px}#pal button:hover{border-color:var(--acc)}#pal svg{height:42px;width:auto;display:block}#pal svg.wg{height:25px;margin-bottom:6px}
 .hit{fill:transparent;cursor:crosshair}@media (hover:hover){.hit:hover{stroke:#ff7a30;stroke-width:3}}
 .board{border:1px solid var(--line);border-radius:10px;overflow:auto;background:#cfd5d9;-webkit-overflow-scrolling:touch}
 .bwrap{position:relative}.tapz{display:none}.mob{display:none}
 #svg{touch-action:none}
 @media (max-width:760px){main{padding:10px 12px}h1{font-size:19px}.top p{font-size:14px}.row{margin:6px 0}#ttl{display:none}#tcard{padding:8px 12px;margin:6px 0}
 #lvls{flex-wrap:nowrap}#lvls label{flex:1;min-width:0;font-size:0}#lvls select{font-size:15px;width:100%}
-#pal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0;padding:3px 4px}#pal>*{flex:none}#pal svg{height:30px}#pal button{padding:3px 8px;font-size:12px}#cname{display:none}.mob{display:inline-block}
-.tapz.on{display:block;position:absolute;right:8px;bottom:8px;background:#1d2227d0;color:#fff;border-radius:12px;padding:3px 10px;font-size:12.5px;pointer-events:none}}
+#pal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0;padding:3px 4px}#pal>*{flex:none}#pal svg{height:32px}#pal svg.wg{height:21px;margin-bottom:4px}#pal button{padding:3px 8px;font-size:12px}#cname{display:none}.mob{display:inline-block}
+.tapz.on{display:block;position:absolute;left:8px;top:8px;max-width:112px;text-align:center;line-height:1.25;background:#1d2227d0;color:#fff;border-radius:12px;padding:3px 10px;font-size:12.5px;pointer-events:none}}
 #svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 #msg{min-height:48px}
 #msg ul{margin:4px 0 0;padding-left:20px}
@@ -48,7 +48,7 @@ small{color:var(--mut)}
 <div class="wrap"><div class="side" id="side">
 <div class="card" id="tcard"><b id="ttl"></b><span id="task"></span><details id="hd"><summary>Підказка</summary><span id="hint"></span></details></div>
 <div class="card" id="msg" aria-live="polite">Протягни дріт від клеми до клеми або торкнись двох клем по черзі.</div>
-<details class="card" id="how"><summary>Як користуватися</summary><ul><li><b>Дріт:</b> тягни від клеми до клеми або торкнись спершу однієї, потім другої. Клацни дріт, щоб його прибрати.</li><li><b>Колір і переріз</b> підбираються самі («Авто»), але їх можна вибрати вручну.</li><li><b>Видалити елемент:</b> вибери його і натисни «Видалити вибране» або двічі клацни.</li><li><b>Автомат:</b> клацни важіль, щоб увімкнути. Номінал з’являється, коли автомат вибрано.</li><li><b>Коробка:</b> тягни її правий нижній кут, щоб змінити розмір.</li></ul><small>Кольори дротів за ДСТУ IEC 60446.</small></details>
+<details class="card" id="how"><summary>Як користуватися</summary><ul><li><b>Дріт:</b> тягни від клеми до клеми або торкнись спершу однієї, потім другої. Клацни дріт, щоб його прибрати.</li><li><b>Wago:</b> веди дріт просто на корпус, вільне місце знайдеться саме. Пересувай Wago за важелі.</li><li><b>Колір і переріз</b> підбираються самі («Авто»), але їх можна вибрати вручну.</li><li><b>Видалити елемент:</b> вибери його і натисни «Видалити вибране» або двічі клацни.</li><li><b>Автомат:</b> клацни важіль, щоб увімкнути. Номінал з’являється, коли автомат вибрано.</li><li><b>Коробка:</b> тягни її правий нижній кут, щоб змінити розмір.</li></ul><small>Кольори дротів за ДСТУ IEC 60446.</small></details>
 </div><div id="work">
 <div class="card" id="pal"></div>
 <div class="row" id="acts"><button id="zall" class="mob">Уся схема</button><button id="chk">Перевірити схему</button><button id="pwr">Увімкнути всі автомати</button><button id="del">Видалити вибране</button><button id="clr">Прибрати всі дроти</button></div>
@@ -67,24 +67,26 @@ const svg=document.getElementById('svg'),$=id=>document.getElementById(id);
 const {COLW,tx,mod,enc,rail,bus,tag,gland,tb,sock,sw:swF,lamp:lampF,sensor:sensF,emerg:emF,wago:wagoF,jbox,strand}=EL;
 const COL={brown:[COLW.brown,'коричневий'],black:[COLW.black,'чорний'],grey:[COLW.grey,'сірий'],blue:[COLW.blue,'синій'],yg:[COLW.yg,'жовто-зелений']};
 // клема: [назва, x, y, підпис, напрям дроту (1 вниз, -1 вгору), де її гвинт відносно y]
-const BK=.8706,BY=52,SL=k=>36+50*k; // автомат 18 × 85 мм, його місце на рейці
+// масштаб поля: 1 мм = 1,5 px. Автомат 18 × 85 мм, рамка розетки й вимикача 79 мм, лампа-кулька 43 мм.
+// Wago намальовано більшим за справжній (1 мм = 2,5 px), щоб у нього легко було влучити
+const BK=.75,BY=61,SL=k=>38.5+50*k,WG=.6,FR=118;
 const DEF={panel:{w:320,h:280,t:[0,1,2,3,4].flatMap(k=>[['L'+k,52+50*k,36,'',1,-9],['N'+k,36+50*k,231,'',1,-9],['PE'+k,64+50*k,260,'',1,-9]])},
-breaker:{w:32,h:148,t:[['in',16,1,'',-1,17],['out',16,147,'',1,-17]]},
-lamp:{w:72,h:100,t:[['L',14,100,'L',1,-15],['N',36,100,'N',1,-15],['PE',58,100,'PE',1,-15]]},
-switch:{w:76,h:114,t:[['in',22,114,'вх',1,-15],['out',54,114,'вих',1,-15]]},
-socket:{w:114,h:132,t:[['L',29,0,'L',-1,15],['PE',57,0,'PE',-1,15],['N',85,0,'N',-1,15]]},
-sensor:{w:96,h:114,t:[['L',22,114,'L',1,-15],['N',48,114,'N',1,-15],['out',74,114,'вих',1,-15]]},
-emerg:{w:150,h:100,t:[['L',20,100,'L',1,-15],['Ls',55,100,"L'",1,-15],['N',95,100,'N',1,-15],['PE',130,100,'PE',1,-15]]},
-box:{w:430,h:140,t:[]}};
+breaker:{w:27,h:128,t:[['in',13.5,1,'',-1,14.6],['out',13.5,126.5,'',1,-14.6]]},
+lamp:{w:84,h:126,t:[['L',16,126,'L',1,-15],['N',42,126,'N',1,-15],['PE',68,126,'PE',1,-15]]},
+switch:{w:FR,h:156,t:[['in',42,0,'вх',-1,15],['out',76,0,'вих',-1,15]]},
+socket:{w:FR,h:156,t:[['L',30,0,'L',-1,15],['PE',59,0,'PE',-1,15],['N',88,0,'N',-1,15]]},
+sensor:{w:FR,h:156,t:[['L',30,0,'L',-1,15],['N',59,0,'N',-1,15],['out',88,0,'вих',-1,15]]},
+emerg:{w:200,h:120,t:[['L',40,120,'L',1,-15],['Ls',78,120,"L'",1,-15],['N',122,120,'N',1,-15],['PE',160,120,'PE',1,-15]]},
+box:{w:330,h:140,t:[]}};
 let section='auto',sel=null,last={id:null,t:0},cnt=0,lvl=0,els=[],wires=[],powered=false,color='auto',drag=null,tmp=null,done={};
 const mk=(type,x,y,id,n)=>({id:id||type+(++cnt),type,x,y,on:false,fixed:type==='panel',n,amp:16});
 let LV=[];
-const swt=l=>l.map(([k,x,t])=>[k,x,114,t,1,-15]);
-const SWT={single:DEF.switch.t,double:swt([['o1',15,'1'],['in',45,'вх'],['o2',75,'2']]),pass:swt([['a',15,'1'],['c',45,'С'],['b',75,'2']]),pass2:swt([['a',13,'1'],['c',35,'С1'],['b',57,'2'],['A',83,'3'],['C',105,'С2'],['B',127,'4']]),cross:swt([['a1',12,'1'],['a2',34,'2'],['b1',56,'3'],['b2',78,'4']])};
+const swt=l=>l.map(([k,x,t])=>[k,x,0,t,-1,15]);
+const SWT={single:DEF.switch.t,double:swt([['o1',30,'1'],['in',59,'вх'],['o2',88,'2']]),pass:swt([['a',30,'1'],['c',59,'С'],['b',88,'2']]),pass2:swt([['a',13,'1'],['c',34,'С1'],['b',55,'2'],['A',81,'3'],['C',102,'С2'],['B',123,'4']]),cross:swt([['a1',20,'1'],['a2',46,'2'],['b1',72,'3'],['b2',98,'4']])};
 // двоклавішний прохідний: a, c, b — клавіша 1, A, C, B — клавіша 2
 const K2=e=>e.type==='switch'&&(e.kind==='double'||e.kind==='pass2'),TRN=e=>e.type==='switch'&&['pass','pass2','cross'].includes(e.kind),keyU=(e,k)=>(k===2?'ACB':'acb').split('').some(t=>wc(e.id+'.'+t));
-function terms(e){if(e.type==='switch')return SWT[e.kind||'single'];if(e.type==='wago'){return Array.from({length:e.n},(_,i)=>[''+i,15+24*i,68,'',1,-7])}return DEF[e.type]?DEF[e.type].t:[]}
-const W=e=>e.type==='wago'?6+24*e.n:e.type==='box'?e.w||430:e.type==='switch'&&e.kind&&e.kind!=='single'?(e.kind==='pass2'?140:90):DEF[e.type].w,H=e=>e.type==='wago'?70:e.type==='box'?e.h||140:DEF[e.type].h;
+function terms(e){if(e.type==='switch')return SWT[e.kind||'single'];if(e.type==='wago'){return Array.from({length:e.n},(_,i)=>[''+i,(15+24*i)*WG,45,'',1,-4])}return DEF[e.type]?DEF[e.type].t:[]}
+const W=e=>e.type==='wago'?(6+24*e.n)*WG:e.type==='box'?e.w||330:e.type==='switch'&&e.kind==='pass2'?136:DEF[e.type].w,H=e=>e.type==='wago'?78*WG:e.type==='box'?e.h||140:DEF[e.type].h;
 const tid=(e,t)=>e.id+'.'+t[0];
 function allT(){const r=[];els.forEach(e=>terms(e).forEach(t=>r.push({id:tid(e,t),x:e.x+t[1],y:e.y+t[2],lbl:t[3],d:t[4]||1,hy:e.y+t[2]+(t[5]||0),e,t})));return r}
 function wc(id){return wires.filter(w=>w.a===id||w.b===id).length}
@@ -97,16 +99,16 @@ allT().forEach(t=>f(t.id));wires.forEach(w=>u(w.a,w.b));
 els.forEach(e=>{if(e.type==='panel')['L','N','PE'].forEach(k=>{for(let i=1;i<5;i++)u('p.'+k+i,'p.'+k+'0')});if(e.type==='breaker'&&br(e))u(e.id+'.in',e.id+'.out');if(e.type==='wago'){const ts=terms(e);ts.forEach(t=>u(tid(e,ts[0]),tid(e,t)))}if(e.type==='switch')swU(e,sw,u);if(e.type==='sensor'&&sw(e,1))u(e.id+'.L',e.id+'.out')});return f}
 const pins=e=>terms(e).map(t=>[t[1],t[3]]);
 function body(e){const lit=powered&&isLit(e),live=powered&&isLive(e),w=W(e);switch(e.type){
-case'panel':{let r=gland(283,0,38)+enc(320,280)+rail(17,95,258)+bus(14,274,18,[52,102,152,202,252],COLW.brown,'L')+bus(14,274,213,[36,86,136,186,236],'#2a5fe0','N')+bus(14,280,242,[64,114,164,214,264],'#3a9a43','PE');
+case'panel':{let r=gland(283,0,38)+enc(320,280)+rail(17,99,258,52)+bus(14,274,18,[52,102,152,202,252],COLW.brown,'L')+bus(14,274,213,[36,86,136,186,236],'#2a5fe0','N')+bus(14,280,242,[64,114,164,214,264],'#3a9a43','PE');
 r+=strand('M274 -2V27H270','brown',5.5)+strand('M283 -2V222H271','blue',5.5)+strand('M292 -2V251H277','yg',5.5);
 return r+tag(274,11,'L')+tag(283,60,'N')+tag(292,74,'PE')+tx(240,-9,'Ввід',10,700,'#4a5560','end')}
-case'breaker':{const n=els.filter(x=>x.type==='breaker').indexOf(e)+1;return`<rect x="1.500" y="3" width="32" height="148" rx="3" fill="#000" opacity=".18"/><g transform="scale(${BK})">${mod('mcb1',{amp:e.amp,on:e.on,trip:e.tripped,nm:'QF'+(n||1)})}</g><rect data-brk="${e.id}" x="0" y="61" width="32" height="42" fill="transparent" style="cursor:pointer"/>`}
-case'lamp':return lampF(36,2,lit)+tb(0,66,72,pins(e));
-case'switch':return swF((w-76)/2,0,76,e.kind||'single',e.on,e.on2)+(e.kind==='pass2'?tb(0,80,69,pins(e).slice(0,3))+tb(71,80,69,pins(e).slice(3)):tb(0,80,w,pins(e)));
-case'socket':return sock(57,87,90,live)+tb(9,0,96,pins(e),1);
-case'sensor':return sensF(10,0,76,e.on&&powered&&sensOk(e))+tb(0,80,96,pins(e));
-case'emerg':return emF(0,0,150,emergState(e))+tb(0,66,150,pins(e));
-case'wago':return wagoF(e.n);
+case'breaker':{const n=els.filter(x=>x.type==='breaker').indexOf(e)+1;return`<rect x="1.500" y="3" width="27" height="127" rx="3" fill="#000" opacity=".18"/><g transform="scale(${BK})">${mod('mcb1',{amp:e.amp,on:e.on,trip:e.tripped,nm:'QF'+(n||1)})}</g><rect data-brk="${e.id}" x="-9" y="52" width="45" height="38" fill="transparent" style="cursor:pointer"/>`}
+case'lamp':return`<g transform="scale(1.35)">${lampF(42/1.35,1.5,lit)}</g>`+tb(0,92,84,pins(e));
+case'switch':{const p=pins(e),x1=p[0][0]-20,x2=p[p.length-1][0]+20;return swF((w-FR)/2,38,FR,e.kind||'single',e.on,e.on2)+(e.kind==='pass2'?tb(0,0,67,p.slice(0,3),1)+tb(69,0,67,p.slice(3),1):tb(x1,0,x2-x1,p,1))}
+case'socket':return sock(59,97,FR,live)+tb(10,0,98,pins(e),1);
+case'sensor':return sensF(0,38,FR,e.on&&powered&&sensOk(e))+tb(10,0,98,pins(e),1);
+case'emerg':return`<g transform="scale(1.333)">${emF(0,0,150,emergState(e))}</g>`+tb(18,86,164,pins(e));
+case'wago':return`<g transform="scale(${WG})">${wagoF(e.n)}</g>`;
 case'box':{const h=H(e);return jbox(w,h,'Розподільча коробка')+`<g data-rs="${e.id}" style="cursor:nwse-resize"><rect x="${w-30}" y="${h-30}" width="30" height="30" fill="transparent"/><path d="M${w-4} ${h-17}L${w-17} ${h-4}M${w-4} ${h-10}L${w-10} ${h-4}" stroke="#59636a" stroke-width="2" stroke-linecap="round"/></g>`}}}
 // кожен дріт вибирає провисання, за якого не лежить уздовж іншого дроту
 const SAG=[[1,1],[.65,1],[1,.65],[1.35,1],[1,1.4],[.7,1.5],[1.4,.7],[.45,.5],[1.7,1.2],[1,1.9],[.35,1],[2,2],[.5,1.8],[1.8,.5]].flatMap(v=>[0,-70,70,-130,130,-200,200].map(x=>[...v,x])).sort((a,b)=>Math.abs(a[2])-Math.abs(b[2]));
@@ -122,7 +124,7 @@ const V=wires.map(w=>{if(w.fixed)return null;const a=pos[w.a],b=pos[w.b],l=Math.
 const nr=new Map(),N2=(o,q)=>{let m=nr.get(o);if(!m)nr.set(o,m=new Map());let v=m.get(q);if(v===undefined){v=(near(o.p,q.p)*o.l+near(q.p,o.p)*q.l)/26/7;m.set(q,v);let z=nr.get(q);if(!z)nr.set(q,z=new Map());z.set(o,v)}return v};
 for(let r=0;r<5;r++){let ch=0;V.forEach((v,i)=>{if(!v)return;let best=null,bc=1e9;v.forEach(o=>{let c=o.c;cur.forEach((q,j)=>{if(q&&j!==i)c+=N2(o,q)});if(c<bc-.01){bc=c;best=o}});if(best!==cur[i]){cur[i]=best;ch=1}});if(!ch)break}
 wires.forEach((w,i)=>w.k=cur[i]?cur[i].k:0)}
-const TH={0.75:4.4,1:4.8,1.5:5.2,2.5:6,4:6.8,6:7.8,10:9};
+const TH={0.75:3.9,1:4.2,1.5:4.6,2.5:5.3,4:6,6:6.8,10:7.8};
 function wireSvg(a,b,c,w,i,sc,k){const q=ctl(a,b,k),r=n=>n.toFixed(1),d=`M${r(a.x)} ${r(a.y)}C${r(q[0])} ${r(q[1])} ${r(q[2])} ${r(q[3])} ${r(b.x)} ${r(b.y)}`,t=TH[sc||1.5];
 const tip=t2=>`<path d="M${r(t2.x)} ${r(t2.y-t2.d*3)}v${t2.d*10}" stroke="#7a4517" stroke-width="${r(t*.62+1.2)}"/><path d="M${r(t2.x)} ${r(t2.y-t2.d*3)}v${t2.d*10}" stroke="#d08a4a" stroke-width="${r(t*.62)}"/>`;
 let s=strand(d,c,t)+(w===undefined?'':tip(a)+tip(b));
@@ -131,10 +133,10 @@ const HR=matchMedia('(pointer:coarse)').matches?17:13;
 function render(){tripCheck();const T=allT(),pos={};T.forEach(t=>pos[t.id]=t);
 const g=e=>`<g data-e="${e.id}" transform="translate(${e.x},${e.y})" style="cursor:${(e.type==='switch'||e.type==='sensor')&&powered?'pointer':e.type==='panel'?'default':'grab'}">${body(e)}${e.id===sel?`<rect x="-5" y="-5" width="${W(e)+10}" height="${H(e)+10}" rx="8" fill="none" stroke="#ff7a30" stroke-width="2.6" stroke-dasharray="7 4" pointer-events="none"/>`:''}</g>`,back=e=>e.type==='box'||e.type==='panel';
 sags(pos);let s=els.filter(back).map(g).join('')+wires.map((w,i)=>wireSvg(pos[w.a],pos[w.b],w.c,w.fixed?undefined:1,i,w.s,w.k)).join('')+els.filter(e=>!back(e)).map(g).join('');
-const ring=(t,c,f)=>`<circle cx="${t.x}" cy="${t.hy}" r="15" fill="${f||'none'}" stroke="${c}" stroke-width="4" pointer-events="none"/>`;
+const ring=(t,c,f)=>`<circle cx="${t.x}" cy="${t.hy}" r="${t.e.type==='wago'?8:14}" fill="${f||'none'}" stroke="${c}" stroke-width="${t.e.type==='wago'?3:4}" pointer-events="none"/>`+(t.e.type==='wago'?`<rect x="${t.e.x-4}" y="${t.e.y-4}" width="${W(t.e)+8}" height="${H(t.e)+8}" rx="7" fill="none" stroke="${c}" stroke-width="2.4" pointer-events="none"/>`:'');
 if(tmp&&tmp.n)s+=ring(tmp.n,wc(tmp.n.id)?'#d8352a':'#1f9a4a');if(pick&&pos[pick])s+=ring(pos[pick],'#ff7a30','#ff7a3040');
 if(tmp){const a=drag&&drag.a,c=color==='auto'?(drag&&drag.col)||'brown':color,e=tmp.n||{x:tmp.x2,y:tmp.y2,d:0,e:{}};if(a){const q=ctl(a,e,0);s+=`<g opacity=".85" pointer-events="none">${strand(`M${a.x} ${a.y}C${q[0]} ${q[1]} ${q[2]} ${q[3]} ${e.x} ${e.y}`,c,5.4)}</g>`}}
-s+=T.map(t=>`<circle data-t="${t.id}" class="hit" cx="${t.x}" cy="${t.hy}" r="${HR}"/>`).join('');
+s+=T.map(t=>t.e.type==='wago'?`<rect data-t="${t.id}" class="hit" x="${t.x-7.2}" y="${t.y-15}" width="14.4" height="${HR+10}" rx="4"/>`:`<circle data-t="${t.id}" class="hit" cx="${t.x}" cy="${t.hy}" r="${HR}"/>`).join('');
 svg.innerHTML=s}
 function sensOk(x){const n=nets((y,k)=>y.type==='sensor'?false:SW(y,k),e=>e.on);return n(x.id+'.L')===n('p.L0')&&n(x.id+'.N')===n('p.N0')}
 function ns(){const n0=nets((y,k)=>y.type==='sensor'?false:SW(y,k),e=>e.on);return nets((y,k)=>y.type==='sensor'?y.on&&n0(y.id+'.L')===n0('p.L0')&&n0(y.id+'.N')===n0('p.N0'):SW(y,k),e=>e.on)}
@@ -215,6 +217,9 @@ const pan=()=>els.find(e=>e.type==='panel');
 function slot(e,x){const P=pan(),busy=els.filter(b=>b.type==='breaker'&&b!==e&&b.sl!==undefined).map(b=>b.sl),k=[0,1,2,3,4].filter(k=>!busy.includes(k)).sort((a,b)=>Math.abs(P.x+SL(a)-x)-Math.abs(P.x+SL(b)-x))[0];
 if(k===undefined)return false;e.sl=k;e.x=P.x+SL(k);e.y=P.y+BY;wires.forEach(w=>{if(w.fixed&&w.b===e.id+'.in')w.a='p.L'+k});return true}
 function addBreaker(){const e=mk('breaker',0,0);if(slot(e,0))els.push(e);else say('На рейці вже немає місця для автомата.')}
+// новий Wago стає на вільне місце в коробці, а як там повно, поруч на полі
+function addWago(n){const e=mk('wago',400,60,null,n),w=W(e),h=H(e),fit=(x0,y0,x1,y1,f)=>{for(let y=y0;y+h<=y1;y+=h+8)for(let x=x0;x+w<=x1;x+=4)if(!els.some(q=>f(q)&&x<q.x+W(q)+14&&x+w+14>q.x&&y<q.y+H(q)+6&&y+h+6>q.y)){e.x=x;e.y=y;return true}};
+els.filter(x=>x.type==='box').some(b=>fit(b.x+24,b.y+30,b.x+W(b)-18,b.y+H(b)-5,q=>q.type!=='box'&&q.type!=='panel'))||fit(360,16,985,605,()=>true);els.push(e)}
 function delSel(){const el=els.find(x=>x.id===sel);if(powered){say('Вимкни автомат, щоб видаляти елементи.');return}
 if(el&&!el.fixed){els=els.filter(x=>x!==el);wires=wires.filter(w=>!w.a.startsWith(el.id+'.')&&!w.b.startsWith(el.id+'.'));sel=null;render()}}
 // ---------- телефон: уся схема або наближена, дріт біля краю сам посуває поле
@@ -226,9 +231,15 @@ $('zall').textContent=zm?'Уся схема':'Наблизити'}
 function edge(){if(!drag||drag.k==='pan')return;if(!lastE){requestAnimationFrame(edge);return}const b=$('board'),r=b.getBoundingClientRect(),x=lastE.clientX,y=lastE.clientY,s=b.scrollLeft,t=scrollY;
 if(b.scrollWidth>b.clientWidth)b.scrollLeft+=x-r.left<44?-9:r.right-x<44?9:0;if(mqS.matches&&(y<56&&r.top<0||innerHeight-y<56&&r.bottom>innerHeight))scrollBy(0,y<56?-8:8);
 if(b.scrollLeft!==s||scrollY!==t)move(lastE);requestAnimationFrame(edge)}
+// Wago приймає дріт усім корпусом: беремо найближче вільне місце
+const inW=(p,m)=>els.filter(e=>e.type==='wago'&&p.x>e.x-m&&p.x<e.x+W(e)+m&&p.y>e.y-m&&p.y<e.y+H(e)+m).sort((a,b)=>Math.abs(a.x+W(a)/2-p.x)-W(a)/2-Math.abs(b.x+W(b)/2-p.x)+W(b)/2)[0];
+const port=(e,p)=>{const l=allT().filter(t=>t.e===e).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));return l.find(t=>!wc(t.id))||l[0]};
+// яку клему взяли: у Wago вільну, у приладі найближчу до дотику
+function grab(id,p){const t=allT().find(x=>x.id===id);return t.e.type==='wago'?port(t.e,p):allT().filter(x=>x.e===t.e).sort((a,b)=>Math.hypot(a.x-p.x,a.hy-p.y)-Math.hypot(b.x-p.x,b.hy-p.y))[0]}
 // найближча клема до пальця або курсора
-function nearT(e,a){const p=P(e),k=svg.getBoundingClientRect().width/1000;let best=null,bd=(e.pointerType==='mouse'?17:26)/k;allT().forEach(t=>{if(a&&(t.id===a.id||t.e.id===a.e.id))return;const d=Math.min(Math.hypot(t.x-p.x,t.hy-p.y),Math.hypot(t.x-p.x,t.y-p.y));if(d<bd){bd=d;best=t}});return best}
+function nearT(e,a){const p=P(e),k=svg.getBoundingClientRect().width/1000,w=inW(p,(e.pointerType==='mouse'?7:12)/k);if(w&&!(a&&a.e.id===w.id))return port(w,p);let best=null,bd=(e.pointerType==='mouse'?17:26)/k;allT().forEach(t=>{if(a&&(t.id===a.id||t.e.id===a.e.id))return;const d=Math.min(Math.hypot(t.x-p.x,t.hy-p.y),Math.hypot(t.x-p.x,t.y-p.y));if(d<bd){bd=d;best=t}});return best}
 function conn(a,b){if(b.id===a.id||b.e.id===a.e.id)say('<span class="bad">Дріт не можна замикати на той самий пристрій.</span>');
+else if([a,b].some(t=>t.e.type==='wago'&&wc(t.id)))say('<span class="bad">У цьому Wago всі місця зайняті. Візьми Wago на більше дротів.</span>');
 else if(wc(a.id)||wc(b.id))say('<span class="bad">В одну клему можна вставити лише один дріт. Розгалужуй через Wago.</span>');
 else{wires.push({a:a.id,b:b.id,c:color==='auto'?autoCol(a,b):color,s:section==='auto'?autoSec(a,b):section});say('Дріт підключено.')}}
 function layoutUI(){if(mqS.matches)$('bwrap').after($('msg'),$('acts'),$('opts'),$('how'));else{$('pal').after($('acts'),$('opts'));$('tcard').after($('msg'),$('how'))}setZ(0)}
@@ -236,7 +247,8 @@ mqS.addEventListener('change',layoutUI);
 function P(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 svg.addEventListener('pointerdown',e=>{if(small()&&!powered&&!e.target.closest('[data-brk]'))return;lastE=null;requestAnimationFrame(edge);const rsz=e.target.closest('[data-rs]');if(rsz&&!powered){const el=els.find(x=>x.id===rsz.dataset.rs);sel=el.id;drag={k:'rs',el};e.preventDefault();render();return}if(!e.target.closest('[data-brk],[data-t],[data-w],[data-e]')){sel=null;pick=null;render();drag={k:'pan',x:e.clientX,y:e.clientY,sl:$('board').scrollLeft,sy:window.scrollY};return}const bk=e.target.closest('[data-brk]');if(bk){const b=els.find(x=>x.id===bk.dataset.brk);b.on=!b.on;b.tripped=false;sel=b.id;render();return}const t=e.target.closest('[data-t]'),w=e.target.closest('[data-w]'),g=e.target.closest('[data-e]'),p=P(e);
 if(powered){if(g){const el=els.find(x=>x.id===g.dataset.e);if(el&&el.type==='switch'){if(K2(el)&&p.x-el.x>W(el)/2)el.on2=!el.on2;else el.on=!el.on;render()}else if(el&&el.type==='sensor'){if(!sensOk(el)){say('Датчик руху без живлення: на нього мають приходити фаза L і нуль N.');return}el.on=true;clearTimeout(el.tm);el.tm=setTimeout(()=>{el.on=false;render()},7000);say('Датчик побачив рух. Світло горітиме 7 секунд, потім вимкнеться саме.');render()}}return}
-if(t){const a=allT().find(x=>x.id===t.dataset.t);if(pick&&pick!==a.id){const f=allT().find(x=>x.id===pick);pick=null;if(f){conn(f,a);render();return}}drag={k:'w',a,col:autoCol(a,null),x:e.clientX,y:e.clientY};tmp={x1:a.x,y1:a.y,x2:p.x,y2:p.y};e.preventDefault()}
+if(pick){const f=allT().find(x=>x.id===pick),n=f&&nearT(e,f);if(n){pick=null;conn(f,n);render();return}}
+if(t){const a=grab(t.dataset.t,p);if(pick&&pick!==a.id){const f=allT().find(x=>x.id===pick);pick=null;if(f){conn(f,a);render();return}}drag={k:'w',a,col:autoCol(a,null),x:e.clientX,y:e.clientY};tmp={x1:a.x,y1:a.y,x2:p.x,y2:p.y};e.preventDefault()}
 else if(w){if(!wires[+w.dataset.w].fixed)wires.splice(+w.dataset.w,1);render()}
 else if(g){const el=els.find(x=>x.id===g.dataset.e),now=Date.now();if(el.type==='panel'){sel=null;render();drag={k:'pan',x:e.clientX,y:e.clientY,sl:$('board').scrollLeft,sy:window.scrollY};return}if(last.id===el.id&&now-last.t<450&&!el.fixed){sel=el.id;delSel();last={id:null,t:0};return}last={id:el.id,t:now};sel=el.id;drag={k:'e',el,dx:p.x-el.x,dy:p.y-el.y};e.preventDefault();render()}});
 const move=e=>{if(!drag)return;lastE=e;if(drag.k==='pan'){$('board').scrollLeft=drag.sl-(e.clientX-drag.x);window.scrollTo(0,drag.sy-(e.clientY-drag.y));return}const p=P(e);
@@ -248,9 +260,9 @@ window.addEventListener('pointercancel',()=>{if(drag){drag=null;tmp=null;render(
 svg.addEventListener('click',e=>{if(small()&&!powered&&!e.target.closest('[data-brk]'))setZ(.85,e.clientX,e.clientY)});$('zall').onclick=()=>{const r=$('board').getBoundingClientRect();if(zm){setZ(0);$('bwrap').scrollIntoView({block:'nearest'})}else setZ(.85,r.left+r.width*.3,r.top+r.height/2)};
 document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/SELECT|INPUT/.test(e.target.tagName))delSel()});
 $('defs').innerHTML=EL.GRAD;
-$('pal').innerHTML=[['breaker','Автомат'],['lamp','Лампа'],['switch','Вимикач'],['socket','Розетка'],['sensor','Датчик руху'],['emerg','Аварійний'],['2','Wago 2'],['3','Wago 3'],['5','Wago 5'],['box','Коробка']].map(([t,n])=>{const e=/\d/.test(t)?{type:'wago',n:+t}:{type:t,amp:16,id:'x'},w=t==='box'?230:W(e),h=H(e);return`<button data-add="${t}" title="Додати: ${n}"><svg viewBox="-3 -3 ${w+8} ${h+8}" aria-hidden="true">${t==='box'?jbox(230,130):t==='emerg'?emF(0,0,150,'off')+tb(0,66,150,pins(e)):t==='breaker'?`<g transform="scale(${BK})">${mod('mcb1',{amp:16,on:1,nm:'QF'})}</g>`:body(e)}</svg>${n}</button>`}).join('');
+$('pal').innerHTML=[['breaker','Автомат'],['lamp','Лампа'],['switch','Вимикач'],['socket','Розетка'],['sensor','Датчик руху'],['emerg','Аварійний'],['2','Wago 2'],['3','Wago 3'],['5','Wago 5'],['box','Коробка']].map(([t,n])=>{const e=/\d/.test(t)?{type:'wago',n:+t}:{type:t,amp:16,id:'x'},w=t==='box'?230:W(e),h=H(e);return`<button data-add="${t}" title="Додати: ${n}"><svg viewBox="-3 -3 ${w+8} ${h+8}" ${/\d/.test(t)?'class="wg"':''} aria-hidden="true">${t==='box'?jbox(230,130):t==='emerg'?`<g transform="scale(1.333)">${emF(0,0,150,'off')}</g>`+tb(18,86,164,pins(e)):t==='breaker'?`<g transform="scale(${BK})">${mod('mcb1',{amp:16,on:1,nm:'QF'})}</g>`:body(e)}</svg>${n}</button>`}).join('');
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(powered){say('Зніми напругу, щоб додавати елементи.');return}const v=b.dataset.add,o=(++cnt%6)*24;
-if(/^\d$/.test(v))els.push(mk('wago',400+o,80+o,null,+v));else if(v==='breaker')addBreaker();else if(v==='box')els.splice(1,0,mk('box',360+o,100+o));else els.push(mk(v,700+o,60+o));render()});
+if(/^\d$/.test(v))addWago(+v);else if(v==='breaker')addBreaker();else if(v==='box')els.splice(1,0,mk('box',360+o,100+o));else els.push(mk(v,700+o,60+o));render()});
 $('del').onclick=delSel;$('clr').onclick=()=>{if(!powered){wires=wires.filter(w=>w.fixed);render()}};$('amp').onchange=function(){const el=els.find(x=>x.id===sel);if(!el||el.type!=='breaker'||!this.value)return;if(powered){say('Вимкни автомат, щоб змінити номінал.');syncSel();return}el.amp=+this.value;render()};
 $('kind').onchange=function(){const el=els.find(x=>x.id===sel);if(!el||el.type!=='switch'||!this.value)return;if(powered){say('Вимкни автомат, щоб змінити тип вимикача.');syncSel();return}el.kind=this.value;el.on=false;el.on2=false;el.x=Math.min(el.x,1000-W(el));const ids=new Set(allT().map(t=>t.id)),n0=wires.length;wires=wires.filter(w=>ids.has(w.a)&&ids.has(w.b));say(wires.length<n0?'Тип змінено. Дроти до клем, яких більше немає, видалено.':'Тип вимикача змінено.');render()};$('sec').onchange=function(){section=this.value==='auto'?'auto':+this.value};$('chk').onclick=check;$('pwr').onclick=setPower;
 function renderCols(){$('cols').innerHTML=`<button class="sw autob ${color==='auto'?'sel':''}" data-c="auto" title="Колір за місцем підключення">Авто</button>`+Object.entries(COL).map(([k,v])=>`<button class="sw ${k===color?'sel':''}" data-c="${k}" title="${v[1]}" aria-label="${v[1]}" style="background:${k==='yg'?'linear-gradient(135deg,#d9c200 50%,#2e9d3f 50%)':v[0]}"></button>`).join('');
