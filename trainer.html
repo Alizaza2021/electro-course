@@ -291,7 +291,7 @@ say('Протягни дріт від клеми до клеми або торк
 renderCols();layoutUI();
 let past={};try{past=JSON.parse(localStorage.getItem('ec_levels')||'{}')}catch(_){}
 const AUTH=new URLSearchParams(location.search).has('author');
-fetch('levels.json').then(r=>r.json()).then(j=>{LV=j.map(l=>({...l,n:l.id+'. '+l.n,els:()=>l.els.map(e=>{const x=mk(e.type,e.x,e.y,e.type==='panel'?'p':undefined,e.n);if(e.kind)x.kind=e.kind;if(e.amp)x.amp=e.amp;if(e.w)x.w=e.w;if(e.h)x.h=e.h;return x})}));
+fetch('levels.json').then(r=>r.json()).then(j=>{LV=j.map((l,k)=>({...l,n:k+'. '+l.n,els:()=>l.els.map(e=>{const x=mk(e.type,e.x,e.y,e.type==='panel'?'p':undefined,e.n);if(e.kind)x.kind=e.kind;if(e.amp)x.amp=e.amp;if(e.w)x.w=e.w;if(e.h)x.h=e.h;return x})}));
 let i=LV.findIndex(l=>l.id===location.hash.slice(1));load(i<0?0:i);window.addEventListener('hashchange',()=>{const k=LV.findIndex(l=>l.id===location.hash.slice(1));if(k>=0&&k!==lvl)load(k)})}).catch(()=>say('Не вдалося завантажити завдання (levels.json).'));
 if(AUTH){$('auth').hidden=false;$('anew').onclick=()=>{const n=Math.max(...LV.map(l=>+l.id||0))+1;LV.push({id:String(n),n:n+'. Нове завдання',t:'',h:'',els:()=>[mk('panel',20,330,'p'),mk('breaker',40,390),mk('box',360,120)]});load(LV.length-1);authFill()};
 $('agen').onclick=()=>{const o={id:$('aid').value,n:$('an').value,t:$('at').value,h:$('ah').value};if(LV[lvl].lv)o.lv=LV[lvl].lv;if($('asw').checked)o.sw=1;if(LV[lvl].sep)o.sep=1;if(LV[lvl].emg)o.emg=1;if(LV[lvl].emgsw)o.emgsw=1;
