@@ -19,7 +19,8 @@ function fit(){document.querySelectorAll('.grid').forEach(g=>{const t=[...g.quer
 addEventListener('resize',fit);
 const mod=(x,h,free)=>`<${h}>${x.title}</${h}>`+(x.items.length?`<div class="grid">${x.items.map(i=>card(i,free)).join('')}</div>`:`<div class="card mut">Незабаром${x.soon?': '+x.soon:''}</div>`);
 let C,cur='1',NO={}; // NO — номер уроку за порядком у course.json
-const steps=l=>l.modules.flatMap(x=>x.items.flatMap(i=>i.lesson?[L[i.lesson],dn(i)]:[dn(i)]));
+// прогрес рівня рахуємо лише за уроками; тренажери мають свої галочки, але на нього не впливають
+const steps=l=>l.modules.flatMap(x=>x.items).map(i=>i.lesson||(i.type==='lesson'?i.id:0)).filter(Boolean).map(k=>L[k]);
 function show(id,save){cur=C.levels.some(l=>l.id===id)?id:'1';if(save){try{localStorage.setItem('ec_level',cur);history.replaceState(null,'','#'+cur)}catch(e){}}
 lvs.innerHTML=C.levels.map(l=>{const s=steps(l),d=s.filter(Boolean).length,nx=TS[+l.id+1];return`<button data-l="${l.id}" aria-pressed="${l.id===cur}"><small>Рівень ${l.id}</small><b>${l.title}</b><span class="mut">${l.who}</span><span class="bar"><i style="width:${nx?100:Math.round(d/s.length*100)}%"></i></span><small>${d===s.length?'Пройдено повністю ✓':nx&&d<s.length?'Зараховано тестом ✓':`Пройдено ${d} з ${s.length}`}</small></button>`}).join('');
 const l=C.levels.find(l=>l.id===cur),p=C.levels[C.levels.indexOf(l)-1];
