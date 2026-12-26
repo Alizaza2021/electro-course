@@ -52,7 +52,7 @@ small{color:var(--mut)}
 </div><div id="work">
 <div class="card" id="pal"></div>
 <div class="row" id="acts"><button id="zall" class="mob">Уся схема</button><button id="chk">Перевірити схему</button><button id="pwr">Увімкнути всі автомати</button><button id="del">Видалити вибране</button><button id="clr">Прибрати всі дроти</button></div>
-<div class="row" id="opts"><span>Колір дроту:</span><span id="cols" class="row" style="margin:0"></span><small id="cname"></small><label>Переріз: <select id="sec"><option value="auto" selected>Авто</option><option value="0.75">0,75 мм²</option><option value="1">1 мм²</option><option value="1.5">1,5 мм²</option><option value="2.5">2,5 мм²</option><option value="4">4 мм²</option><option value="6">6 мм²</option><option value="10">10 мм²</option></select></label><label id="lamp" hidden>Номінал автомата: <select id="amp" disabled><option value="">—</option><option value="6">C6 (6 А)</option><option value="10">C10 (10 А)</option><option value="16">C16 (16 А)</option><option value="20">C20 (20 А)</option><option value="25">C25 (25 А)</option><option value="32">C32 (32 А)</option><option value="40">C40 (40 А)</option><option value="50">C50 (50 А)</option></select></label><label id="lkind" hidden>Тип вимикача: <select id="kind" disabled><option value="">—</option><option value="single">Одноклавішний</option><option value="double">Двоклавішний</option><option value="pass">Прохідний</option><option value="cross">Перехресний</option></select></label></div>
+<div class="row" id="opts"><span>Колір дроту:</span><span id="cols" class="row" style="margin:0"></span><small id="cname"></small><label>Переріз: <select id="sec"><option value="auto" selected>Авто</option><option value="0.75">0,75 мм²</option><option value="1">1 мм²</option><option value="1.5">1,5 мм²</option><option value="2.5">2,5 мм²</option><option value="4">4 мм²</option><option value="6">6 мм²</option><option value="10">10 мм²</option></select></label><label id="lamp" hidden>Номінал автомата: <select id="amp" disabled><option value="">—</option><option value="6">C6 (6 А)</option><option value="10">C10 (10 А)</option><option value="16">C16 (16 А)</option><option value="20">C20 (20 А)</option><option value="25">C25 (25 А)</option><option value="32">C32 (32 А)</option><option value="40">C40 (40 А)</option><option value="50">C50 (50 А)</option></select></label><label id="lkind" hidden>Тип вимикача: <select id="kind" disabled><option value="">—</option><option value="single">Одноклавішний</option><option value="double">Двоклавішний</option><option value="pass">Прохідний</option><option value="pass2">Двоклавішний прохідний</option><option value="cross">Перехресний</option></select></label></div>
 <div class="card" id="auth" hidden><b>Режим автора.</b> Розташуй елементи на полі, заповни поля й натисни «Створити JSON». Результат встав в levels.json (дивись README).<br>
 <input id="aid" placeholder="номер"> <input id="an" placeholder="назва завдання" size="30"> <label><input type="checkbox" id="asw"> потрібен вимикач для лампи</label><br>
 <textarea id="at" placeholder="завдання для учня" rows="2" style="width:100%"></textarea><textarea id="ah" placeholder="підказка" rows="2" style="width:100%"></textarea>
@@ -80,15 +80,17 @@ let section='auto',sel=null,last={id:null,t:0},cnt=0,lvl=0,els=[],wires=[],power
 const mk=(type,x,y,id,n)=>({id:id||type+(++cnt),type,x,y,on:false,fixed:type==='panel',n,amp:16});
 let LV=[];
 const swt=l=>l.map(([k,x,t])=>[k,x,114,t,1,-15]);
-const SWT={single:DEF.switch.t,double:swt([['o1',15,'1'],['in',45,'вх'],['o2',75,'2']]),pass:swt([['a',15,'1'],['c',45,'С'],['b',75,'2']]),cross:swt([['a1',12,'1'],['a2',34,'2'],['b1',56,'3'],['b2',78,'4']])};
+const SWT={single:DEF.switch.t,double:swt([['o1',15,'1'],['in',45,'вх'],['o2',75,'2']]),pass:swt([['a',15,'1'],['c',45,'С'],['b',75,'2']]),pass2:swt([['a',13,'1'],['c',35,'С1'],['b',57,'2'],['A',83,'3'],['C',105,'С2'],['B',127,'4']]),cross:swt([['a1',12,'1'],['a2',34,'2'],['b1',56,'3'],['b2',78,'4']])};
+// двоклавішний прохідний: a, c, b — клавіша 1, A, C, B — клавіша 2
+const K2=e=>e.type==='switch'&&(e.kind==='double'||e.kind==='pass2'),TRN=e=>e.type==='switch'&&['pass','pass2','cross'].includes(e.kind),keyU=(e,k)=>(k===2?'ACB':'acb').split('').some(t=>wc(e.id+'.'+t));
 function terms(e){if(e.type==='switch')return SWT[e.kind||'single'];if(e.type==='wago'){return Array.from({length:e.n},(_,i)=>[''+i,15+24*i,68,'',1,-7])}return DEF[e.type]?DEF[e.type].t:[]}
-const W=e=>e.type==='wago'?6+24*e.n:e.type==='box'?e.w||430:e.type==='switch'&&e.kind&&e.kind!=='single'?90:DEF[e.type].w,H=e=>e.type==='wago'?70:e.type==='box'?e.h||140:DEF[e.type].h;
+const W=e=>e.type==='wago'?6+24*e.n:e.type==='box'?e.w||430:e.type==='switch'&&e.kind&&e.kind!=='single'?(e.kind==='pass2'?140:90):DEF[e.type].w,H=e=>e.type==='wago'?70:e.type==='box'?e.h||140:DEF[e.type].h;
 const tid=(e,t)=>e.id+'.'+t[0];
 function allT(){const r=[];els.forEach(e=>terms(e).forEach(t=>r.push({id:tid(e,t),x:e.x+t[1],y:e.y+t[2],lbl:t[3],d:t[4]||1,hy:e.y+t[2]+(t[5]||0),e,t})));return r}
 function wc(id){return wires.filter(w=>w.a===id||w.b===id).length}
 function swU(e,sw,u){const q=t=>e.id+'.'+t,k=e.kind||'single',a=sw(e,1);
 if(k==='single'){if(a)u(q('in'),q('out'))}else if(k==='double'){if(a)u(q('in'),q('o1'));if(sw(e,2))u(q('in'),q('o2'))}
-else if(k==='pass')u(q('c'),q(a?'a':'b'));else if(a){u(q('a1'),q('b1'));u(q('a2'),q('b2'))}else{u(q('a1'),q('b2'));u(q('a2'),q('b1'))}}
+else if(k==='pass')u(q('c'),q(a?'a':'b'));else if(k==='pass2'){u(q('c'),q(a?'a':'b'));u(q('C'),q(sw(e,2)?'A':'B'))}else if(a){u(q('a1'),q('b1'));u(q('a2'),q('b2'))}else{u(q('a1'),q('b2'));u(q('a2'),q('b1'))}}
 const SW=(e,k)=>k===2?e.on2:e.on;
 function nets(sw,br=()=>true){const p={};const f=x=>p[x]===undefined||p[x]===x?(p[x]=x):(p[x]=f(p[x]));const u=(a,b)=>{p[f(a)]=f(b)};
 allT().forEach(t=>f(t.id));wires.forEach(w=>u(w.a,w.b));
@@ -100,7 +102,7 @@ r+=strand('M274 -2V27H270','brown',5.5)+strand('M283 -2V222H271','blue',5.5)+str
 return r+tag(274,11,'L')+tag(283,60,'N')+tag(292,74,'PE')+tx(240,-9,'Ввід',10,700,'#4a5560','end')}
 case'breaker':{const n=els.filter(x=>x.type==='breaker').indexOf(e)+1;return`<rect x="1.500" y="3" width="32" height="148" rx="3" fill="#000" opacity=".18"/><g transform="scale(${BK})">${mod('mcb1',{amp:e.amp,on:e.on,trip:e.tripped,nm:'QF'+(n||1)})}</g><rect data-brk="${e.id}" x="0" y="61" width="32" height="42" fill="transparent" style="cursor:pointer"/>`}
 case'lamp':return lampF(36,2,lit)+tb(0,66,72,pins(e));
-case'switch':return swF((w-76)/2,0,76,e.kind||'single',e.on,e.on2)+tb(0,80,w,pins(e));
+case'switch':return swF((w-76)/2,0,76,e.kind||'single',e.on,e.on2)+(e.kind==='pass2'?tb(0,80,69,pins(e).slice(0,3))+tb(71,80,69,pins(e).slice(3)):tb(0,80,w,pins(e)));
 case'socket':return sock(57,87,90,live)+tb(9,0,96,pins(e),1);
 case'sensor':return sensF(10,0,76,e.on&&powered&&sensOk(e))+tb(0,80,96,pins(e));
 case'emerg':return emF(0,0,150,emergState(e))+tb(0,66,150,pins(e));
@@ -146,7 +148,7 @@ const acc=t=>t.replace(/^Лампа/,'лампу');
 function devCol(t){if(!t)return[0,null];const e=t.e,k=t.t[0];
 if(e.type==='panel')return[3,k.startsWith('N')?'blue':k.startsWith('PE')?'yg':'brown'];if(e.type==='breaker')return[3,'brown'];if(e.type==='wago')return[0,null];
 if(k==='N')return[1,'blue'];if(k==='PE')return[1,'yg'];
-if(e.type==='switch'){const kd=e.kind||'single';if(kd==='double')return[2,k==='o1'?'black':k==='o2'?'grey':'brown'];if(kd==='pass')return[2,k==='a'?'black':k==='b'?'grey':'brown'];if(kd==='cross')return[2,/1$/.test(k)?'black':'grey'];return[2,'brown']}
+if(e.type==='switch'){const kd=e.kind||'single';if(kd==='double')return[2,k==='o1'?'black':k==='o2'?'grey':'brown'];if(kd==='pass'||kd==='pass2')return[2,/a/i.test(k)?'black':/b/i.test(k)?'grey':'brown'];if(kd==='cross')return[2,/1$/.test(k)?'black':'grey'];return[2,'brown']}
 if(e.type==='sensor')return[2,k==='out'?'black':'brown'];if(e.type==='emerg')return[2,k==='Ls'?'black':'brown'];return[1,'brown']}
 function netCol(t){if(!t)return null;const c=nets(()=>true);if(c(t.id)===c('p.N0'))return'blue';if(c(t.id)===c('p.PE0'))return'yg';
 if(t.e.type==='wago'){const w=wires.find(w=>w.a.startsWith(t.e.id+'.')||w.b.startsWith(t.e.id+'.'));if(w)return w.c}return null}
@@ -162,19 +164,20 @@ function say(h){$('msg').innerHTML=h}
 function lab(e){const nm={lamp:'Лампа',switch:'Вимикач',socket:'Розетка',breaker:'Автомат',sensor:'Датчик руху',emerg:'Аварійний світильник'}[e.type],l=els.filter(x=>x.type===e.type);return l.length>1?`${nm} №${l.indexOf(e)+1}`:nm}
 const TN={in:'вхід',out:'вихід'};
 function check(){const E=[],A=[],c=nets(()=>true),L='p.L0',N='p.N0',PE='p.PE0',nsw=LV[lvl].sw;let dev=0;
-const BITS=[];els.filter(e=>e.type==='switch'||e.type==='sensor').forEach(e=>{BITS.push([e,1]);if(e.kind==='double')BITS.push([e,2])});
+const BITS=[];els.filter(e=>e.type==='switch'||e.type==='sensor').forEach(e=>{BITS.push([e,1]);if(K2(e))BITS.push([e,2])});
 const M=1<<Math.min(BITS.length,8),st=m=>(e,k)=>{const i=BITS.findIndex(b=>b[0]===e&&b[1]===k);return i>=0&&!!(m>>i&1)};
 const NS=[],NBS=[];for(let m=0;m<M;m++){NS.push(nets(st(m)));NBS.push(nets(st(m),()=>false))}
 els.forEach(e=>{if(['panel','box','wago'].includes(e.type))return;if(e.type!=='breaker')dev++;const nm=lab(e),q=t=>e.id+'.'+t;
-terms(e).forEach(t=>{if(e.type==='switch'&&e.kind==='double'&&t[0][0]==='o')return;if(e.type==='emerg'&&t[0]==='Ls')return;if(!wc(tid(e,t)))E.push(`${nm}: клема «${TN[t[0]]||t[3]}» не підключена.`)});
+terms(e).forEach(t=>{if(e.type==='switch'&&e.kind==='double'&&t[0][0]==='o')return;if(e.type==='emerg'&&t[0]==='Ls')return;if(e.kind==='pass2'&&!keyU(e,/[ACB]/.test(t[0])?2:1))return;if(!wc(tid(e,t)))E.push(`${nm}: клема «${TN[t[0]]||t[3]}» не підключена.`)});
 if(e.type==='switch'&&e.kind==='double'&&!wc(q('o1'))&&!wc(q('o2')))E.push(`${nm}: не підключено жодного виходу.`);
+if(e.kind==='pass2'&&!keyU(e,1)&&!keyU(e,2))E.push(`${nm}: не підключено жодної клавіші.`);
 if(e.type==='breaker'&&c(q('in'))!==c(L))E.push(`${nm}: вхід не підключений до шини L.`);
 if(e.type==='lamp'){const on=NS.map(n=>n(q('L'))===n(L));if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля.`);if(c(q('PE'))!==c(PE))E.push(`${nm}: немає заземлення (PE).`);
 if(!on.some(Boolean))E.push(`${nm}: не приходить фаза.`);
 else{if(nsw&&on.every(Boolean))E.push(`${nm}: фаза йде напряму, вимикач її не розриває.`);
 BITS.forEach((b,i)=>{if(i>=8)return;const d=on.map((v,m)=>v!==on[m^(1<<i)]);if(!d.some(Boolean))return;
-if(b[0].type==='switch'&&['pass','cross'].includes(b[0].kind)){if(!d.every(Boolean))E.push(`${lab(b[0])}: не завжди перемикає ${acc(nm)}. Перевір з’єднання.`);return}
-const OR=BITS.reduce((m,x,j)=>j<8&&!(x[0].type==='switch'&&['pass','cross'].includes(x[0].kind))?m|(1<<j):m,0);
+if(TRN(b[0])){if(!d.every(Boolean))E.push(`${lab(b[0])}${b[0].kind==='pass2'?` (клавіша ${b[1]})`:''}: не завжди перемикає ${acc(nm)}. Перевір з’єднання.`);return}
+const OR=BITS.reduce((m,x,j)=>j<8&&!TRN(x[0])?m|(1<<j):m,0);
 if(!on.some((v,m)=>v&&(m&OR)===(1<<i)))E.push(`${lab(b[0])}: вмикає ${acc(nm)} лише разом з іншим вимикачем чи датчиком. Їх треба з’єднати паралельно.`)})}}
 if(e.type==='switch'&&terms(e).some(t=>NS.some(n=>n(q(t[0]))===n(N))))E.push(`${nm}: підключений у коло нуля. Комутувати треба фазу.`);
 if(e.type==='sensor'){if(c(q('L'))!==c(L))E.push(`${nm}: на вхід L не приходить фаза.`);if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля. Без нуля датчик не працює.`);if(NS.some(n=>n(q('out'))===n(N)))E.push(`${nm}: вихід з’єднаний з нулем.`)}
@@ -184,8 +187,8 @@ if(LV[lvl].emgsw&&!wc(q('Ls')))E.push(`${nm}: клема L' не підключ�
 if(e.type==='socket'){const ph=NS.map(n=>n(q('L'))===n(L));if(!ph.some(Boolean))E.push(`${nm}: немає фази.`);else if(!ph.every(Boolean))E.push(`${nm}: живиться через вимикач, її треба підключати напряму.`);
 if(c(q('N'))!==c(N))E.push(`${nm}: немає нуля.`);if(c(q('PE'))!==c(PE))E.push(`${nm}: немає заземлення (PE).`)}});
 const LO=els.filter(x=>x.type==='lamp').map(l=>NS.map(n=>n(l.id+'.L')===n(L))).concat(els.filter(x=>x.type==='emerg'&&wc(x.id+'.Ls')).map(x=>NS.map(n=>n(x.id+'.Ls')===n(L))));
-BITS.forEach((b,i)=>{if(i>=8)return;const e=b[0];if(terms(e).some(t=>!wc(tid(e,t))&&!(e.kind==='double'&&t[0][0]==='o')))return;if(b[1]===2&&!wc(e.id+'.o2'))return;if(b[1]===1&&e.kind==='double'&&!wc(e.id+'.o1'))return;
-if(!LO.some(on=>on.some((v,m)=>v!==on[m^(1<<i)])))E.push(`${lab(e)}${e.kind==='double'?` (клавіша ${b[1]})`:''}: не вмикає жодну лампу. Перевір, куди йде його вихід.`)});
+BITS.forEach((b,i)=>{if(i>=8)return;const e=b[0];if(e.kind==='pass2'){if((b[1]===2?'ACB':'acb').split('').some(t=>!wc(e.id+'.'+t)))return}else if(terms(e).some(t=>!wc(tid(e,t))&&!(e.kind==='double'&&t[0][0]==='o')))return;if(b[1]===2&&!wc(e.id+'.o2'))return;if(b[1]===1&&e.kind==='double'&&!wc(e.id+'.o1'))return;
+if(!LO.some(on=>on.some((v,m)=>v!==on[m^(1<<i)])))E.push(`${lab(e)}${K2(e)?` (клавіша ${b[1]})`:''}: не вмикає жодну лампу. Перевір, куди йде його вихід.`)});
 if(!dev)E.push('Додай на поле лампи, вимикачі чи розетки.');
 if(!els.some(b=>b.type==='breaker'))E.push('Додай автомат і підключи його до шини L.');
 if(NS.some(n=>n(L)===n(N)))E.push('Коротке замикання: фаза з’єднана з нулем (можливо, лише в одному положенні вимикачів).');
@@ -232,7 +235,7 @@ function layoutUI(){if(mqS.matches)$('bwrap').after($('msg'),$('acts'),$('opts')
 mqS.addEventListener('change',layoutUI);
 function P(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 svg.addEventListener('pointerdown',e=>{if(small()&&!powered&&!e.target.closest('[data-brk]'))return;lastE=null;requestAnimationFrame(edge);const rsz=e.target.closest('[data-rs]');if(rsz&&!powered){const el=els.find(x=>x.id===rsz.dataset.rs);sel=el.id;drag={k:'rs',el};e.preventDefault();render();return}if(!e.target.closest('[data-brk],[data-t],[data-w],[data-e]')){sel=null;pick=null;render();drag={k:'pan',x:e.clientX,y:e.clientY,sl:$('board').scrollLeft,sy:window.scrollY};return}const bk=e.target.closest('[data-brk]');if(bk){const b=els.find(x=>x.id===bk.dataset.brk);b.on=!b.on;b.tripped=false;sel=b.id;render();return}const t=e.target.closest('[data-t]'),w=e.target.closest('[data-w]'),g=e.target.closest('[data-e]'),p=P(e);
-if(powered){if(g){const el=els.find(x=>x.id===g.dataset.e);if(el&&el.type==='switch'){if(el.kind==='double'&&p.x-el.x>W(el)/2)el.on2=!el.on2;else el.on=!el.on;render()}else if(el&&el.type==='sensor'){if(!sensOk(el)){say('Датчик руху без живлення: на нього мають приходити фаза L і нуль N.');return}el.on=true;clearTimeout(el.tm);el.tm=setTimeout(()=>{el.on=false;render()},7000);say('Датчик побачив рух. Світло горітиме 7 секунд, потім вимкнеться саме.');render()}}return}
+if(powered){if(g){const el=els.find(x=>x.id===g.dataset.e);if(el&&el.type==='switch'){if(K2(el)&&p.x-el.x>W(el)/2)el.on2=!el.on2;else el.on=!el.on;render()}else if(el&&el.type==='sensor'){if(!sensOk(el)){say('Датчик руху без живлення: на нього мають приходити фаза L і нуль N.');return}el.on=true;clearTimeout(el.tm);el.tm=setTimeout(()=>{el.on=false;render()},7000);say('Датчик побачив рух. Світло горітиме 7 секунд, потім вимкнеться саме.');render()}}return}
 if(t){const a=allT().find(x=>x.id===t.dataset.t);if(pick&&pick!==a.id){const f=allT().find(x=>x.id===pick);pick=null;if(f){conn(f,a);render();return}}drag={k:'w',a,col:autoCol(a,null),x:e.clientX,y:e.clientY};tmp={x1:a.x,y1:a.y,x2:p.x,y2:p.y};e.preventDefault()}
 else if(w){if(!wires[+w.dataset.w].fixed)wires.splice(+w.dataset.w,1);render()}
 else if(g){const el=els.find(x=>x.id===g.dataset.e),now=Date.now();if(el.type==='panel'){sel=null;render();drag={k:'pan',x:e.clientX,y:e.clientY,sl:$('board').scrollLeft,sy:window.scrollY};return}if(last.id===el.id&&now-last.t<450&&!el.fixed){sel=el.id;delSel();last={id:null,t:0};return}last={id:el.id,t:now};sel=el.id;drag={k:'e',el,dx:p.x-el.x,dy:p.y-el.y};e.preventDefault();render()}});
@@ -249,7 +252,7 @@ $('pal').innerHTML=[['breaker','Автомат'],['lamp','Лампа'],['switch'
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(powered){say('Зніми напругу, щоб додавати елементи.');return}const v=b.dataset.add,o=(++cnt%6)*24;
 if(/^\d$/.test(v))els.push(mk('wago',400+o,80+o,null,+v));else if(v==='breaker')addBreaker();else if(v==='box')els.splice(1,0,mk('box',360+o,100+o));else els.push(mk(v,700+o,60+o));render()});
 $('del').onclick=delSel;$('clr').onclick=()=>{if(!powered){wires=wires.filter(w=>w.fixed);render()}};$('amp').onchange=function(){const el=els.find(x=>x.id===sel);if(!el||el.type!=='breaker'||!this.value)return;if(powered){say('Вимкни автомат, щоб змінити номінал.');syncSel();return}el.amp=+this.value;render()};
-$('kind').onchange=function(){const el=els.find(x=>x.id===sel);if(!el||el.type!=='switch'||!this.value)return;if(powered){say('Вимкни автомат, щоб змінити тип вимикача.');syncSel();return}el.kind=this.value;el.on=false;el.on2=false;const ids=new Set(allT().map(t=>t.id)),n0=wires.length;wires=wires.filter(w=>ids.has(w.a)&&ids.has(w.b));say(wires.length<n0?'Тип змінено. Дроти до клем, яких більше немає, видалено.':'Тип вимикача змінено.');render()};$('sec').onchange=function(){section=this.value==='auto'?'auto':+this.value};$('chk').onclick=check;$('pwr').onclick=setPower;
+$('kind').onchange=function(){const el=els.find(x=>x.id===sel);if(!el||el.type!=='switch'||!this.value)return;if(powered){say('Вимкни автомат, щоб змінити тип вимикача.');syncSel();return}el.kind=this.value;el.on=false;el.on2=false;el.x=Math.min(el.x,1000-W(el));const ids=new Set(allT().map(t=>t.id)),n0=wires.length;wires=wires.filter(w=>ids.has(w.a)&&ids.has(w.b));say(wires.length<n0?'Тип змінено. Дроти до клем, яких більше немає, видалено.':'Тип вимикача змінено.');render()};$('sec').onchange=function(){section=this.value==='auto'?'auto':+this.value};$('chk').onclick=check;$('pwr').onclick=setPower;
 function renderCols(){$('cols').innerHTML=`<button class="sw autob ${color==='auto'?'sel':''}" data-c="auto" title="Колір за місцем підключення">Авто</button>`+Object.entries(COL).map(([k,v])=>`<button class="sw ${k===color?'sel':''}" data-c="${k}" title="${v[1]}" aria-label="${v[1]}" style="background:${k==='yg'?'linear-gradient(135deg,#d9c200 50%,#2e9d3f 50%)':v[0]}"></button>`).join('');
 $('cname').textContent=color==='auto'?'підбирається сам':COL[color][1];document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{color=b.dataset.c;renderCols()})}
 const byLv=(l,f)=>{let o='',c;l.forEach((x,i)=>{const g=x.lv||0;if(g!==c){if(c!==undefined)o+='</optgroup>';o+=`<optgroup label="${g?'Рівень '+g:'Вільна практика'}">`;c=g}o+=f(x,i)});return o+'</optgroup>'};
