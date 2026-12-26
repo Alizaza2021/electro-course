@@ -10,6 +10,7 @@
 <div class="card" id="msg" aria-live="polite">Клацни число, щоб позначити його як погане.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script src="parts.js"></script>
+<script src="next.js"></script>
 <script>
 document.getElementById('defs').innerHTML=EL.GRAD;
 const $=i=>document.getElementById(i),f=x=>String(x).replace('.',','),R=(a,b,d=1)=>+(a+Math.random()*(b-a)).toFixed(d),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -29,8 +30,8 @@ function draw(miss){const k=document.activeElement&&document.activeElement.datas
 $('ls').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;sel.has(c)?sel.delete(c):sel.add(c);draw()};
 $('nw').onclick=()=>{make();scrollTo({top:0})};
 $('ok').onclick=()=>{const B=[],W=[];let miss=0;P.forEach((c,i)=>Object.entries(c).forEach(([k,x])=>{const s=sel.has(i+k),nm=`${LN[i].n}, ${NM[k][0].toLowerCase()} ${f(x.v)}${x.v==='∞'?'':' '+NM[k][1]}`;if(x.bad&&s)B.push(`<li>${nm}: ${why(LN[i],k,x.v)}</li>`);else if(x.bad)miss++;else if(s)W.push(`<li>${nm}: це норма.</li>`)}));
-if(!miss&&!W.length){try{localStorage.setItem('ec_proto','{"protokol":1}')}catch(e){}$('msg').innerHTML=`<b class="done">Усе знайдено.</b>Такий щит здавати не можна, доки це не виправлено:<ul>${B.join('')}</ul>`}
+if(!miss&&!W.length){try{localStorage.setItem('ec_proto','{"protokol":1}')}catch(e){}$('msg').innerHTML=`<b class="done">Усе знайдено.</b>Такий щит здавати не можна, доки це не виправлено:<ul>${B.join('')}</ul>`+NEXT.done()}
 else $('msg').innerHTML=(W.length?`<b class="redt">Позначено зайве:</b><ul>${W.join('')}</ul>`:'')+(miss?`<b class="redt">Ще не знайдено: ${miss}.</b>Звір кожне число з нормою.`:'')+(B.length?`<b class="done" style="margin-top:8px">Знайдено правильно:</b><ul>${B.join('')}</ul>`:'');
 $('msg').scrollIntoView({block:'nearest'})};
-make();
+NEXT.set('proto','protokol');make();
 </script></main></body></html>

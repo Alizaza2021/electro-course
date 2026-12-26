@@ -62,6 +62,7 @@ small{color:var(--mut)}
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script src="parts.js"></script>
+<script src="next.js"></script>
 <script>
 const svg=document.getElementById('svg'),$=id=>document.getElementById(id);
 const {COLW,tx,mod,enc,rail,bus,tag,gland,tb,sock,sw:swF,lamp:lampF,sensor:sensF,emerg:emF,wago:wagoF,jbox,strand}=EL;
@@ -208,7 +209,7 @@ if(LV[lvl].sep&&ss&&ls)E.push(`${lab(b)}: на ньому і розетка, і 
 if(ls&&!ss&&b.amp>10)A.push(`${lab(b)} (${b.amp} А): групи освітлення зазвичай захищають автоматом 6–10 А.`);
 wires.forEach(w=>{if(!w.fixed&&on(w.a)&&b.amp>MAX[w.s])E.push(`${lab(b)} C${b.amp}: дріт ${(''+w.s).replace('.',',')} мм² замалий, для нього автомат має бути не більше ${MAX[w.s]} А.`)})});
 if(E.length){say('<b class="bad">Знайдено помилки:</b><ul>'+[...new Set(E)].map(x=>`<li>${x}</li>`).join('')+'</ul>')}
-else{done[lvl]=1;try{const d=JSON.parse(localStorage.getItem('ec_levels')||'{}');d[LV[lvl].id]=1;localStorage.setItem('ec_levels',JSON.stringify(d))}catch(_){}say('<b class="ok">Схема правильна.</b> Увімкни автомат і перевір її в роботі.'+(A.length?'<br><b>Порада щодо номіналів:</b><ul>'+A.map(x=>`<li>${x}</li>`).join('')+'</ul>':''));renderLvls()}}
+else{done[lvl]=1;try{const d=JSON.parse(localStorage.getItem('ec_levels')||'{}');d[LV[lvl].id]=1;localStorage.setItem('ec_levels',JSON.stringify(d))}catch(_){}say('<b class="ok">Схема правильна.</b> Увімкни автомат і перевір її в роботі.'+(A.length?'<br><b>Порада щодо номіналів:</b><ul>'+A.map(x=>`<li>${x}</li>`).join('')+'</ul>':'')+NEXT.done());renderLvls()}}
 function ovw(){svg.style.touchAction=small()&&!powered?'pan-y':'none';$('tapz').classList.toggle('on',small()&&!powered)}
 function syncBtn(){ovw();$('pwr').textContent=powered?'Вимкнути всі автомати':'Увімкнути всі автомати';$('pwr').classList.toggle('on',powered)}
 function setPower(){const on=!els.some(b=>b.type==='breaker'&&b.on);els.forEach(b=>{if(b.type==='breaker'){b.on=on;b.tripped=false}});say(on?'Автомати увімкнено. Клацай по вимикачах і датчиках руху.':'Автомати вимкнено. Можна редагувати схему.');render()}
@@ -284,10 +285,11 @@ $('cname').textContent=color==='auto'?'підбирається сам':COL[colo
 const byLv=(l,f)=>{let o='',c;l.forEach((x,i)=>{const g=x.lv||0;if(g!==c){if(c!==undefined)o+='</optgroup>';o+=`<optgroup label="${g?'Рівень '+g:'Вільна практика'}">`;c=g}o+=f(x,i)});return o+'</optgroup>'};
 function renderLvls(){$('lvls').innerHTML=`<label>Завдання: <select id="lvsel">${byLv(LV,(l,i)=>`<option value="${i}" ${i===lvl?'selected':''}>${l.n}${done[i]?' ✓':''}</option>`)}</select></label><button id="lvprev" aria-label="Попереднє завдання" ${lvl===0?'disabled':''}>←</button><button id="lvnext" aria-label="Наступне завдання" ${lvl===LV.length-1?'disabled':''}>→</button>`;
 $('lvsel').onchange=function(){load(+this.value)};$('lvprev').onclick=()=>{if(lvl>0)load(lvl-1)};$('lvnext').onclick=()=>{if(lvl<LV.length-1)load(lvl+1)}}
-function load(i){lvl=i;try{history.replaceState(null,'','#'+LV[i].id)}catch(_){};powered=false;sel=null;syncBtn();els=LV[i].els();els.forEach(e=>{const b=e.type==='wago'&&boxAt(e);if(b)e.box=b.id});wires=[];els.filter(e=>e.type==='breaker').forEach(b=>{slot(b,b.x);wires.push({a:'p.L'+b.sl,b:b.id+'.in',c:'brown',s:10,fixed:true})});
+function load(i){lvl=i;NEXT.set('level',LV[i].id,LV.map(l=>l.id),done[i]||past[LV[i].id]);try{history.replaceState(null,'','#'+LV[i].id)}catch(_){};powered=false;sel=null;syncBtn();els=LV[i].els();els.forEach(e=>{const b=e.type==='wago'&&boxAt(e);if(b)e.box=b.id});wires=[];els.filter(e=>e.type==='breaker').forEach(b=>{slot(b,b.x);wires.push({a:'p.L'+b.sl,b:b.id+'.in',c:'brown',s:10,fixed:true})});
 $('ttl').textContent=LV[i].n;$('task').textContent=LV[i].t;$('hint').textContent=(LV[i].h||'').replace(/^Підказка:\s*/,'');$('hd').open=false;$('hd').hidden=!LV[i].h;pick=null;
 say('Протягни дріт від клеми до клеми або торкнись двох клем по черзі.');renderLvls();render();setZ(0)}
 renderCols();layoutUI();
+let past={};try{past=JSON.parse(localStorage.getItem('ec_levels')||'{}')}catch(_){}
 const AUTH=new URLSearchParams(location.search).has('author');
 fetch('levels.json').then(r=>r.json()).then(j=>{LV=j.map(l=>({...l,n:l.id+'. '+l.n,els:()=>l.els.map(e=>{const x=mk(e.type,e.x,e.y,e.type==='panel'?'p':undefined,e.n);if(e.kind)x.kind=e.kind;if(e.amp)x.amp=e.amp;if(e.w)x.w=e.w;if(e.h)x.h=e.h;return x})}));
 let i=LV.findIndex(l=>l.id===location.hash.slice(1));load(i<0?0:i);window.addEventListener('hashchange',()=>{const k=LV.findIndex(l=>l.id===location.hash.slice(1));if(k>=0&&k!==lvl)load(k)})}).catch(()=>say('Не вдалося завантажити завдання (levels.json).'));

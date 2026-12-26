@@ -68,6 +68,7 @@ small{color:var(--mut)}
 <div class="bwrap" id="bwrap"><div class="board" id="board"><svg id="svg" role="img" aria-label="Робоче поле щита"><defs id="defs"></defs><g id="lay"></g><g id="ov" pointer-events="none"></g></svg></div><div class="zoom"><button id="zo" aria-label="Зменшити">−</button><span id="zv"></span><button id="zi" aria-label="Збільшити">+</button><button id="zw">По ширині</button><button id="zf">Весь щит</button></div></div></div></div>
 <p id="foot"><small>Щит намальований у справжніх пропорціях: 1 модуль = 18 × 85 мм, рейка 35 мм. Нормативна база: Україна, система TN-S. Клацни картку лінії під щитом, щоб побачити її шлях від вводу. Модуль додається кнопкою і стає туди, де йому місце за логікою щита; його можна перетягнути. Дріт тягнеться від клеми до клеми, або можна торкнутися двох клем по черзі; колір і переріз підбираються самі. У гвинтову клему входить до двох дротів, в отвір шини — один. Клацни дріт або модуль, щоб вибрати його, змінити параметри чи видалити. Під напругою клацання по модулю вмикає або вимикає його, «T» на ПЗВ — перевірка. Порожнє місце можна тягнути, щоб посунути щит.</small></p>
 <script src="parts.js"></script>
+<script src="next.js"></script>
 <script>
 const {COLW,esc,tx,lg,screw,shell,clamps,strip,lever,tbtn,typ,strand}=EL;
 const $=id=>document.getElementById(id),svg=$('svg');
@@ -425,7 +426,7 @@ A.push(...rE,...rA)}
 const ul=a=>'<ul>'+[...new Set(a)].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>',tips=A.length?'<b class="warn">Поради:</b>'+ul(A):'';
 if(E.length)say('<b class="bad">Знайдено помилки:</b>'+ul(E)+tips);
 else{if(!task.demo)markDone()
-say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'':gs.some(g=>g.sw)?' Подай напругу і клацни майстер-вимикач під щитом: лінії через контактор вимкнуться, решта працюватиме.':' Подай напругу: клацай автомати, натисни «T» на ПЗВ, зміни напругу на вводі.')+tips)}}
+say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'':gs.some(g=>g.sw)?' Подай напругу і клацни майстер-вимикач під щитом: лінії через контактор вимкнуться, решта працюватиме.':' Подай напругу: клацай автомати, натисни «T» на ПЗВ, зміни напругу на вводі.')+tips+NEXT.done())}}
 // ---------- керування
 function say(h){$('msg').innerHTML=h}
 function thumb(t){if(t==='bar1'||t==='bar3'){let s='';for(let i=0;i<4;i++)s+=`<rect x="${15+i*36}" y="42" width="6" height="22" fill="url(#gCop)"/>`+tx(18+i*36,33,t==='bar3'?PH3[i%3]:'L',10,800,'#7a4522');return[`<rect x="0" y="20" width="144" height="22" rx="3" fill="#f2f4f5" stroke="#59636a"/>`+s,144,84,'']}
@@ -514,7 +515,7 @@ const byLv=(l,f)=>{let o='',c;l.forEach((x,i)=>{const g=x.lv||0;if(g!==c){if(c!=
 function markDone(){done[task.id]=1;try{const d=JSON.parse(localStorage.getItem('ec_panel')||'{}');d[task.id]=1;localStorage.setItem('ec_panel',JSON.stringify(d))}catch(_){}renderTasks()}
 function renderTasks(){$('tsel').innerHTML=byLv(TASKS,(t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${i+1}. ${t.title}${done[t.id]?' ✓':''}</option>`);$('tprev').disabled=ti===0;$('tnext').disabled=ti===TASKS.length-1}
 $('tsel').onchange=function(){loadTask(+this.value)};$('tprev').onclick=()=>{if(ti>0)loadTask(ti-1)};$('tnext').onclick=()=>{if(ti<TASKS.length-1)loadTask(ti+1)};
-function loadTask(i){ti=i;task=JSON.parse(JSON.stringify(TASKS[i]));powered=false;syncPwr();sel=null;drag=null;cnt=0;size=task.size||12;setGeom();net=task.net||1;HL=null;$('size').value=size;$('net').value=net;volt=230;$('volt').value=230;
+function loadTask(i){ti=i;task=JSON.parse(JSON.stringify(TASKS[i]));NEXT.set('panel',task.id,TASKS.map(t=>t.id),done[task.id]);powered=false;syncPwr();sel=null;drag=null;cnt=0;size=task.size||12;setGeom();net=task.net||1;HL=null;$('size').value=size;$('net').value=net;volt=230;$('volt').value=230;
 devs=(task.devices||[]).map(s=>{const d=mkDev(s.type,s.r===undefined?-1:s.r,Math.round((s.x||0)*6),s.props);if(s.id)d.id=s.id;if(s.tag)d.tag=s.tag;return d});bars=(task.bars||[]).map((b,k)=>({id:'bar_'+k,r:b.r,x:Math.round(b.x*6),len:b.len,ph:b.ph||1}));wires=(task.wires||[]).map(w=>({a:w[0],b:w[1],c:w[2],s:w[3]}));
 layTray(devs.filter(d=>d.r<0));
 try{history.replaceState(null,'','#'+task.id)}catch(_){}

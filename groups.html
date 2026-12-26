@@ -15,6 +15,7 @@
 <p class="mut"><small>Вибери прилад у списку «+ прилад» на лінії. Або клацни прилад, а потім «Сюди» на потрібній лінії. Мишкою його можна просто перетягнути. Жовті прилади зараз увімкнені. Розрахунок спрощений: струм = потужність ÷ 230 В, автомат вимикається, щойно струм більший за номінал.</small></p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script src="parts.js"></script>
+<script src="next.js"></script>
 <script>
 document.getElementById('defs').innerHTML=EL.GRAD;
 const $=i=>document.getElementById(i),AMP=[6,10,16,20,25,32,40],MAX={1.5:10,2.5:16,4:25,6:32,10:50},f=(x,d=1)=>(+x).toFixed(d).replace('.',',').replace(/,0+$/,''),A=kw=>kw*1000/230;
@@ -22,7 +23,7 @@ const IC={lamp:'M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0v0h-8z',fridge:'M6 3h12v18H6zM
 let D,ti=0,T,L,sel=null,sc=0,done={};try{done=JSON.parse(localStorage.getItem('ec_groups')||'{}')}catch(e){}
 const X=id=>D.tech[id],free=()=>T.tech.filter(t=>!L.some(l=>l.it.includes(t))),S=()=>T.sc[sc].on;
 const mkL=()=>({amp:16,sec:2.5,it:[]});
-function load(i){ti=i;T=D.tasks[i];L=Array.from({length:T.start||1},mkL);sel=null;sc=0;try{history.replaceState(null,'','#'+T.id)}catch(e){}$('tt').textContent=T.title;$('td').textContent=T.desc;$('th').textContent=T.hint;say('Розклади техніку по лініях, вибери автомати й кабелі та натисни «Перевірити».');sels();draw()}
+function load(i){ti=i;T=D.tasks[i];NEXT.set('groups',T.id,D.tasks.map(t=>t.id),done[T.id]);L=Array.from({length:T.start||1},mkL);sel=null;sc=0;try{history.replaceState(null,'','#'+T.id)}catch(e){}$('tt').textContent=T.title;$('td').textContent=T.desc;$('th').textContent=T.hint;say('Розклади техніку по лініях, вибери автомати й кабелі та натисни «Перевірити».');sels();draw()}
 function sels(){$('ts').innerHTML=D.tasks.map((t,i)=>`<option value="${i}" ${i===ti?'selected':''}>${i+1}. ${t.title}${done[t.id]?' ✓':''}</option>`).join('')}
 const say=h=>$('msg').innerHTML=h;
 const load1=(l,on)=>l.it.reduce((s,t)=>s+(on[t]||0),0);
@@ -62,7 +63,7 @@ if(l.sec>2.5&&A(big.kw)<=16&&T.sc.every(s=>A(load1(l,s.on))<=16))W.push(`${N}: �
 const z=new Set(its.map(o=>o.zone).filter(Boolean));if(z.size>1)W.push(`${N}: розетки кухні й кімнат зручніше розділити.`)});
 T.sc.forEach(s=>{const a=A(Object.values(s.on).reduce((x,y)=>x+y,0));if(a>T.input)E.push(`Ввід C${T.input} не витримає режим «${s.n}»: ${f(a)} А.`)});
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-if(E.length)say('<b class="redt">Знайдено помилки:</b>'+ul(E));else{done[T.id]=1;try{localStorage.setItem('ec_groups',JSON.stringify(done))}catch(e){}sels();say(`<b class="done">Усе правильно.</b>Ліній: ${L.length}. Вони витримають кожен режим.`+(W.length?'<br>Поради:'+ul(W):''))}
+if(E.length)say('<b class="redt">Знайдено помилки:</b>'+ul(E));else{done[T.id]=1;try{localStorage.setItem('ec_groups',JSON.stringify(done))}catch(e){}sels();say(`<b class="done">Усе правильно.</b>Ліній: ${L.length}. Вони витримають кожен режим.`+(W.length?'<br>Поради:'+ul(W):'')+NEXT.done())}
 $('msg').scrollIntoView({block:'nearest'})}
 $('chk').onclick=check;$('rst').onclick=()=>load(ti);
 addEventListener('hashchange',()=>{const i=D?D.tasks.findIndex(t=>t.id===location.hash.slice(1)):-1;if(i>=0&&i!==ti)load(i)});
