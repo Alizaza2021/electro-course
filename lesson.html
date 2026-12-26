@@ -22,4 +22,4 @@ const b=e.target.closest('button[data-r]');if(!b||b.parentElement.dataset.lock)r
 if(b.dataset.r==='1'){b.className='o good';ok++;
 if(ok===total){r.textContent=practice?'Урок пройдено. Переходь до практики.':'Урок пройдено.';r.className='done';try{const d=JSON.parse(localStorage.getItem('ec_lessons')||'{}');d[id]=1;localStorage.setItem('ec_lessons',JSON.stringify(d))}catch(_){}}}
 else{b.className='o bad';const t=document.createElement('button');t.className='retry';t.textContent='↻ Спробувати знову';q.appendChild(t)}};
-</script></main></body></html>
+</script></main><script src="helper.js"></script></body></html>

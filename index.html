@@ -31,4 +31,4 @@ lvs.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;show(b.dataset
 addEventListener('hashchange',()=>C&&show(location.hash.slice(1)));
 fetch('course.json').then(r=>r.json()).then(c=>{C=c;c.levels.flatMap(l=>l.modules.flatMap(x=>x.items)).map(i=>i.lesson||(i.type==='lesson'?i.id:0)).filter(Boolean).forEach((k,n)=>NO[k]=n+1);const q=c.countries;if(q){ctr.innerHTML=`<summary>${q.title}</summary><p>${q.intro}</p>`+q.list.map(x=>`<b>${x.name}</b><ul>${x.points.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');ctr.hidden=false}let s='';try{s=localStorage.getItem('ec_level')||''}catch(e){}show(location.hash.slice(1)||s)}).catch(()=>m.textContent='Не вдалося завантажити course.json');
 </script>
-</main></body></html>
+</main><script src="helper.js"></script></body></html>

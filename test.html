@@ -16,4 +16,4 @@ c.innerHTML=`<div class="card"><p class="q">${ok} з ${qs.length} правиль
 fetch('course.json').then(r=>r.json()).then(async j=>{const i=j.levels.findIndex(l=>l.id===lv);L=j.levels[i];P=j.levels[i-1];if(!P){c.innerHTML='<p>Для першого рівня тест не потрібен. <a href="index.html#1">До рівня 1</a></p>';return}
 h.textContent=`Тест на вхід: рівень ${L.id} · ${L.title}`;bk.href='index.html#'+L.id;const les=l=>l.modules.flatMap(m=>m.items).filter(x=>x.lesson||x.type==='lesson'),all=j.levels.flatMap(les),ls=les(P).map(x=>({id:x.lesson||x.id,t:`Урок ${all.indexOf(x)+1}. ${x.lessonTitle||x.title}`}));
 pool=(await Promise.all(ls.map(async l=>({...l,q:(await fetch('lessons/'+l.id+'.md').then(r=>r.ok?r.text():'')).split('\n').filter(s=>/^\? /.test(s)).map(s=>s.slice(2))})))).filter(l=>l.q.length);start()}).catch(()=>c.textContent='Не вдалося завантажити тест.');
-</script></main></body></html>
+</script></main><script src="helper.js"></script></body></html>
