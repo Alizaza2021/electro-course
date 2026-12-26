@@ -9,7 +9,7 @@
 <div class="card" id="ev" aria-live="polite"></div>
 <div class="ls" id="ls"></div>
 <div class="card"><b>Твій діагноз</b><div class="dg"><select id="dl" aria-label="Лінія"></select><select id="dc" aria-label="Причина"></select><button class="btn" id="ok">Перевірити</button></div><div id="msg" aria-live="polite" style="margin-top:8px"></div></div>
-<p class="mut"><small>Клацай важелі в щиті. Клацни прилад, щоб увімкнути його в розетку або вийняти. Кнопки L–N, L–PE і N–PE — це двополюсний покажчик. Модель спрощена: у справжньому щиті під напругою нічого не від’єднують.</small></p>
+<p class="mut"><small>Клацай важелі в щиті. Клацни прилад, щоб увімкнути його в розетку або вийняти. Кнопки L–N, L–PE і N–PE — це мультиметр. Модель спрощена: у справжньому щиті під напругою нічого не від’єднують.</small></p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <script src="parts.js"></script>
 <script>
@@ -65,7 +65,7 @@ document.addEventListener('keydown',e=>{const k=e.target.closest&&e.target.close
 $('dl').onchange=causes;$('ts').onchange=e=>load(+e.target.value);$('nw').onclick=()=>load(ti);
 $('ok').onclick=()=>{const l=$('dl').value,c=$('dc').value,m=$('msg');if(l===''||c===''){m.innerHTML='Вибери лінію і причину.';return}
 const right=F.tech?'tech:'+F.tech:F.t;if(+l===F.line&&c===right){done[T.id]=1;try{localStorage.setItem('ec_faults',JSON.stringify(done))}catch(e){}sels();const q=D.causes[F.tech?'tech':F.t];m.innerHTML=`<b class="done">Правильно${tries?'':', з першої спроби'}.</b> ${LN(F.line)}, ${F.tech?X(F.tech).n.toLowerCase():q.n.toLowerCase()}. ${q.why}<br><b>Що робити:</b> ${q.fix}`+(T.random?'<div class="dg"><button class="o" id="n2">Наступна поломка</button></div>':ti+1<D.tasks.length?'<div class="dg"><button class="o" id="n2">Наступне завдання</button></div>':'');$('n2').onclick=()=>{load(T.random?ti:ti+1);scrollTo({top:0})}}
-else{tries++;m.innerHTML='<b class="redt">Ні.</b> '+(+l===F.line?'Лінію знайдено правильно, але причина інша. Подивись, що змінюється без техніки і що показує покажчик.':`${LN(+l)} справна. Перевір решту ліній по одній.`)}};
+else{tries++;m.innerHTML='<b class="redt">Ні.</b> '+(+l===F.line?'Лінію знайдено правильно, але причина інша. Подивись, що змінюється без техніки і що показує мультиметр.':`${LN(+l)} справна. Перевір решту ліній по одній.`)}};
 addEventListener('hashchange',()=>{const i=D?D.tasks.findIndex(t=>t.id===location.hash.slice(1)):-1;if(i>=0&&i!==ti)load(i)});
 fetch('fault-tasks.json').then(r=>r.json()).then(j=>{D=j;load(Math.max(0,D.tasks.findIndex(t=>t.id===location.hash.slice(1))))}).catch(()=>$('ev').textContent='Не вдалося завантажити завдання (fault-tasks.json).');
 </script></main></body></html>
