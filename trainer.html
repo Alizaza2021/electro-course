@@ -151,7 +151,7 @@ const acc=t=>t.replace(/^Лампа/,'лампу');
 function devCol(t){if(!t)return[0,null];const e=t.e,k=t.t[0];
 if(e.type==='panel')return[3,k.startsWith('N')?'blue':k.startsWith('PE')?'yg':'brown'];if(e.type==='breaker')return[3,'brown'];if(e.type==='wago')return[0,null];
 if(k==='N')return[1,'blue'];if(k==='PE')return[1,'yg'];
-if(e.type==='switch'){const kd=e.kind||'single';if(kd==='double')return[2,k==='o1'?'black':k==='o2'?'grey':'brown'];if(kd==='pass'||kd==='pass2')return[2,/a/i.test(k)?'black':/b/i.test(k)?'grey':'brown'];if(kd==='cross')return[2,/1$/.test(k)?'black':'grey'];return[2,'brown']}
+if(e.type==='switch'){const kd=e.kind||'single';if(kd==='double')return[2,k==='o1'?'black':k==='o2'?'grey':'brown'];if(kd==='pass'||kd==='pass2')return[2,/a/i.test(k)?'black':/b/i.test(k)?'grey':'brown'];if(kd==='cross')return[2,/1$/.test(k)?'black':'grey'];return[2,k==='out'?'black':'brown']}
 if(e.type==='sensor')return[2,k==='out'?'black':'brown'];if(e.type==='emerg')return[2,k==='Ls'?'black':'brown'];return[1,'brown']}
 function netCol(t){if(!t)return null;const c=nets(()=>true);if(c(t.id)===c('p.N0'))return'blue';if(c(t.id)===c('p.PE0'))return'yg';
 if(t.e.type==='wago'){const w=wires.find(w=>w.a.startsWith(t.e.id+'.')||w.b.startsWith(t.e.id+'.'));if(w)return w.c}return null}
