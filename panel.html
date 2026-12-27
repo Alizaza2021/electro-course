@@ -115,6 +115,7 @@ const CATS=[['Автомати',I('<rect x="8" y="3" width="8" height="18" rx="1
 ['Клеми',I('<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/>'),['clL','clN','clPE','sock']]];
 let TASKS=[],ti=0,task=null,size=12,net=1,devs=[],bars=[],wires=[],cnt=0,sel=null,drag=null,powered=false,volt=230,done={},trayN=0,LK=null,TC=null,zoom=1,zmode='w',cat=-1;
 const w6=t=>Math.round(DEFS[t].w*6),pxW=t=>w6(t)*Q;
+const rcdUp=a=>[25,40,63,80].find(x=>x>a)||80,rcdAmp=()=>{const i=devs.find(d=>d.tag==='input');return rcdUp(i?i.amp:task.input||(net===3?32:40))};// ПЗВ на номінал вищий за автомат перед ним
 const mkDev=(type,r,x,props)=>({id:type+'_'+(++cnt),type,r,x,on:true,trip:false,...JSON.parse(JSON.stringify(DEFS[type].props)),...(props||{})});
 const rows=()=>SIZES[size][0],mpr=()=>SIZES[size][1],span=()=>mpr()*MW,encW=()=>2*RX+span();
 const ductY=k=>D0+k*PITCH,dh=k=>k===rows()?Math.min(DUCT,120):DUCT,NY=()=>ductY(rows())+dh(rows())+24,PY=()=>NY()+34,GY=()=>PY()+(hasLines()?92:44),encH=()=>GY()+50;
@@ -349,7 +350,7 @@ const ord=low?all.slice().reverse():grp&&R>2?[...all.slice(1),0]:all;
 let at=null;if(input&&gapAt(0,0,w))at=[0,0];
 for(const r of ord){if(at)break;const x=evenX(endOf(r),type);if(gapAt(r,x,w))at=[r,x]}
 if(!at)for(const r of ord){for(let x=0;x+w<=mpr()*6&&!at;x++)if(gapAt(r,x,w))at=[r,x];if(at)break}
-if(!at)return null;const d=mkDev(type,at[0],at[1],props);if(input)d.tag='input';devs.push(d);return d}
+if(!at)return null;const d=mkDev(type,at[0],at[1],D.rcd&&!D.oc?{amp:rcdAmp(),...(props||{})}:props);if(input)d.tag='input';devs.push(d);return d}
 function arrange(){if(powered){say('Зніми напругу, щоб змінювати щит.');return}const R=rows(),cap=mpr()*6,o=order().concat(devs.filter(d=>d.r>=R));if(!o.length)return;dirty();
 const n=nets(()=>false),used=new Set(),blocks=[],take=l=>l.filter(d=>!used.has(d)&&(used.add(d),true)),K=k=>o.filter(d=>kindOf(d)===k);
 const outs=d=>(DEFS[d.type].poles||[]).map(p=>n(d.id+'.'+p[1])),ins=d=>(DEFS[d.type].poles||[]).map(p=>n(d.id+'.'+p[0]));
@@ -387,7 +388,7 @@ if(D.spd){const ls=D.top.filter(t=>t[0]!=='N').map(t=>q(t[0]));if(ls.some(t=>wc(
 const sr=seriesOf(ls[0],'in.'+(phaseOf(n,ls[0])||'L1'));if(sr.some(x=>DEFS[x.type].rcd))E.push(`${nm(d)} стоїть після ПЗВ. Його ставлять до ПЗВ, одразу після ввідного автомата.`);if(!sr.some(x=>DEFS[x.type].oc))E.push(`${nm(d)}: перед ним немає автомата. ПЗІП підключають після ввідного автомата.`)}}
 if(D.kont&&(wc(q('i1'))||wc(q('A1')))){if(!phaseOf(n,q('A1')))E.push(`${nm(d)}: на котушку A1 не приходить фаза.`);if(n(q('A2'))!==n('in.N'))E.push(`${nm(d)}: котушка A2 має йти на нуль.`);else{const sr=seriesOf(q('A1'),'in.'+(phaseOf(n,q('A1'))||'L1')),up=seriesOf(q('i1'),'in.'+(phaseOf(n,q('i1'))||'L1'));if(!sr.some(x=>DEFS[x.type].oc&&!up.includes(x)))E.push(`${nm(d)}: котушку живлять через окремий автомат (наприклад C6).`)}
 const up=seriesOf(q('i1'),'in.'+(phaseOf(n,q('i1'))||'L1')).filter(x=>DEFS[x.type].oc);if(wc(q('i1'))&&up.length&&d.amp<Math.min(...up.map(x=>x.amp)))E.push(`${nm(d)} на ${d.amp} А слабший за автомат перед ним.`)}
-if(D.rcd&&!D.oc){const ph=D.poles[0][0];if(wc(q(ph))){const sr=seriesOf(q(ph),'in.'+(phaseOf(n,q(ph))||'L1')).filter(x=>DEFS[x.type].oc);if(!sr.length)A.push(`${nm(d)}: перед ним немає автомата. ПЗВ не захищає від перевантаження, тому перед ним ставлять автомат.`);else{const up=Math.min(...sr.map(x=>x.amp));if(d.amp<up)E.push(`${nm(d)} стоїть після автомата C${up}. Номінал ПЗВ має бути не меншим за номінал автомата перед ним.`)}}}
+if(D.rcd&&!D.oc){const ph=D.poles[0][0];if(wc(q(ph))){const sr=seriesOf(q(ph),'in.'+(phaseOf(n,q(ph))||'L1')).filter(x=>DEFS[x.type].oc);if(!sr.length)A.push(`${nm(d)}: перед ним немає автомата. ПЗВ не захищає від перевантаження, тому перед ним ставлять автомат.`);else{const up=Math.min(...sr.map(x=>x.amp));if(d.amp<up)E.push(`${nm(d)} слабший за автомат C${up} перед ним. Візьми ПЗВ на номінал вищий: ${rcdUp(up)} А.`);else if(d.amp===up)A.push(`${nm(d)} стоїть після автомата C${up}. Краще взяти ПЗВ на номінал вищий: ${rcdUp(up)} А.`)}}}
 if(D.relay){const sr=seriesOf(q('iL'),'in.'+(phaseOf(n,q('iL'))||'L1')).filter(x=>DEFS[x.type].oc);if(sr.length&&d.amp<Math.min(...sr.map(x=>x.amp)))E.push(`${nm(d)}: його номінал менший за ввідний автомат C${Math.min(...sr.map(x=>x.amp))}.`)}
 if(D.sock&&wc(q('L'))){if(!seriesOf(q('L'),'in.'+(phaseOf(n,q('L'))||'L1')).some(x=>DEFS[x.type].oc&&x.amp<=16))E.push(`${nm(d)}: розетку підключають через автомат не більше C16.`);if(n(q('PE'))!==n('in.PE'))E.push(`${nm(d)}: немає заземлення PE.`)}});
 bars.forEach(b=>{const p=barPins(b).filter(p=>p.t);if(p.length<2){A.push(`Гребінчаста шина на рейці ${b.r+1} нічого не з’єднує: поклади її на верхні клеми автоматів.`);return}if(!phaseOf(n,p[0].t.id))E.push(`Гребінчаста шина ${b.ph===3?'3P':'1P'} на рейці ${b.r+1} нічим не живиться: заведи фазу у верхню клему будь-якого автомата під нею.`)});
@@ -430,7 +431,7 @@ say('<b class="ok">Щит зібрано правильно.</b>'+(task.layout?'
 // ---------- керування
 function say(h){$('msg').innerHTML=h}
 function thumb(t){if(t==='bar1'||t==='bar3'){let s='';for(let i=0;i<4;i++)s+=`<rect x="${15+i*36}" y="42" width="6" height="22" fill="url(#gCop)"/>`+tx(18+i*36,33,t==='bar3'?PH3[i%3]:'L',10,800,'#7a4522');return[`<rect x="0" y="20" width="144" height="22" rx="3" fill="#f2f4f5" stroke="#59636a"/>`+s,144,84,'']}
-const d={id:'_',x:1,...DEFS[t].props,type:t,on:true,nm:DEFS[t].pre+(DEFS[t].one?'1':''),col:'#4a5560'};return[draw(d),pxW(t),DH,DEFS[t].one?'6 мм':String(DEFS[t].w).replace('.',',')+' мод.']}
+const d={id:'_',x:1,...DEFS[t].props,type:t,on:true,nm:DEFS[t].pre+(DEFS[t].one?'1':''),col:'#4a5560'};if(DEFS[t].rcd&&!DEFS[t].oc)d.amp=rcdAmp();return[draw(d),pxW(t),DH,DEFS[t].one?'6 мм':String(DEFS[t].w).replace('.',',')+' мод.']}
 const nameOf=t=>t==='bar1'?'Гребінчаста шина 1P':t==='bar3'?'Гребінчаста шина 3P':DEFS[t].name;
 function closePal(){cat=-1;$('find').value='';renderPal()}
 function renderPal(q){const list=q?CATS.flatMap(c=>c[2]).filter(t=>(nameOf(t)+' '+(CATS.find(c=>c[2].includes(t))||[''])[0]).toLowerCase().includes(q)):cat<0?[]:CATS[cat][2];
