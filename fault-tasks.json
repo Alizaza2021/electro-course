@@ -1,7 +1,7 @@
 {
  "scene": {
   "input": 40,
-  "rcd": {"amp": 40, "ma": 30},
+  "rcd": {"amp": 63, "ma": 30},
   "lines": [
    {"n": "Світло", "amp": 10, "dif": 30, "tech": ["lampK", "lampR"]},
    {"n": "Розетки кухні", "amp": 16, "rcd": true, "tech": ["chainyk", "mikro", "kava"]},

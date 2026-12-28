@@ -14,10 +14,10 @@
 <script>
 document.getElementById('defs').innerHTML=EL.GRAD;
 const $=i=>document.getElementById(i),f=x=>String(x).replace('.',','),R=(a,b,d=1)=>+(a+Math.random()*(b-a)).toFixed(d),pick=a=>a[Math.floor(Math.random()*a.length)];
-const LN=[{n:'ПЗВ 40 А / 30 мА',s:'лінії Л2 і Л3',r:1},{n:'Л1 · Світло',a:10,r:1,d:1},{n:'Л2 · Розетки кухні',a:16},{n:'Л3 · Розетки кімнат',a:16},{n:'Л4 · Варильна',a:32},{n:'Л5 · Пральна',a:16,r:1,d:1}];
+const LN=[{n:'ПЗВ 63 А / 30 мА',s:'лінії Л2 і Л3',r:1},{n:'Л1 · Світло',a:10,r:1,d:1},{n:'Л2 · Розетки кухні',a:16},{n:'Л3 · Розетки кімнат',a:16},{n:'Л4 · Варильна',a:32},{n:'Л5 · Пральна',a:16,r:1,d:1}];
 const NM={pe:['Земля','Ом'],iz:['Ізоляція','МОм'],pt:['Петля «фаза–нуль»','Ом'],ma:['Струм вимкнення','мА'],ms:['Час вимкнення','мс']};
 const lim=a=>Math.floor(23/a*10)/10;
-document.getElementById('pn').innerHTML=EL.door([{type:'mcb2',amp:40,on:1,lb:'Ввід'},{type:'diff2',amp:10,ma:30,on:1,lb:'Л1'},{type:'rcd2',amp:40,ma:30,on:1,lb:'ПЗВ'},{type:'mcb1',amp:16,on:1,lb:'Л2'},{type:'mcb1',amp:16,on:1,lb:'Л3'},{type:'mcb1',amp:32,on:1,lb:'Л4'},{type:'diff2',amp:16,ma:30,on:1,lb:'Л5'}],{n:12,title:'Щит, який здаємо'});
+document.getElementById('pn').innerHTML=EL.door([{type:'mcb2',amp:40,on:1,lb:'Ввід'},{type:'diff2',amp:10,ma:30,on:1,lb:'Л1'},{type:'rcd2',amp:63,ma:30,on:1,lb:'ПЗВ'},{type:'mcb1',amp:16,on:1,lb:'Л2'},{type:'mcb1',amp:16,on:1,lb:'Л3'},{type:'mcb1',amp:32,on:1,lb:'Л4'},{type:'diff2',amp:16,ma:30,on:1,lb:'Л5'}],{n:12,title:'Щит, який здаємо'});
 let P,sel;
 const good={pe:()=>R(.1,.5,2),iz:()=>pick([120,210,340,480,500,95]),pt:a=>R(lim(a)*.35,lim(a)*.85,2),ma:()=>Math.round(R(18,27)),ms:()=>Math.round(R(18,45))};
 const bad={pe:()=>pick(['∞',R(14,60,0),R(3,8,1)]),iz:()=>pick([.02,.08,.15,.2,.4]),pt:a=>a===32?R(.9,1.3,2):a===16?R(1.8,3,2):R(2.8,4.5,2),ma:()=>pick([38,42,46,9,7]),ms:()=>pick([340,420,510,680])};

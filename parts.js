@@ -31,7 +31,7 @@ function mod(t,o={}){const one=t==='mcb1',w=one?MW:2*MW,c=o.col||MC[t],nm=o.nm||
 const mark=(x,l1,l2,l3)=>tx(x,l3?49:50.4,l1,l3?5:5.6,700,'#4a5560','start')+tx(x,l3?60:63,l2,l3?12.2:w<40?12.5:13.5,800,'#15191c','start')+(l3?tx(x,69,l3,7.5,700,'#15191c','start'):'');
 let s=shell(w,one?1:2)+clamps(one?{top:[['i','1']],bot:[['o','2']]}:{top:[['a',a[0]],['b','N']],bot:[['a',a[1]],['b','N']]},w)+`<path d="M4 43.8h${w-8}" stroke="#c8501e" stroke-width="1.6"/>`;
 if(t==='mcb1'||t==='mcb2')s+=mark(4,nm||'QF','C'+o.amp)+(one?'':tx(w-5,50,'230/400 V~',4.6,600,'#6c767d','end'))+lever(0,w,on,o.trip,ln);
-else if(t==='rcd2')s+=mark(MW+4,nm+' ПЗВ',o.amp+'A',(o.ma||30)+' мА')+typ(8,50,'A')+lever(0,MW,on,o.trip,1)+tbtn({id:o.id||''},w-28,84);
+else if(t==='rcd2')s+=mark(4,nm+' ПЗВ',o.amp+'A',(o.ma||30)+' мА')+typ(w-26,50,'A')+lever(MW,MW,on,o.trip,1)+tbtn({id:o.id||''},9,84);// важіль з боку клеми N
 else s+=mark(4,nm+' диф','C'+o.amp,(o.ma||30)+' мА')+typ(w-22,52,'A')+lever(0,MW,on,o.trip,1)+tbtn({id:o.id||''},w-28,84);
 return s+strip(w,o.st||nm,c)}
 // лицьова частина модуля, як її видно крізь вікно кришки
