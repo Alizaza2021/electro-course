@@ -423,7 +423,7 @@ const by={};own.forEach(([gi,m])=>{(by[m.id]=by[m.id]||[]).push('Л'+(gi+1))});O
 if(task.spd&&!devs.some(d=>DEFS[d.type].spd&&d.r<rows()&&wc(d.id+'.'+DEFS[d.type].top[0][0])))E.push('Потрібен ПЗІП — захист від імпульсних перенапруг.');
 if(task.spd&&net===3&&devs.some(d=>d.type==='spd2')&&!devs.some(d=>d.type==='spd4'))E.push('Для трифазного вводу потрібен ПЗІП 3P+N.');
 if(task.relay&&!devs.some(d=>(DEFS[d.type].relay||DEFS[d.type].relay3)&&d.r<rows()))E.push('Потрібне реле напруги.');
-if(net===3){const c={L1:0,L2:0,L3:0};gs.forEach((g,gi)=>{if(g.ph!==3&&!g.sw){const p=phaseOf(n,'g'+gi+'.L1');if(p)c[p]++}});const v=Object.values(c);if(v.reduce((a,b)=>a+b)>=3&&Math.max(...v)-Math.min(...v)>1)A.push(`Однофазні лінії розподілені нерівномірно: L1 — ${c.L1}, L2 — ${c.L2}, L3 — ${c.L3}. Розклади їх по фазах рівніше.`)}
+if(net===3){const c={L1:0,L2:0,L3:0};let k=0,big=0;gs.forEach((g,gi)=>{if(g.ph!==3&&!g.sw){const p=phaseOf(n,'g'+gi+'.L1'),a=g.amp||16;if(p){c[p]+=a;k++;big=Math.max(big,a)}}});const v=Object.values(c),hi=Object.keys(c).find(p=>c[p]===Math.max(...v)),lo=Object.keys(c).find(p=>c[p]===Math.min(...v));/* порівну — різниця не більша за одну лінію; рахуємо ампери, а не кількість ліній */if(k>=3&&c[hi]-c[lo]>big)(task.balance?E:A).push(`Фази навантажено нерівно. Сума автоматів: L1 — ${c.L1} А, L2 — ${c.L2} А, L3 — ${c.L3} А. Перенеси одну лінію з ${hi} на ${lo}.`)}
 if(!gs.some((g,gi)=>phaseOf(n,'g'+gi+'.L1'))&&gs.length&&!E.length)E.push('Жодна відхідна лінія ще не підключена.');
 A.push(...rE,...rA)}
 const ul=a=>'<ul>'+[...new Set(a)].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>',tips=A.length?'<b class="warn">Поради:</b>'+ul(A):'';
