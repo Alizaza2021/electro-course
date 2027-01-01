@@ -1,5 +1,6 @@
 // Кнопка «Далі: урок N» у всіх тренажерах. Порядок і назви беруться з course.json.
 const NEXT=(()=>{
+const T=(typeof LANG==='undefined'?(s,...v)=>typeof s==='string'?s:s.reduce((a,x,i)=>a+v[i-1]+x):LANG.t);
 const PG={level:'trainer',panel:'panel',groups:'groups',fault:'fault',proto:'protokol'},isL=i=>!!i.lesson||i.type==='lesson';
 let list=null,extra=[],now=null,to=null;
 // список завдань (.pick) видно лише у «Вільній практиці» (?free), у режимі автора або коли завдання в адресі не вказано
@@ -10,13 +11,13 @@ const a=document.createElement('a');a.className='nx';a.hidden=true;document.quer
 // куди далі: наступний пункт курсу, а в кінці рівня — сторінка наступного рівня
 function find(){const {type,id,ids}=now;if(extra.some(i=>i.type===type&&i.id===id))return null;
 let k=-1;for(let n=ids.indexOf(id);n>=0&&k<0;n--)k=list.findIndex(x=>x.i.type===type&&x.i.id===ids[n]); // завдання поза курсом — як попереднє
-const c=list[k],b=list[k+1];if(!c||!b)return null;if(b.l!==c.l)return{h:'index.html#'+b.l.id,s:'рівень '+b.l.id,t:`рівень ${b.l.id}. ${b.l.title}`};
-if(isL(b.i)){const n=list.slice(0,k+2).filter(x=>isL(x.i)).length;return{h:'lesson.html?id='+(b.i.lesson||b.i.id),s:'урок '+n,t:`урок ${n}. ${b.i.lessonTitle||b.i.title}`}}
-return{h:PG[b.i.type]+'.html#'+b.i.id,s:'завдання',t:`завдання «${b.i.title}»`}}
+const c=list[k],b=list[k+1];if(!c||!b)return null;if(b.l!==c.l)return{h:'index.html#'+b.l.id,s:T`рівень ${b.l.id}`,t:T`рівень ${b.l.id}. ${b.l.title}`};
+if(isL(b.i)){const n=list.slice(0,k+2).filter(x=>isL(x.i)).length;return{h:'lesson.html?id='+(b.i.lesson||b.i.id),s:T`урок ${n}`,t:T`урок ${n}. ${b.i.lessonTitle||b.i.title}`}}
+return{h:PG[b.i.type]+'.html#'+b.i.id,s:T('завдання'),m:T('далі'),t:T`завдання «${b.i.title}»`}}
 function draw(){if(!list||!now)return;if(H0&&extra.some(i=>i.type===now.type&&i.id===H0))ROOT.classList.add('free'); // стара закладка на вільну практику
-to=find();a.hidden=!to;if(!to)return;a.href=to.h;a.innerHTML=`<span>Далі: ${to.s}</span><em>${to.s==='завдання'?'далі':to.s}</em> →`;a.title='Далі: '+to.t;a.classList.toggle('go',!!now.ok)}
-fetch('course.json').then(r=>r.json()).then(j=>{list=j.levels.flatMap(l=>l.modules.flatMap(m=>m.items.map(i=>({l,i}))));extra=(j.extra||{}).items||[];draw()}).catch(()=>{});
+to=find();a.hidden=!to;if(!to)return;a.href=to.h;a.innerHTML=`<span>${T('Далі:')} ${to.s}</span><em>${to.m||to.s}</em> →`;a.title=T('Далі:')+' '+to.t;a.classList.toggle('go',!!now.ok)}
+(typeof LANG==='undefined'?fetch('course.json').then(r=>r.json()):LANG.json('course.json')).then(j=>{list=j.levels.flatMap(l=>l.modules.flatMap(m=>m.items.map(i=>({l,i}))));extra=(j.extra||{}).items||[];draw()}).catch(()=>{});
 return{
 get free(){return ROOT.classList.contains('free')},
 set(type,id,ids,ok){now={type,id:String(id),ids:(ids||[id]).map(String),ok};draw()}, // відкрито завдання; ok — уже пройдене
-done(){if(now){now.ok=1;draw()}return to?`<div><a class="nxb" href="${to.h}">Далі: ${to.t} →</a></div>`:''}}})(); // завдання виконано: кнопка для повідомлення
+done(){if(now){now.ok=1;draw()}return to?`<div><a class="nxb" href="${to.h}">${T('Далі:')} ${to.t} →</a></div>`:''}}})(); // завдання виконано: кнопка для повідомлення
