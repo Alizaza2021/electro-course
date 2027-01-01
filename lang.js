@@ -11,10 +11,12 @@ if(!uk){document.write('<script src="'+B+'ui.js"><\/script>');if(Q.get('lang')!=
 const D=()=>(!uk&&(typeof UI!=="undefined"&&UI))||{},one=s=>D()[s]||s;
 // t`Урок ${n}` або t('Урок'): шукає переклад рядка «Урок {0}», а якщо його немає, лишає українською
 const t=(s,...v)=>one(typeof s==='string'?s:s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x)).replace(/\{(\d)\}/g,(m,i)=>v[i]===undefined?m:v[i]);
+// рівень із "only":"uk" у course.json є лише в українській версії
+const own=j=>{if(j&&Array.isArray(j.levels))j.levels=j.levels.filter(x=>!x.only||x.only===l);return j};
 const deep=o=>typeof o==='string'?one(o):Array.isArray(o)?o.map(deep):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,x])=>[k,deep(x)])):o;
 return{id:l,uk,t,
 // файл із завданнями: свій у папці мови (якщо названий у UI_FILES), інакше спільний із перекладеними написами
-json:p=>!uk&&(typeof UI_FILES!=="undefined"?UI_FILES:[]).includes(p)?fetch(B+p).then(r=>r.json()):fetch(p).then(r=>r.json()).then(j=>uk?j:deep(j)),
+json:p=>!uk&&(typeof UI_FILES!=="undefined"?UI_FILES:[]).includes(p)?fetch(B+p).then(r=>r.json()).then(own):fetch(p).then(r=>r.json()).then(j=>uk?own(j):deep(own(j))),
 // урок: спершу в папці мови; якщо там його ще немає — українською
 text:async p=>{if(!uk){const r=await fetch(B+p);if(r.ok)return{t:await r.text(),own:true}}const r=await fetch(p);if(!r.ok)throw 0;return{t:await r.text(),own:uk}},
 img:u=>uk||!/^images\//.test(u)?`src="${u}"`:`src="${B+u}" onerror="this.onerror=null;this.src='${u}'"`,

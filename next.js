@@ -11,7 +11,7 @@ const a=document.createElement('a');a.className='nx';a.hidden=true;document.quer
 // куди далі: наступний пункт курсу, а в кінці рівня — сторінка наступного рівня
 function find(){const {type,id,ids}=now;if(extra.some(i=>i.type===type&&i.id===id))return null;
 let k=-1;for(let n=ids.indexOf(id);n>=0&&k<0;n--)k=list.findIndex(x=>x.i.type===type&&x.i.id===ids[n]); // завдання поза курсом — як попереднє
-const c=list[k],b=list[k+1];if(!c||!b)return null;if(b.l!==c.l)return{h:'index.html#'+b.l.id,s:T`рівень ${b.l.id}`,t:T`рівень ${b.l.id}. ${b.l.title}`};
+const c=list[k],b=list[k+1];if(!c||!b)return null;if(b.l!==c.l)return b.l.label?{h:'index.html#'+b.l.id,s:b.l.title,m:T('далі'),t:b.l.title}:{h:'index.html#'+b.l.id,s:T`рівень ${b.l.id}`,t:T`рівень ${b.l.id}. ${b.l.title}`};
 if(isL(b.i)){const n=list.slice(0,k+2).filter(x=>isL(x.i)).length;return{h:'lesson.html?id='+(b.i.lesson||b.i.id),s:T`урок ${n}`,t:T`урок ${n}. ${b.i.lessonTitle||b.i.title}`}}
 return{h:PG[b.i.type]+'.html#'+b.i.id,s:T('завдання'),m:T('далі'),t:T`завдання «${b.i.title}»`}}
 function draw(){if(!list||!now)return;if(H0&&extra.some(i=>i.type===now.type&&i.id===H0))ROOT.classList.add('free'); // стара закладка на вільну практику
