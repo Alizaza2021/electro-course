@@ -2,7 +2,14 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Щит-тренажер | Курс домашньої електрики</title>
-<style>
+<script>/* сторінка не повинна мовчки зависати: спершу раз оновлюємо файли, а якщо не допомогло — пишемо чому */
+(function(){var err='',M={uk:['Курс не завантажився.','Онови сторінку. Якщо не допоможе, вимкни розширення браузера для цього сайту або відкрий його в іншому браузері.','Оновити','Ти відкрив файл із папки на комп’ютері, а курс працює лише на сайті:'],ru:['Курс не загрузился.','Обнови страницу. Если не поможет, отключи расширения браузера для этого сайта или открой его в другом браузере.','Обновить','Ты открыл файл из папки на компьютере, а курс работает только на сайте:'],tr:['Kurs yüklenmedi.','Sayfayı yenile. Olmazsa bu site için tarayıcı eklentilerini kapat veya siteyi başka bir tarayıcıda aç.','Yenile','Dosyayı bilgisayardaki klasörden açtın, kurs ise yalnız sitede çalışır:']};
+addEventListener('error',function(e){err=err||e.message||'не завантажено: '+((e.target||{}).src||'')},true);
+function stuck(){var w=document.querySelector('[data-wait]');if(w)return /^(Завантаження…|Загрузка…|Yükleniyor…)$/.test(w.textContent.trim())?w:0;if(window.EC_OK)return 0;w=document.createElement('div');w.setAttribute('data-wait','');w.textContent='Завантаження…';document.body.insertBefore(w,document.body.firstChild);return w}
+function show(w){var x=M[document.documentElement.lang]||M.uk,f=location.protocol==='file:';w.innerHTML='<div class="card warn" style="padding:12px 16px;margin:10px;border:1px solid #c8501e;border-radius:10px"><b>'+x[0]+'</b> '+(f?x[3]+' <a href="https://electro-course.vercel.app">electro-course.vercel.app</a>':x[1]+' <a href="" onclick="location.reload();return false">'+x[2]+'</a>')+(err&&!f?'<br><small></small>':'')+'</div>';var s=w.querySelector('small');if(s)s.textContent=err}
+function check(last){var F=location.protocol==='file:',w=(F&&document.querySelector('[data-wait]'))||stuck();if(!w)return;if(F)return show(w);if(!err&&!last)return;var k='ec_retry',n=0;try{n=sessionStorage.getItem(k);sessionStorage.setItem(k,'1')}catch(e){n=1}
+if(n||!window.fetch)return show(w);setTimeout(function(){show(w)},6000);Promise.all(['lang.js','course.json'].map(function(u){return fetch(u,{cache:'reload'})})).then(function(){location.reload()},function(){show(w)})}
+addEventListener('load',function(){setTimeout(function(){check(0)},400)});setTimeout(function(){check(1)},9000)})()</script><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f1ec;--fg:#1d2227;--mut:#5d666e;--card:#fff;--line:#d5d2ca;--acc:#c8501e;--ok:#1f7a45;--bad:#b3261e;--warn:#9a6700}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f23;--fg:#ecebe6;--mut:#a3abb2;--card:#262b30;--line:#3a4148;--acc:#f08a5d;--ok:#59c98a;--bad:#ff8a80;--warn:#e3b341}}
 :root[data-theme="dark"]{--bg:#1b1f23;--fg:#ecebe6;--mut:#a3abb2;--card:#262b30;--line:#3a4148;--acc:#f08a5d;--ok:#59c98a;--bad:#ff8a80;--warn:#e3b341}
@@ -70,6 +77,7 @@ small{color:var(--mut)}
 <script src="parts.js"></script>
 <script src="next.js"></script>
 <script>
+{ // дужки ховають короткі назви від розширень браузера, які теж їх займають
 const {COLW,esc,tx,lg,screw,shell,clamps,strip,lever,tbtn,typ,strand}=EL;
 const $=id=>document.getElementById(id),svg=$('svg');
 // 1 мм = 2 px; 1 модуль = 18 мм = 36 px; висота модуля 85 мм; рейка 35 мм
@@ -529,4 +537,6 @@ addEventListener('hashchange',()=>{const k=TASKS.findIndex(t=>t.id===location.ha
 try{done=JSON.parse(localStorage.getItem('ec_panel')||'{}')}catch(_){done={}}
 setGeom();renderPal();
 fetch('panel-tasks.json').then(r=>r.json()).then(j=>{TASKS=j;const k=TASKS.findIndex(t=>t.id===location.hash.slice(1));loadTask(k<0?0:k)}).catch(()=>say('Не вдалося завантажити завдання (panel-tasks.json).'));
+window.EC_OK=1;
+}
 </script></main></body></html>

@@ -1,7 +1,7 @@
 // Країна і мова курсу. Українська версія — основна, її тексти стоять прямо на сторінках.
 // Переклади лежать у папках ru/ і tr/: ui.js — написи сторінок, lessons/ — уроки, images/ — схеми.
 // open:1 — версію видно всім у списку мов. Без цього її відкриває лише посилання ?lang=ru або ?lang=tr.
-const LANG=(()=>{
+var LANG=(()=>{
 const ALL={uk:{n:'Україна · українська',open:1},ru:{n:'Россия · русский'},tr:{n:'Türkiye · Türkçe'}};
 const Q=new URLSearchParams(location.search),mem=v=>{try{if(v)localStorage.setItem('ec_lang',v);return localStorage.getItem('ec_lang')}catch(e){return v}};
 let l=Q.get('lang');
