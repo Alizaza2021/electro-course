@@ -11,6 +11,8 @@ Bu, “Anahtarlı lamba” simülatöründen önceki teoridir. Süre: yaklaşık
 
 Buattan anahtara iki iletken iner. Faz anahtara kahverengiyle girer, siyahla çıkar. Renkler farklı olduğu için uçları karıştırmazsın.
 
+Yönetmelik, anahtardan çıkan iletken için **kırmızı** rengi tavsiye eder. Bu kursta siyah kullanıyoruz, ama simülatörde kırmızıyı da seçebilirsin.
+
 ## Buatta dört Wago
 
 Wago’nun bir deliğine bir iletken girer. Aynı Wago’daki bütün iletkenler birbirine bağlıdır.

@@ -9,11 +9,12 @@ for n in names:
     def r(m):
         k=norm(m[3])
         if not re.search('[А-Яа-яІіЇїЄєҐґ]',k):return m[0]
-        v=D.get(k)
+        v=D.get(n+': '+k,D.get(k))                     # «box-mix: напис» — переклад лише для цієї схеми
         if v is None:miss.append(k);return m[0]
-        fs=None
-        if isinstance(v,list):v,fs=v                      # ["напис", 12] — свій розмір шрифту, якщо рядок довший
+        fs=x=None
+        if isinstance(v,list):v,fs,x=(v+[None])[:3]       # ["напис", 12] або ["напис", 12, 190] — свій розмір шрифту і місце (x), якщо рядок довший
         a=re.sub(r'font-size="[^"]*"',f'font-size="{fs}"',m[2]) if fs else m[2]
+        if x is not None:a=re.sub(r'(^|\s)x="[^"]*"',rf'\1x="{x}"',a,count=1)
         return f'<{m[1]}{a}>{v}</{m[1]}>'
     t=re.sub(r'<(title|text)([^>]*)>(.*?)</\1>',r,t,flags=re.S)
     if miss:
