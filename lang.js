@@ -24,7 +24,7 @@ img:u=>uk||!/^images\//.test(u)?`src="${u}"`:`src="${B+u}" onerror="this.onerror
 page(){if(uk)return;document.title=document.title.split(' | ').map(one).join(' | ');
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1);let n;while(n=w.nextNode()){const s=n.nodeValue,k=s.trim().replace(/\s+/g,' ');if(D()[k])n.nodeValue=s.match(/^\s*/)[0]+D()[k]+s.match(/\s*$/)[0]}
 document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(e=>['title','aria-label','placeholder','alt'].forEach(a=>{const s=e.getAttribute(a);if(s&&D()[s])e.setAttribute(a,D()[s])}))},
-// список мов; поки відкрита лише українська, його не видно
-pick(box){const L=Object.keys(ALL).filter(k=>ALL[k].open||!uk);if(!box||L.length<2)return;
+// список мов; поки відкрита лише українська, учні його не бачать. Хто вже відкривав ?lang=… або вибирав мову, бачить його завжди
+pick(box){const L=Object.keys(ALL).filter(k=>ALL[k].open||!uk||mem());if(!box||L.length<2)return;
 box.innerHTML='<select aria-label="'+t('Країна і мова')+'" style="font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%">'+L.map(k=>`<option value="${k}" ${k===l?'selected':''}>${ALL[k].n}</option>`).join('')+'</select>';
 box.firstChild.onchange=e=>{mem(e.target.value);const q=new URLSearchParams(location.search);e.target.value==='uk'?q.delete('lang'):q.set('lang',e.target.value);location.href=location.pathname+(q+''?'?'+q:'')+location.hash;if(!(q+'')&&location.hash)location.reload()}}}})();
