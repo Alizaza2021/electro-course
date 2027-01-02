@@ -138,6 +138,7 @@
         {
           "title": "Кімнати",
           "items": [
+            {"type": "lesson", "id": "42-peredpokii", "title": "Передпокій і коридор"},
             {"type": "lesson", "id": "38-vitalnia", "title": "Вітальня: ТВ зона і диван"},
             {"type": "lesson", "id": "39-spalnia", "title": "Спальня: приліжкова зона"}
           ]
