@@ -139,7 +139,7 @@
           "title": "Кімнати",
           "items": [
             {"type": "lesson", "id": "42-peredpokii", "title": "Передпокій і коридор"},
-            {"type": "lesson", "id": "38-vitalnia", "title": "Вітальня: ТВ зона і диван"},
+            {"type": "lesson", "id": "38-vitalnia", "title": "Вітальня: ТВ зона, диван і кондиціонер"},
             {"type": "lesson", "id": "39-spalnia", "title": "Спальня: приліжкова зона"},
             {"type": "lesson", "id": "43-stil-dytiacha", "title": "Робочий стіл, дитяча і балкон"}
           ]
